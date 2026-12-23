@@ -1,7 +1,5 @@
 # ComboAuto
 
-目前訓練與測試入口使用 [正式 V11 獨立版](prototypes/v11formal/README.md)。以 `train.cmd` 持續訓練，停訓後執行 `test.cmd`。Web 保留 R132，歷史資料及 [V11 Research](prototypes/v11/README.md) 獨立保存。
-
 ## 歷史版本
 
 [獨立 V10 原型與分階段測試](prototypes/v10/README.md) 的進度獨立保存於 training_runs/v10。
@@ -13,18 +11,6 @@
 - 如需舊版可使用 `py -3.9 prototypes/v10/train.py` 和 `node prototypes/v10/performance.mjs`。
 - `reports/performance/v10/latest.json` 指向預設測試目錄。各階段開始時讀取最近完成評估的候選，包含未晉升輪次。請保持訓練暫停以比較同一輪。[V9 歷史說明](prototypes/v9/README.md)
 
-## 開啟本機 Web
-
-在專案根目錄執行下列指令。首次安裝依賴時先執行 `npm ci`。
-
-```powershell
-npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
-```
-
-開啟 [AutoCombo](http://127.0.0.1:5173/AutoCombo/)。若服務已在執行，直接開啟連結即可。
-
-「基本設定」的求解器只有「舊版」和「V11」，預設使用 V11。Web 採用 V11 Dynamic（F 組），以固定的 [R132 策略與短期價值權重](src/solver/v64-r132.json) 引導搜尋，結合共通條件反推、結構評分、動態分配搜尋時間及冗步簡化。Web 不執行自主訓練，也不讀取新晉升的模型。
-
 V11 的 Lv1 至 Lv5 搜尋預算依序為 3、5、8、13、20 秒，包含模型推論，另計模型載入及收尾。實際搜尋量隨機器負載改變。
 
 「步數限制」開啟後可輸入 30 或 80。求解時可按「停止搜尋」中止新版背景工作。
@@ -32,8 +18,6 @@ V11 的 Lv1 至 Lv5 搜尋預算依序為 3、5、8、13、20 秒，包含模型
 兩種模式均先比符石需求、解盾需求，再比已開啟的首消目標。首消優先精確達標，未達標時差距越小越好，且不影響解答紅綠。步數模式先比最少步數，同步數取最高總 Combo。消除模式先比最高總 Combo，同分取最少步數。關閉首消目標會保留所選模式。Top 10 按首消＋疊消分組，預設選取第一名。點選其他組可查看路徑和步數。限時或限節點搜尋無法保證全域最高 Combo。
 
 「解盾設定」提供三個欄位。點選欄位選擇盾種，第二行可調整參數。拖曳左側編號或聚焦後按上下鍵可交換兩列及各自參數，放開後自動重算。拖到欄位外或按 Esc 取消。優先滿足較多盾，數量相同時依新順序比較。
-
-如需舊的四引擎測試，可執行 `node prototypes/v51/performance.mjs`。
 
 演算法與範例見 [共通反推說明](prototypes/unified/routes/README.md)。建置使用 `npm run build`，Web 整合測試使用 `node --test tools/test_unified_web.mjs`。
 
