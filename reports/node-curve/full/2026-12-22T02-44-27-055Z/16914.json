@@ -1,0 +1,1 @@
+{"i":62,"id":"v9-threshold","set":"history","seed":13062,"rep":1,"cap":30,"mode":"steps","constrained":false,"n":50000,"ms":200,"elapsed":177.1097000092268,"passes":0,"expanded":12603,"batches":0,"inferenceMs":19.945700004696846,"legal":true,"success":true,"conditions":true,"target":null,"initialCombos":5,"combos":6,"steps":1,"rank":[1,0,1,6,-1],"path":[[0,0],[1,0]]}

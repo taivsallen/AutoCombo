@@ -1,0 +1,1 @@
+{"i":111,"id":"compound-56","set":"compound","seed":13111,"rep":1,"cap":80,"mode":"steps","constrained":true,"n":400000,"ms":3000,"elapsed":2994.7067999988794,"passes":3,"expanded":52614,"batches":9,"inferenceMs":115.79619997739792,"legal":true,"success":true,"conditions":true,"target":3,"initialCombos":3,"combos":3,"steps":1,"rank":[1,3,1,3,-1],"path":[[1,0],[2,0]]}

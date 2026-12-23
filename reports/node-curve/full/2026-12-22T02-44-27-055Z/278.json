@@ -1,0 +1,1 @@
+{"i":3,"id":"no_skyfall-1","set":"history","seed":12003,"rep":0,"cap":30,"mode":"steps","constrained":false,"n":50000,"ms":750,"elapsed":755.4660000000149,"passes":0,"expanded":10009,"batches":2,"inferenceMs":36.452200000174344,"legal":true,"success":true,"conditions":true,"target":null,"initialCombos":1,"combos":1,"steps":1,"rank":[1,0,1,1,-1],"path":[[2,2],[3,3]]}

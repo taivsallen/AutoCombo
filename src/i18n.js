@@ -268,6 +268,49 @@ for (const row of UI_TRANSLATION_ROWS) {
   }
 }
 
+for (const [zh,en,ja] of [
+  ["求解器","Solver","ソルバー"],
+  ["斜轉程度","Diagonal limit","斜め移動の上限"],
+  ["上限","Max","上限"],
+  ["用","Used","使用"],
+  ["剩","Left","残り"],
+  ["各色上限共用一次角色符石換色","All colors share one row 0 conversion.","全色でキャラ珠の変換は一度だけです"],
+  ["低","Low","低"],
+  ["中","Mid","中"],
+  ["高","High","高"],
+  ["共通反推","Goal search","逆算探索"],
+  ["V11 求解失敗，請檢查 R132 模型或切換舊版","V11 failed. Check the R132 model or switch to Classic.","V11 の実行に失敗しました。R132 モデルを確認するか従来版に切り替えてください。"],
+  ["搜尋預算","Search budget","探索時間"],
+  ["舊版","Classic","従来版"],
+  ["加強最短搜尋","Extended shortest path search","最短経路を追加探索"],
+  ["切換目標首消 Combo","Toggle first-wave target","初回コンボ目標を切り替え"],
+  ["目標首消 Combo","First-wave Combo target","初回コンボ目標"],
+  ["暫停使用","Temporarily locked","一時停止中"],
+  ["路徑","Path","経路"],
+  ["原盤","Start","初期盤面"],
+  ["終盤","Finish","最終盤面"],
+  ["顏色聚落","Color groups","同色のまとまり"],
+  ["達標後求最短","Shortest path meeting the target","目標達成後は最短優先"],
+  ["步數最少，同步數比總 Combo","Fewest moves, then most combos","最短優先、同じ手数なら総コンボ数優先"],
+  ["總 Combo 最高，同分最短","Max Combo, then fewest moves","合計コンボ優先、同点なら最短"],
+  ["已證明最短","Proven shortest","最短確認済み"],
+  ["尚未證明最短","Shortest path unproven","最短未確認"],
+  ["輪廓標示上下左右相鄰的同色符石，與實際消除判定無關。","Outlines join same-color neighbors vertically and horizontally. They do not indicate matches.","上下左右に隣接した同色の石を囲みます。消去判定とは異なります。"],
+  ["較耗時","Slower","時間がかかります"],
+  ["停止搜尋","Stop search","探索を停止"],
+  ["驗證最短路徑","Checking shorter paths","最短経路を検証中"],
+  ["最短","Min","最短"],
+  ["達成","Met","達成"],
+  ["部分","Partial","一部"],
+  ["請先選擇連擊相等盾的符石","Choose colors for equal combos.","コンボ数を揃える色を選択してください"],
+  ["目前設定下未找到合法路徑","No legal path found with these settings.","この設定では有効な経路が見つかりませんでした"],
+  ["反推求解失敗，請重試或切換舊版","Search failed. Retry or switch to Classic.","探索に失敗しました。再試行するか従来版に切り替えてください"],
+  ["條件無法全部達成，顯示部分解","Conflicting goals. Showing partial matches.","条件が両立しないため、部分解を表示します"],
+]) {
+  addTranslationKey("en",zh,en);
+  addTranslationKey("ja",zh,ja);
+}
+
 const findNextLiteral = (parts, startIndex) =>
   parts.slice(startIndex).find((part) => part.type === "literal" && part.value);
 

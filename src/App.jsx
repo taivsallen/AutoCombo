@@ -1,7 +1,13 @@
-﻿import React, { useState, useEffect, useCallback, useRef, useLayoutEffect } from 'react';
+﻿import { replaySolverPath } from "./solver/pathReplay.js";
+
+import React, { useState, useEffect, useCallback, useRef, useLayoutEffect } from 'react';
 import { createPortal } from "react-dom";
 import { toCanvas } from "html-to-image";
 import ImportCropModal from "./ImportCropModal";
+import { makeUnifiedRequest, renderCandidates, runUnifiedWorker, v4BudgetMs } from "./solver/unifiedClient.js";
+import { copyType } from "../prototypes/unified/routes/moves.mjs";
+import { editorCapacity, analyze } from "../prototypes/unified/bounds.mjs";
+import { makePlan } from "../prototypes/unified/plan.mjs";
 import { convertTemplateBoardTo2D } from "./activeSkillTemplateData";
 import ActiveSkillTemplateModal from "./ActiveSkillTemplateModal";
 import GIF from "gif.js.optimized";
@@ -310,7 +316,7 @@ const STATE_DESC = {
 };
 
 const DEFAULT_CONFIG = {
-  beamWidth: 440,    
+  beamWidth: 350,
   maxSteps: 30,      
   hardStepLimitEnabled: false,
   hardStepLimit: 80,
@@ -880,8 +886,7 @@ const makeDefaultPriority = () => ({
   orb: SPECIAL_ORB_ANY,
   clearCount: 3,
 
-  // ????貊???
-  equalOrbs: [],
+  equalOrbs: [ORB_TYPES.WATER.id, ORB_TYPES.FIRE.id],
 
   // 矩形
   rectM: 3,
@@ -889,21 +894,65 @@ const makeDefaultPriority = () => ({
   rectOrb: SPECIAL_ORB_ANY,
 });
 
-const [specialPriorities, setSpecialPriorities] = useState([
-  makeDefaultPriority(),
-  makeDefaultPriority(),
-  makeDefaultPriority(),
-]);
+const [specialPriorities, setSpecialPriorities] = useState(() =>
+  Array.from({length:3}, (_,slotId)=>({...makeDefaultPriority(),slotId}))
+);
 
 const [ruleProfile, setRuleProfile] = useState(() =>
   makeDefaultRuleProfile()
 );
 
-const [specialPriorityExpanded, setSpecialPriorityExpanded] = useState([
-  false,
-  false,
-  false,
-]);
+const [openShield,setOpenShield]=useState(null);
+const [shieldDrag,setShieldDrag]=useState(null);
+const shieldPointer=useRef(null);
+const shieldPreview=useRef(null);
+const solveAfterMove=useRef(false);
+const shieldIndexAt=e=>{
+  const row=document.elementFromPoint(e.clientX,e.clientY)?.closest("[data-shield-index]");
+  return row ? Number(row.dataset.shieldIndex) : -1;
+};
+const cancelShieldDrag=useCallback(()=>{
+  shieldPointer.current=null;
+  setShieldDrag(null);
+},[]);
+useEffect(()=>{
+  const escape=e=>{if(e.key==="Escape")cancelShieldDrag();};
+  window.addEventListener("keydown",escape);
+  window.addEventListener("blur",cancelShieldDrag);
+  return ()=>{
+    window.removeEventListener("keydown",escape);
+    window.removeEventListener("blur",cancelShieldDrag);
+  };
+},[cancelShieldDrag]);
+const trackShieldDrag=e=>{
+  const pointer=shieldPointer.current;
+  if(!pointer || pointer.id!==e.pointerId)return;
+  if(!pointer.active && Math.hypot(e.clientX-pointer.x,e.clientY-pointer.y)<4)return;
+  const to=shieldIndexAt(e);
+  const x=Math.max(8,Math.min(e.clientX+12,window.innerWidth-268));
+  const y=e.clientY<60?e.clientY+20:e.clientY-54;
+  // Move only the floating preview between row changes.
+  if(shieldPreview.current)shieldPreview.current.style.transform=`translate3d(${x}px,${y}px,0)`;
+  if(!pointer.active || pointer.to!==to){
+    pointer.active=true;
+    pointer.to=to;
+    setShieldDrag({from:pointer.from,to,x,y});
+  }
+};
+const moveShield=(from,to)=>{
+  if(to<0 || to>=specialPriorities.length || from===to)return;
+  const next=specialPriorities.slice();
+  [next[from],next[to]]=[next[to],next[from]];
+  clearSolutionPools();
+  setNeedsSolve(true);
+  solveAfterMove.current=true;
+  setSpecialPriorities(next);
+};
+useEffect(()=>{
+  if(!solveAfterMove.current)return;
+  solveAfterMove.current=false;
+  solve();
+},[specialPriorities]);
 
 const updateSpecialPriorityAt = (idx, patch) => {
   setSpecialPriorities((prev) =>
@@ -913,12 +962,7 @@ const updateSpecialPriorityAt = (idx, patch) => {
   clearSolutionPools();
 };
 
-const toggleSpecialPriorityExpanded = (idx) => {
-  setSpecialPriorityExpanded((prev) => {
-    const shouldOpen = !prev[idx];
-    return prev.map((_, i) => i === idx && shouldOpen);
-  });
-};
+
 
 const markRuleProfileDirty = () => {
   setNeedsSolve(true);
@@ -955,7 +999,7 @@ const addRuleRequirement = (orb, size) => {
     );
 
     if (existingIdx >= 0) {
-      const stockByOrb = countBoardOrbStock(originalBoard);
+      const stockByOrb = ruleValidation.stockByOrb;
       const maxCount = getRequirementMaxCountAtIndex(
         next,
         stockByOrb,
@@ -1009,13 +1053,7 @@ const updateRuleRequirementAt = (idx, patch) => {
   markRuleProfileDirty();
 };
 
-useEffect(() => {
-  setClearCountText(
-    specialPriorities.map((sp) => String(sp.clearCount ?? 3))
-  );
-}, [specialPriorities]);
 
-const [clearCountText, setClearCountText] = useState(["3", "3", "3"]);
 
 const diagAssistRef = useRef(null);
 const DIAG_WINDOW_MS = 70;
@@ -1410,7 +1448,9 @@ const endEditorPaint = useCallback(() => {
   const [settingsTab, setSettingsTab] = useState("search");
 
   const solverMode = "vertical";
-  const [priorityMode, setPriorityMode] = useState('steps'); 
+  const [targetEnabled, setTargetEnabled] = useState(true);
+  const [priorityMode, setPriorityMode] = useState("steps");
+
   useEffect(() => {
   setConfig((prev) => {
     const forced =
@@ -1428,7 +1468,8 @@ const endEditorPaint = useCallback(() => {
 }, [priorityMode]);
   
   const [skyfallEnabled, setSkyfallEnabled] = useState(true);
-  const [diagonalEnabled, setDiagonalEnabled] = useState(true); 
+  const [diagonalEnabled, setDiagonalEnabled] = useState(true);
+  const [diagonalPercent, setDiagonalPercent] = useState(100);
   
   const [showEditor, setShowEditor] = useState(false);
   const [editingBoard, setEditingBoard] = useState([]);
@@ -1453,9 +1494,12 @@ const setExtremeTargetCombo = useCallback((val) => {
   setExtremeTargetComboState(val);
 }, []);
 
-const [initTargetCombo, setInitTargetCombo] = useState(1);
+const [targetValue, setInitTargetCombo] = useState(1);
+const initTargetCombo = targetEnabled ? targetValue : -1;
+const targetEdited = useRef(false);
 
 useEffect(() => {
+  if (targetEdited.current) return;
   const maxCombo = stats.theoreticalMax || 1;
   setInitTargetCombo(maxCombo);
 }, [stats.theoreticalMax]);
@@ -1463,6 +1507,13 @@ useEffect(() => {
 const targetCombos = extremeTargetCombo;
 
   const [config, setConfig] = useState(DEFAULT_CONFIG);
+  const [engine, setEngine] = useState(
+    () => new URLSearchParams(window.location.search).get("solverBaseline") === "1" ? "classic" : "v11"
+  );
+  const unified = engine !== "classic";
+
+
+  const unifiedJob = useRef(null);
   const [performanceLevel, setPerformanceLevel] = useState(() =>
   getPerformanceLevelFromConfig(
     config.beamWidth,
@@ -1679,16 +1730,24 @@ const buildRuleValidation = (profileLike, stockByOrb) => {
   };
 };
 
-const ruleValidation = React.useMemo(
-  () => buildRuleValidation(ruleProfile, countBoardOrbStock(originalBoard)),
-  [ruleProfile, originalBoard]
-);
+const ruleValidation = React.useMemo(() => {
+  const stock = unified && !isManual && originalBoard.length === 6
+    ? editorCapacity(originalBoard,autoRow0Expanded,getRuleAllocatedByOrb(ruleProfile))
+    : countBoardOrbStock(originalBoard);
+  return buildRuleValidation(ruleProfile,stock);
+}, [ruleProfile,originalBoard,autoRow0Expanded,unified,isManual]);
 
 const refreshTarget = useCallback((
   newBoard,
   row0Expanded = autoRow0Expanded,
   profileLike = ruleProfile
 ) => {
+  if (unified && !isManual && newBoard.length === 6) {
+    const bounds = analyze(makePlan(newBoard,{useRow0:row0Expanded,ruleProfile:profileLike}));
+    setStats(prev=>({...prev,theoreticalMax:bounds.initialUpper}));
+    setExtremeTargetCombo(bounds.initialUpper);
+    return;
+  }
   const counts = Array(6).fill(0);
   const normalizedProfile = normalizeRuleProfile(profileLike);
 
@@ -1727,8 +1786,8 @@ const refreshTarget = useCallback((
 
   setStats((prev) => ({ ...prev, theoreticalMax: best }));
   setExtremeTargetCombo(best);
-  setInitTargetCombo((prev) => Math.min(prev, Math.max(1, best)));
-}, [autoRow0Expanded, isManual, ruleProfile, setExtremeTargetCombo]);
+  if (!targetEdited.current) setInitTargetCombo((prev) => Math.min(prev, Math.max(1, best)));
+}, [autoRow0Expanded, isManual, ruleProfile, setExtremeTargetCombo, unified]);
 
   const initBoard = useCallback((random = true, providedBoard = null) => {
 	  if (replayAnimRef.current.raf) cancelAnimationFrame(replayAnimRef.current.raf);
@@ -1787,7 +1846,7 @@ const refreshTarget = useCallback((
 	}, [refreshTarget]);
 
   useEffect(() => {
-		initBoard(false);
+		if (!baseBoardRef.current.length) initBoard(false);
 	  }, [initBoard]);
 
   useEffect(() => {
@@ -3228,53 +3287,10 @@ const getSingleSpecialProgress = (ev, sp, extraCtx = {}) => {
 
 // 撠?芸???????箏?? tuple嚗? Beam ??瘥???// ???孵??摨?tuple嚗? Beam ?舐?亦摮摨?頛?
 const getSpecialPriorityTuple = (ev, specialPriorities = [], extraCtx = {}) => {
-  const slots = Array.isArray(specialPriorities)
-    ? specialPriorities.slice(0, 3)
-    : specialPriorities
-    ? [specialPriorities]
-    : [];
-
-  while (slots.length < 3) slots.push({ type: "none" });
-
-  const p1 =
-    slots[0] && slots[0].type !== "none"
-      ? getSingleSpecialProgress(ev, slots[0], extraCtx)
-      : { done: 0, guide: 0 };
-
-  const p2 =
-    slots[1] && slots[1].type !== "none"
-      ? getSingleSpecialProgress(ev, slots[1], extraCtx)
-      : { done: 0, guide: 0 };
-
-  const p3 =
-    slots[2] && slots[2].type !== "none"
-      ? getSingleSpecialProgress(ev, slots[2], extraCtx)
-      : { done: 0, guide: 0 };
-
-  const mask = (p1.done ? 4 : 0) | (p2.done ? 2 : 0) | (p3.done ? 1 : 0);
-
-  // 雿?摰???嚗?
-  // 111 > 110 > 101 > 011 > 100 > 010 > 001 > 000
-  const SPECIAL_COMBO_SCORE = {
-    7: 7, // 銝+鈭?銝?
-    6: 6, // 銝+鈭?
-    5: 5, // 銝+銝?
-    3: 4, // 鈭?銝?
-    4: 3, // 銝
-    2: 2, // 鈭?
-    1: 1, // 銝?
-    0: 0, // ??
-  };
-
-  return [
-    SPECIAL_COMBO_SCORE[mask] || 0,
-    p1.done,
-    p2.done,
-    p3.done,
-    p1.guide,
-    p2.guide,
-    p3.guide,
-  ];
+  const values = normalizeSpecialPriorityListKeepSlots(specialPriorities).map(sp =>
+    sp.type==="none" ? {done:0,guide:0} : getSingleSpecialProgress(ev,sp,extraCtx));
+  const done=values.map(p=>Number(!!p.done));
+  return [getSpecialComboRank(done), ...done, ...values.map(p=>p.guide)];
 };
 
 const lexTupleCompareDesc = (a, b) => {
@@ -3341,20 +3357,9 @@ const getRectGuideScoreFromSpecialList = (board, specialPriorities = [], phase =
 };
 
 const toggleEqualOrbAt = (idx, orbId) => {
-  setSpecialPriorities((prev) =>
-    prev.map((sp, i) => {
-      if (i !== idx) return sp;
-      const current = normalizeSelectedEqualOrbs(sp.equalOrbs);
-      const has = current.includes(orbId);
-      return {
-        ...sp,
-        equalOrbs: has
-          ? current.filter((x) => x !== orbId)
-          : [...current, orbId],
-      };
-    })
-  );
-  setNeedsSolve(true);
+  const current = normalizeSelectedEqualOrbs(specialPriorities[idx].equalOrbs);
+  const next = current.includes(orbId) ? current.filter(x => x !== orbId) : [...current, orbId];
+  updateSpecialPriorityAt(idx, {equalOrbs: next.length ? next : makeDefaultPriority().equalOrbs});
 };
 
 const SHAPE_TEMPLATES = {
@@ -6684,6 +6689,7 @@ const beamSolve = async (
     extraCtx = {},
     specialTuple = EMPTY_SPECIAL_TUPLE
   ) => {
+    if (cfg.expired?.()) return;
     if (!node) return;
     const steps = stepsOf(node);
     if (steps <= 0) return;
@@ -8429,6 +8435,7 @@ self.onmessage = (e) => {
   };
 
   for (let step = 0; step < solverMaxSteps; step++) {
+    if (cfg.expired?.()) break;
     let candidates = [];
     const pendingPushMoves = [];
     const pendingTerminalMoves = [];
@@ -8458,7 +8465,7 @@ self.onmessage = (e) => {
     }
 
     for (const state of beam) {
-      if (nodesExpanded > maxNodesEffective) break;
+      if (nodesExpanded > maxNodesEffective || cfg.expired?.()) break;
       if (state.locked) continue;
 
       for (const [dr, dc] of dirsPlay) {
@@ -9195,12 +9202,12 @@ const stopToBase = useCallback((clearStep = true) => {
 	  // 4) Stop ?臬閬?頝臬???芷?憪?
 	  if (clearStep) setCurrentStep(-1);
 	}, []);
+const [solutionPreview, setSolutionPreview] = useState(null);
+const [selectedPoolIndex, setSelectedPoolIndex] = useState(0);
 const [solutionPools, setSolutionPools] = useState({
   steps: [],
   combo: [],
 });
-const [selectedPoolIndex, setSelectedPoolIndex] = useState(0);
-const [solutionPreview, setSolutionPreview] = useState(null);
 
 const solutionPoolsRef = useRef({
   steps: [],
@@ -9217,16 +9224,7 @@ useEffect(() => {
 
 const getPathSteps = (path) => Math.max(0, (path?.length || 0) - 1);
 
-const getNormalizedSpecialSlots = (specialPriorities) => {
-  const src = Array.isArray(specialPriorities) ? specialPriorities : [];
-  const out = src.slice(0, 3);
-
-  while (out.length < 3) out.push({ type: "none" });
-
-  return out.map((sp) =>
-    sp && sp.type ? sp : { type: "none" }
-  );
-};
+const getNormalizedSpecialSlots = list => normalizeSpecialPriorityListKeepSlots(list);
 
 const getSolutionSpecialSlotStatus = (sol, specialPriorities) => {
   const slots = getNormalizedSpecialSlots(specialPriorities);
@@ -9442,25 +9440,8 @@ const makePoolExtraCtx = (sol, specialPriorities) => {
 };
 
 const normalizeSpecialPriorityListKeepSlots = (specialPriority) => {
-  if (Array.isArray(specialPriority)) {
-    return [
-      specialPriority[0] && specialPriority[0].type
-        ? specialPriority[0]
-        : { type: "none" },
-      specialPriority[1] && specialPriority[1].type
-        ? specialPriority[1]
-        : { type: "none" },
-      specialPriority[2] && specialPriority[2].type
-        ? specialPriority[2]
-        : { type: "none" },
-    ];
-  }
-
-  if (specialPriority && specialPriority.type) {
-    return [specialPriority, { type: "none" }, { type: "none" }];
-  }
-
-  return [{ type: "none" }, { type: "none" }, { type: "none" }];
+  const list = Array.isArray(specialPriority) ? specialPriority : [specialPriority];
+  return Array.from({length:3},(_,i)=>list[i]?.type ? list[i] : {type:"none"});
 };
 
 const compileSpecialPriorityListKeepSlots = (specialPriority) => {
@@ -9518,28 +9499,14 @@ const getSpecialPriorityDoneTupleKeepSlots = (
   compiledSpecials = [],
   extraCtx = {}
 ) => {
-  const fixed = [
-    compiledSpecials[0] || { type: "none" },
-    compiledSpecials[1] || { type: "none" },
-    compiledSpecials[2] || { type: "none" },
-  ];
-
-  return fixed.map((sp) => {
+  return compiledSpecials.map((sp) => {
     if (!sp || sp.type === "none") return 0;
     return isSingleSpecialSatisfiedCompiled(ev, sp, extraCtx) ? 1 : 0;
   });
 };
 
-const getSpecialComboRank = (d1, d2, d3) => {
-  if (d1 && d2 && d3) return 7; // 123
-  if (d1 && d2) return 6;       // 12
-  if (d1 && d3) return 5;       // 13
-  if (d2 && d3) return 4;       // 23
-  if (d1) return 3;             // 1
-  if (d2) return 2;             // 2
-  if (d3) return 1;             // 3
-  return 0;                     // none
-};
+// Same count-first, then slot-order ranking as the unified plan.
+const getSpecialComboRank = ([a,b,c]) => 3*a + 2*b + c + Number(a+b+c >= 2);
 
 const makePoolRank = (
   sol,
@@ -9618,29 +9585,19 @@ const makePoolRank = (
     extraCtx
   );
 
-  const d1 = Number(doneTuple[0] || 0);
-  const d2 = Number(doneTuple[1] || 0);
-  const d3 = Number(doneTuple[2] || 0);
-
-  const specialComboRank = getSpecialComboRank(d1, d2, d3);
+  const specialComboRank = getSpecialComboRank(doneTuple);
 
   sol._compiledKeepSlotsCache = compiledKeepSlots;
   sol._compiledKeepSlotsCacheKey = JSON.stringify(
     normalizeSpecialPriorityListKeepSlots(specialPriorities)
   );
 
-  const initDistance =
-    Number.isFinite(initTarget) && initTarget >= 0
-      ? Math.abs(initialCombos - initTarget)
-      : 0;
-
   const rank = [
     legal,
     ...requirementTuple,
     specialComboRank,
     initExact,
-    -initDistance,
-    initialCombos,
+    initTarget >= 0 ? -Math.abs(initialCombos - initTarget) : 0,
   ];
 
   if (mode === "steps") {
@@ -9784,8 +9741,9 @@ const makeSolutionResetKey = (
 };
 
 const clearSolutionPools = useCallback(() => {
-  setSolutionPools({ steps: [], combo: [] });
+  setSolutionPreview(null);
   setSelectedPoolIndex(0);
+  setSolutionPools({ steps: [], combo: [] });
   solutionPoolContextRef.current.resetKey = "";
 }, []);
 
@@ -9905,14 +9863,8 @@ useEffect(() => {
 
   if (!activeList.length) return;
 
-  const idx = Math.min(selectedPoolIndex, activeList.length - 1);
-  if (idx !== selectedPoolIndex) {
-    setSelectedPoolIndex(idx);
-    return;
-  }
-
-  applySolvedCandidate(activeList[idx]);
-}, [priorityMode, selectedPoolIndex, solutionPools, applySolvedCandidate]);
+  applySolvedCandidate(activeList[selectedPoolIndex] ?? activeList[0]);
+}, [priorityMode, solutionPools, selectedPoolIndex, applySolvedCandidate]);
 const abortGifExport = useCallback(() => {
 	  // ??霈迤?刻???exportGif 銋?????await ????湔??
 	  exportTokenRef.current.cancelled = true;
@@ -9933,7 +9885,7 @@ function finishReplay(st, row0Target = null) {
 
   if (st.hole) {
     bb[st.hole.r][st.hole.c] = row0Target
-      ? st.b[0][row0Target.c]
+      ? copyType(st.held, st.b[0][row0Target.c])
       : st.held;
   }
 
@@ -9979,6 +9931,8 @@ function enterReplayCell(st, nextStep) {
   }
 
   if (!st.hole) {
+    // A row-0 start copies only the color into the first playable cell.
+    st.held = copyType(pushedCell, st.held);
     st.hole = { r: currRC.r, c: currRC.c };
     st.b[currRC.r][currRC.c] = -1;
   } else {
@@ -10118,17 +10072,77 @@ const stopSolveProgressTicker = useCallback((forceComplete = false) => {
   });
 }, []);
 
+// A changed request must never receive a late result from a prior worker.
+const previousEngine = useRef(engine);
+useLayoutEffect(() => {
+  const switched = previousEngine.current !== engine;
+  previousEngine.current = engine;
+  if (!isManual && (unified || switched)) {
+    clearSolutionPools();
+    setNeedsSolve(true);
+    stopToBase(true);
+    setPath([]);
+    setStats(prev => ({theoreticalMax:prev.theoreticalMax, combos:0, skyfallCombos:0,
+      steps:0, clearedOrbs:0, initialClearedOrbs:0, skyfallClearedOrbs:0,
+      verticalCombos:0, horizontalCombos:0, crossCount:0, lCount:0, tCount:0, rectCount:0}));
+  }
+  return () => {
+    unifiedJob.current?.abort();
+  };
+}, [engine, unified, originalBoard, isManual, priorityMode, skyfallEnabled,
+  diagonalEnabled, diagonalPercent, autoRow0Expanded, initTargetCombo, specialPriorities, ruleProfile,
+  solverConfig.hardStepLimitEnabled, solverConfig.hardStepLimit, solverConfig.maxNodes,
+  solverConfig.searchSeed, solverConfig.beamWidth, performanceLevel, clearSolutionPools, stopToBase]);
+
+const solveWithUnified = async (base, profile) => {
+  const request = makeUnifiedRequest(base, {...solverConfig, performanceLevel, diagonalPercent}, {
+    priority:priorityMode, useRow0:autoRow0Expanded, diagonal:diagonalPercent>0,
+    skyfall:skyfallEnabled, specials:specialPriorities, initTargetCombo:targetEnabled ? targetValue : null, ruleProfile:profile,
+  });
+  request.budgetMs = v4BudgetMs(performanceLevel);
+  const apply = candidates => {
+    setSelectedPoolIndex(0);
+    setSolutionPools({steps:[], combo:[], [priorityMode]:candidates});
+    if (candidates.length) applySolvedCandidate(candidates[0]);
+  };
+  unifiedJob.current?.abort();
+  const job = new AbortController();
+  unifiedJob.current = job;
+  setSolving(true);
+  setSolveProgress({current:0, max:request.budgetMs ?? request.maxNodes, elapsedSec:0});
+  const started = Date.now();
+  try {
+    const result = await runUnifiedWorker(request,job.signal,({current,max})=>{
+      if (job.signal.aborted) return;
+      setSolveProgress({current, max, elapsedSec:Math.floor((Date.now()-started)/1000)});
+    });
+    if (job.signal.aborted) return;
+    const candidates = renderCandidates(request, result, evaluateBoard);
+    apply(candidates);
+  } catch (error) {
+    if (job.signal.aborted) return;
+    console.error("[unified]",error);
+    setNeedsSolve(true);
+  } finally {
+    if (unifiedJob.current === job) {
+      unifiedJob.current = null;
+      setSolving(false);
+      if (job.signal.aborted) setNeedsSolve(true);
+    }
+  }
+};
+
   const solve = () => {
   if (!ruleValidation.ok) return;
   stopToBase(true);
   setNeedsSolve(false);
-  setSelectedPoolIndex(0);
 
   const base = baseBoardRef.current;
   const baseBoardKey = getBoardKey(base);
   const normalizedRuleProfile = getNormalizedRuleProfileForCache(
     ruleValidation?.normalizedProfile || ruleProfile
   );
+  if (unified) return solveWithUnified(base, normalizedRuleProfile);
   const normalizedRuleRuntimeCtx = getRuleRuntimeContext(normalizedRuleProfile);
   const solverConfigFingerprint = [
     solverConfig?.beamWidth,
@@ -10195,7 +10209,6 @@ const stopSolveProgressTicker = useCallback((forceComplete = false) => {
   }
 
   const boardKey = `${baseBoardKey}|cfg:${configHash}`;
-  const preferredPoolIndex = 0;
 
   const resetKeyCache = solveResetKeyCacheRef.current;
   const isResetKeyCacheHit =
@@ -10272,12 +10285,13 @@ const stopSolveProgressTicker = useCallback((forceComplete = false) => {
         (cached.pools.combo && cached.pools.combo.length > 0);
 
       if (hasCachedPools) {
+        setSelectedPoolIndex(0);
         setSolutionPools(cached.pools);
 
         const activeList =
           priorityMode === "steps" ? cached.pools.steps : cached.pools.combo;
 
-        const picked = activeList[preferredPoolIndex] || activeList[0];
+        const picked = activeList[0];
 
         solveProgressRawRef.current = {
           current: maxProgressNodes,
@@ -10381,6 +10395,7 @@ const stopSolveProgressTicker = useCallback((forceComplete = false) => {
             };
 
       solutionPoolContextRef.current.resetKey = resetKey;
+      setSelectedPoolIndex(0);
       setSolutionPools(mergedPools);
 
       if (mergedPools.steps.length || mergedPools.combo.length) {
@@ -10392,7 +10407,7 @@ const stopSolveProgressTicker = useCallback((forceComplete = false) => {
       const activeList =
         priorityMode === "steps" ? mergedPools.steps : mergedPools.combo;
 
-      const picked = activeList[preferredPoolIndex] || activeList[0] || null;
+      const picked = activeList[0] || null;
 
       if (picked) {
         applySolvedCandidate(picked);
@@ -10466,7 +10481,7 @@ const drawVideoPipFrameRef = useRef(null);
 const [pipRoot, setPipRoot] = useState(null);
 const [videoPipActive, setVideoPipActive] = useState(false);
 const selectedPipSolution =
-  activeSolutions?.[selectedPoolIndex] || activeSolutions?.[0] || null;
+  activeSolutions[selectedPoolIndex] ?? activeSolutions[0] ?? null;
 const canvasStreamSupported =
   typeof document !== "undefined" &&
   typeof HTMLCanvasElement !== "undefined" &&
@@ -10500,7 +10515,6 @@ useEffect(() => {
 
   if (!ruleValidation.ok) {
     pendingAutoSolveImportRef.current = false;
-    alert("截圖已套用到主版面，但目前解盾/底層條件有衝突，無法自動求解。");
     return;
   }
 
@@ -11013,9 +11027,6 @@ const pipRowCount = autoRow0Expanded ? TOTAL_ROWS : PLAY_ROWS;
 const pipBoardRows = Array.isArray(pipBoardSource)
   ? pipBoardSource.slice(pipRowOffset, pipRowOffset + pipRowCount)
   : [];
-const pipSolutionIndex = selectedPipSolution
-  ? Math.max(0, activeSolutions.indexOf(selectedPipSolution))
-  : -1;
 const pipPathSource = selectedPipSolution?.path || path || [];
 const pipPathPoints = Array.isArray(pipPathSource)
   ? pipPathSource.reduce((out, p) => {
@@ -11057,7 +11068,7 @@ const pipStatusText = pipLoading
     : translateText("計算中", language)
   : selectedPipSolution
   ? translateText(
-      `#${pipSolutionIndex + 1} / ${getPathSteps(selectedPipSolution.path)}步 / ${pipComboText}`,
+      `#${selectedPoolIndex + 1} / ${getPathSteps(selectedPipSolution.path)}步 / ${pipComboText}`,
       language
     )
   : translateText("尚無路徑", language);
@@ -11504,9 +11515,13 @@ useEffect(() => {
   };
 }, [videoPipActive, pipLoading]);
 
+
+///////////////////////////////
+
 const buildSolutionPreviewBoard = useCallback((solution) => {
   const base = baseBoardRef.current?.length ? baseBoardRef.current : board;
   const solutionPath = solution?.path;
+  if (solution?.unified) return replaySolverPath(base, solutionPath);
 
   if (!Array.isArray(base) || !base.length) {
     return null;
@@ -12972,7 +12987,7 @@ const EQUAL_FIRST_OPTIONS = [
   { label: "H", value: ORB_TYPES.HEART.id },
 ];
 
-const displayBoard = renderBoard;
+
 /////////////////
 // 演算法集中區：特優先顯示摘要
 /////////////////
@@ -13082,42 +13097,13 @@ const renderSpecialPriorityCompact = (sp) => {
   );
 };
 
-const specialPriority1 = specialPriorities[0];
-const specialPriority2 = specialPriorities[1];
-const specialPriority3 = specialPriorities[2];
+
 const ruleProfileView = ruleValidation.normalizedProfile;
 const ruleAddOptions = ruleValidation.addOptions || [];
 const getSpecialShapeLabel = (type) =>
   type === "cross" ? "十字" : type === "l" ? "L字" : type === "t" ? "T字" : "指定";
 
-// 皜脫??孵???憿??怎??閬?蝐歹???
-const renderPriorityHeaderLabel = (title, sp) => {
-  const active = sp?.type && sp.type !== "none";
 
-  return (
-    <div className="flex min-w-0 items-center gap-2.5">
-      <span className="shrink-0 text-sm font-black tracking-wide text-pink-400">
-        {title}
-      </span>
-
-      {active ? (
-        <span
-          className="
-            inline-flex min-w-0 max-w-full items-center rounded-xl
-            bg-pink-400
-            px-2.5 py-1
-            text-sm font-black leading-none text-black
-            shadow-[0_0_10px_rgba(244,114,182,0.22)]
-          "
-        >
-          <span className="truncate">{renderSpecialPriorityCompact(sp)}</span>
-        </span>
-      ) : (
-        <span className="text-sm font-bold text-neutral-500">未設定</span>
-      )}
-    </div>
-  );
-};
 
 const renderSpecialOrbPicker = (
   currentValue,
@@ -13295,11 +13281,11 @@ return (
     <div className="solver-mode-bar grid grid-cols-4 gap-1.5 text-[14px]">
       <div className="col-span-2 flex bg-neutral-900 p-1 rounded-xl border border-neutral-800 shadow-xl overflow-hidden">
         <button
-          onClick={() => {
+          aria-pressed={priorityMode === "combo"}
+          disabled={solving || isReplaying || exportingGif} onClick={() => {
             setPriorityMode("combo");
-            setSelectedPoolIndex(0);
           }}
-          className={`flex-1 flex items-center justify-center gap-1 px-1 py-2 rounded-lg font-black transition-all ${
+          className={`flex-1 disabled:opacity-50 flex items-center justify-center gap-1 px-1 py-2 rounded-lg font-black transition-all ${
             priorityMode === "combo"
               ? "bg-emerald-600 text-white"
               : "text-neutral-500 hover:bg-neutral-800"
@@ -13308,9 +13294,9 @@ return (
           <Trophy size={14} /> 消除
         </button>
         <button
-          onClick={() => {
+          aria-pressed={priorityMode === "steps"}
+          disabled={solving || isReplaying || exportingGif} onClick={() => {
             setPriorityMode("steps");
-            setSelectedPoolIndex(0);
           }}
           className={`flex-1 flex items-center justify-center gap-1 px-1 py-2 rounded-lg font-black transition-all ${
             priorityMode === "steps"
@@ -13336,6 +13322,23 @@ return (
       </div>
 
       <div className="col-span-1 flex bg-neutral-900 p-1 rounded-xl border border-neutral-800 shadow-xl overflow-hidden">
+        {unified ? (
+          <select aria-label="斜轉程度" value={diagonalPercent}
+            onChange={event=>setDiagonalPercent(Number(event.target.value))}
+            className={`min-w-0 w-full rounded-lg py-2 px-1 text-xs sm:text-sm text-center font-black cursor-pointer ${diagonalPercent ? "bg-rose-600 text-white" : "bg-neutral-800 text-neutral-300"}`}>
+            {[
+              ["無",[0]],["低",[10,20,25]],["中",[30,50]],["高",[60,100]],
+            ].map(([label,values])=>(
+              <optgroup key={label} label={translateText(label,language)} className="bg-neutral-900 text-white">
+                {values.map(n=>(
+                  <option key={n} value={n}>
+                    {translateText("斜轉",language)} {translateText(label,language)} {n}%
+                  </option>
+                ))}
+              </optgroup>
+            ))}
+          </select>
+        ) : (
         <button
           onClick={() => setDiagonalEnabled(!diagonalEnabled)}
           className={`flex-1 flex items-center justify-center rounded-lg font-black transition-all ${
@@ -13347,6 +13350,7 @@ return (
           斜轉{" "}
           {diagonalEnabled ? <MoveUpRight size={14} /> : <Move size={14} />}
         </button>
+        )}
       </div>
     </div>
 
@@ -13371,8 +13375,15 @@ return (
         const isActive = idx === selectedPoolIndex;
 
 const specialSlotStatus = getSolutionSpecialSlotStatus(sol, specialPriorities);
-const specialSatList = specialSlotStatus.map((x) => x.done);
-const specialSat = isSolutionAllSpecialSatisfied(sol, specialPriorities);
+
+const clearStatus = !ruleProfileView.requirements.length ? null :
+  sol.unified ? sol.requirements.every(Boolean) :
+  ruleProfileView.requirements.every(req => {
+    const count = sol.initialComboSizeCountsByOrb?.[req.orb]?.[req.size] ?? 0;
+    return req.match === "atLeast" ? count >= req.count : count === req.count;
+  });
+const specialSat = sol.unified ? sol.conditionsMet :
+  isSolutionAllSpecialSatisfied(sol, specialPriorities) && clearStatus !== false;
 
 return (
   <button
@@ -13410,6 +13421,7 @@ return (
     <div className="flex items-center justify-between">
       <span className="text-sm font-black text-white">
         #{idx + 1}
+
       </span>
       <span className="text-[11px] font-black text-white/65">
         消珠 {clearedText}
@@ -13424,26 +13436,7 @@ return (
       )}
     </div>
 
-    <div className="mt-1 flex items-center gap-1 text-[11px] font-black flex-wrap">
-      <span className="text-white/70">解盾</span>
-
-      {specialSlotStatus.map((item, i) => (
-        <span
-          key={i}
-          className={[
-            "px-1.5 py-[1px] rounded-md border",
-            item.type === "none"
-              ? "text-white/35 border-white/10 bg-white/5"
-              : item.done
-              ? "text-emerald-300 border-emerald-400/30 bg-emerald-400/10"
-              : "text-rose-300 border-rose-400/30 bg-rose-400/10",
-          ].join(" ")}
-          title={`${item.label}${item.type !== "none" ? ` / guide: ${item.guide}` : ""}`}
-        >
-          {item.type === "none" ? "-" : item.done ? "✓" : "✕"}
-        </span>
-      ))}
-    </div>
+    <SolutionIndicators slots={specialSlotStatus} clearStatus={clearStatus} />
   </button>
 );
       })}
@@ -13458,7 +13451,6 @@ return (
               <span className="text-sm font-black text-white">
                 #{idx + 1}
               </span>
-              <span className="text-[11px] text-white/35">尚無結果</span>
             </div>
 
             <div className="mt-1 text-xs text-white/35">
@@ -13467,9 +13459,7 @@ return (
                 : "Combo -- / 步數 --"}
             </div>
 
-            <div className="mt-1 text-[11px] text-white/25">
-              解盾 --
-            </div>
+            <SolutionIndicators />
           </div>
         ))}
     </div>
@@ -13550,6 +13540,7 @@ return (
             isManual ? "manual" : settingsTab
           } rounded-2xl border overflow-hidden shadow-xl`}
         >
+
           {!isManual && (
             <div
               className="solver-settings-tabs grid grid-cols-3"
@@ -13593,15 +13584,52 @@ return (
   >
     {!isManual && settingsTab === "search" && (
       <>
+        <div className="md:col-span-2 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border border-neutral-700 bg-neutral-950/50 px-3 py-2">
+          <span className="text-sm font-bold text-neutral-300">求解器</span>
+          <div role="group" aria-label="求解器" className="flex rounded-lg bg-neutral-900 p-1 text-xs font-bold">
+            {[["classic","舊版"],["v11","V11"]].map(([next,label]) => (
+              <button key={String(next)} type="button" disabled={solving || isReplaying || exportingGif}
+                aria-pressed={engine === next} onClick={() => setEngine(next)}
+                className={`rounded-md px-3 py-1.5 transition-colors ${engine === next
+                  ? "bg-blue-600 text-white" : "text-neutral-400 hover:bg-neutral-800"}`}>
+                {label}
+              </button>
+            ))}
+          </div>
+
+        </div>
         <ParamSlider
   label="目標首消 Combo"
-  value={initTargetCombo}
+  labelContent={
+    <span className="solver-hard-step-label inline-flex items-center gap-2">
+      <button type="button" role="switch" aria-checked={targetEnabled} aria-label="切換目標首消 Combo"
+        disabled={solving || isReplaying || exportingGif}
+        onClick={() => {
+          setTargetEnabled(v => !v);
+          clearSolutionPools();
+          setNeedsSolve(true);
+          stopToBase(true);
+          setPath([]);
+        }}
+        className={targetEnabled ? "solver-hard-step-switch is-enabled" : "solver-hard-step-switch"}>
+        <span />
+      </button>
+      <span>目標首消 Combo</span>
+    </span>
+  }
+  disabled={!targetEnabled}
+  disabledText="未啟用"
+  containerClassName="solver-hard-step-control"
+  value={targetValue}
   min={0}
-  max={stats.theoreticalMax || 1}
+  max={Math.max(1,stats.theoreticalMax || 0,targetValue)}
   step={1}
   inputMode="numeric"
   formatInput={(v) => String(v)}
-  onChange={(n) => setInitTargetCombo(parseInt(n, 10))}
+  onChange={(n) => {
+    targetEdited.current = true;
+    setInitTargetCombo(parseInt(n, 10));
+  }}
  />
       </>
     )}
@@ -13750,8 +13778,11 @@ return (
                   >
                     {renderOrbIcon(orb, "h-4 w-4")}
                   </span>
-                  <span className={remain < 0 ? "font-black text-red-400" : "font-bold text-neutral-400"}>
-                    {translateText(`版 ${stock} / 用 ${used} / 剩 ${remain}`, language)}
+                  <span className={remain < 0 ? "font-black text-red-400" : "font-bold text-neutral-400"}
+                    title={unified && autoRow0Expanded ? "各色上限共用一次角色符石換色" : undefined}>
+                    {unified
+                      ? <><span>上限</span> {stock} / <span>用</span> {used} / <span>剩</span> {remain}</>
+                      : translateText(`版 ${stock} / 用 ${used} / 剩 ${remain}`, language)}
                   </span>
                 </div>
                 <div className="solver-orb-rule-controls flex items-center gap-2">
@@ -13854,10 +13885,7 @@ return (
 <hr className="solver-rule-divider border-cyan-400/20" />
           <div className="solver-rule-add">
             <div className="solver-rule-add-grid grid">
-              {ruleAddOptions.length === 0 ? (
-                <span className="text-xs font-bold text-neutral-500">❌無可新增選項。</span>
-              ) : (
-                ruleAddOptions.map((opt) => (
+              {ruleAddOptions.map((opt) => (
                   <button
                     key={`add-opt-${opt.key}`}
                     type="button"
@@ -13867,8 +13895,7 @@ return (
                     {renderOrbIcon(opt.orb, "h-4 w-4")}
                     <span>消 {opt.size}</span>
                   </button>
-                ))
-              )}
+                ))}
             </div>
           </div>
         </div>
@@ -13879,70 +13906,73 @@ return (
     {!isManual && settingsTab === "shield" && (
   <div className="solver-shield-requirements md:col-span-3">
         <div className="space-y-2">
-          {/* 解盾 #1 */}
-          <div className="solver-shield-card rounded-2xl border border-neutral-800 bg-neutral-950/50 p-2">
-            <div className="flex items-center justify-between rounded-xl border border-white/10 bg-neutral-900/70 px-3 py-2">
-              <div className="flex items-center gap-2">
-                <span className="text-sm font-black text-pink-400 flex items-center gap-2">
-                  {specialPriorityExpanded[0] ? (
-                    "#1"
-                  ) : (
-                    <>{renderPriorityHeaderLabel("#1", specialPriority1)}</>
-                  )}
-                </span>
-              </div>
-
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => updateSpecialPriorityAt(0, { type: "none" })}
-                  className="rounded-xl px-3 py-1.5 text-xs font-black transition-all bg-neutral-800 text-white hover:bg-neutral-700"
-                >
-                  清除
+          {specialPriorities.map((sp, idx) => (
+            <div key={sp.slotId} data-shield-index={idx}
+              data-drag={shieldDrag?.from===idx?"source":shieldDrag?.to===idx?"target":undefined}
+              className="solver-shield-card rounded-2xl border bg-neutral-950/50 border-neutral-800">
+              <div className="flex items-center rounded-xl border border-white/10 bg-neutral-900/70">
+                <button type="button" className="touch-none select-none cursor-grab text-pink-400 font-black active:cursor-grabbing"
+                  aria-label={"移動解盾 #" + (idx+1)} title="上下拖曳或使用方向鍵調整順序"
+                  disabled={solving || isReplaying || exportingGif}
+                  onKeyDown={e=>{
+                    if(!["ArrowUp","ArrowDown"].includes(e.key))return;
+                    e.preventDefault();
+                    moveShield(idx,idx+(e.key==="ArrowUp"?-1:1));
+                  }}
+                  onPointerDown={e=>{
+                    if(!e.isPrimary || e.button!==0)return;
+                    e.currentTarget.setPointerCapture(e.pointerId);
+                    shieldPointer.current={id:e.pointerId,from:idx,x:e.clientX,y:e.clientY};
+                  }}
+                  onPointerMove={trackShieldDrag}
+                  onPointerUp={e=>{
+                    const pointer=shieldPointer.current;
+                    if(pointer?.id!==e.pointerId)return;
+                    cancelShieldDrag();
+                    if(pointer.active)moveShield(idx,shieldIndexAt(e));
+                  }}
+                  onPointerCancel={cancelShieldDrag}
+                  onLostPointerCapture={cancelShieldDrag}>
+                  ⠿ #{idx+1}
                 </button>
-
-                <button
-                  type="button"
-                  onClick={() => toggleSpecialPriorityExpanded(0)}
-                  className={`rounded-xl px-3 py-1.5 text-xs font-black transition-all ${
-                    specialPriorityExpanded[0]
-                      ? "bg-pink-400 text-black hover:bg-pink-300"
-                      : "bg-neutral-800 text-white hover:bg-neutral-700"
-                  }`}
-                >
-                  {specialPriorityExpanded[0] ? "收起" : "展開"}
-                </button>
-              </div>
-            </div>
-
-            {specialPriorityExpanded[0] && (
-              <div className="solver-shield-card-body mt-4">
-                <div className="grid grid-cols-2 md:grid-cols-7 gap-2">
-                  {[
-                    { key: "none", label: "無" },
+                <div className="relative flex min-w-0 flex-1 items-center gap-1 text-sm font-bold text-neutral-200">
+                  <span className="flex-1 truncate">{renderSpecialPriorityCompact(sp)}</span>
+                  <span aria-hidden="true" className="text-pink-300">▾</span>
+                  <select aria-label={"選擇解盾 #" + (idx+1)} value={sp.type}
+                    className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+                    onChange={e=>{
+                      const type=e.target.value;
+                      updateSpecialPriorityAt(idx,{type});
+                      setOpenShield(sp.slotId);
+                    }}>
+                    <option hidden disabled value="none">未設定</option>
+                    {[
                     { key: "clearCount", label: "首消n粒盾" },
                     { key: "equalFirst", label: "連擊相等盾" },
                     { key: "rect", label: "靈罩" },
                     { key: "cross", label: "十字盾" },
                     { key: "l", label: "L 字盾" },
                     { key: "t", label: "T 字盾" },
-                  ].map((item) => (
-                    <button
-                      key={item.key}
-                      onClick={() => updateSpecialPriorityAt(0, { type: item.key })}
-                      className={[
-                        "px-3 py-2 rounded-xl border text-sm font-black transition-all",
-                        specialPriority1.type === item.key
-                          ? "bg-pink-600 text-white border-pink-400/30"
-                          : "bg-neutral-900 text-neutral-400 border-neutral-800 hover:bg-neutral-800",
-                      ].join(" ")}
-                    >
-                      {item.label}
-                    </button>
-                  ))}
+                    ].map(item=><option key={item.key} value={item.key}>{item.label}</option>)}
+                  </select>
                 </div>
-
-                {specialPriority1.type === "clearCount" && (
+                {shieldDrag?.to===idx && shieldDrag.from!==idx ? (
+                  <span className="shield-swap-badge">與 #{shieldDrag.from+1} 交換</span>
+                ) : <div className="flex gap-1">
+                  <button type="button" className="rounded-lg bg-neutral-800 text-white hover:bg-neutral-700"
+                    onClick={()=>{updateSpecialPriorityAt(idx,makeDefaultPriority());if(openShield===sp.slotId)setOpenShield(null);}}>
+                    清除
+                  </button>
+                  <button type="button" disabled={sp.type==="none"} aria-expanded={openShield===sp.slotId}
+                    className="rounded-lg bg-neutral-800 text-white hover:bg-neutral-700 disabled:opacity-40 aria-expanded:bg-pink-600"
+                    onClick={()=>setOpenShield(openShield===sp.slotId?null:sp.slotId)}>
+                    {openShield===sp.slotId?"收起":"展開"}
+                  </button>
+                </div>}
+              </div>
+              {openShield===sp.slotId && sp.type!=="none" && (
+                <div className="solver-shield-card-body">
+                {sp.type === "clearCount" && (
                   <div className="solver-shield-clear-count flex flex-col">
                     <div className="solver-shield-inline-control flex items-center">
                       <span className="text-sm font-bold text-neutral-400">總粒數</span>
@@ -13951,14 +13981,14 @@ return (
                         type="number"
                         min={3}
                         max={30}
-                        value={specialPriority1.clearCount}
+                        value={sp.clearCount}
                         onChange={(e) =>
-                          updateSpecialPriorityAt(0, {
+                          updateSpecialPriorityAt(idx, {
                             clearCount: e.target.value,
                           })
                         }
                         onBlur={(e) =>
-                          updateSpecialPriorityAt(0, {
+                          updateSpecialPriorityAt(idx, {
                             clearCount: Math.max(
                               3,
                               Math.min(30, Number(e.target.value) || 3)
@@ -13978,35 +14008,35 @@ return (
                         step={1}
                         value={Math.max(
                           3,
-                          Math.min(30, Number(specialPriority1.clearCount) || 3)
+                          Math.min(30, Number(sp.clearCount) || 3)
                         )}
                         onChange={(e) =>
-                          updateSpecialPriorityAt(0, {
+                          updateSpecialPriorityAt(idx, {
                             clearCount: Number(e.target.value),
                           })
                         }
                         className="min-w-0 flex-1 accent-pink-500 cursor-pointer"
                       />
                       <span className="solver-shield-description text-neutral-500">
-                        首消 {Math.max(3, Math.min(30, Number(specialPriority1.clearCount) || 3))} 顆符石。
+                        首消 {Math.max(3, Math.min(30, Number(sp.clearCount) || 3))} 顆符石。
                       </span>
                     </div>
                   </div>
                 )}
 
-                {specialPriority1.type === "equalFirst" && (
+                {sp.type === "equalFirst" && (
                   <div className="solver-shield-equal flex items-center">
                     <div className="solver-shield-orb-options flex flex-wrap">
                       {EQUAL_FIRST_OPTIONS.map((opt) => {
                         const active = normalizeSelectedEqualOrbs(
-                          specialPriority1.equalOrbs
+                          sp.equalOrbs
                         ).includes(opt.value);
 
                         return (
                           <button
                             key={opt.value}
                             type="button"
-                            onClick={() => toggleEqualOrbAt(0, opt.value)}
+                            onClick={() => toggleEqualOrbAt(idx, opt.value)}
                             className={[
                               "px-2 py-2 rounded-xl border text-sm font-black transition-all",
                               active
@@ -14026,13 +14056,13 @@ return (
                   </div>
                 )}
 
-                {specialPriority1.type === "rect" && (
+                {sp.type === "rect" && (
                   <div className="flex flex-wrap items-center gap-3">
                     <span className="text-sm font-bold text-neutral-400">m</span>
                     <select
-                      value={specialPriority1.rectM}
+                      value={sp.rectM}
                       onChange={(e) =>
-                        updateSpecialPriorityAt(0, { rectM: Number(e.target.value) })
+                        updateSpecialPriorityAt(idx, { rectM: Number(e.target.value) })
                       }
                       className="px-3 py-2 rounded-xl bg-neutral-900 border border-neutral-800 text-pink-300 font-black"
                     >
@@ -14045,9 +14075,9 @@ return (
 
                     <span className="text-sm font-bold text-neutral-400">n</span>
                     <select
-                      value={specialPriority1.rectN}
+                      value={sp.rectN}
                       onChange={(e) =>
-                        updateSpecialPriorityAt(0, { rectN: Number(e.target.value) })
+                        updateSpecialPriorityAt(idx, { rectN: Number(e.target.value) })
                       }
                       className="px-3 py-2 rounded-xl bg-neutral-900 border border-neutral-800 text-pink-300 font-black"
                     >
@@ -14060,8 +14090,8 @@ return (
 
                     <span className="text-sm font-bold text-neutral-400"></span>
                     {renderSpecialOrbPicker(
-                      specialPriority1.rectOrb,
-                      (orb) => updateSpecialPriorityAt(0, { rectOrb: Number(orb) }),
+                      sp.rectOrb,
+                      (orb) => updateSpecialPriorityAt(idx, { rectOrb: Number(orb) }),
                       true
                     )}
 
@@ -14071,16 +14101,16 @@ return (
                   </div>
                 )}
 
-                {(specialPriority1.type === "cross" ||
-                  specialPriority1.type === "l" ||
-                  specialPriority1.type === "t") && (
+                {(sp.type === "cross" ||
+                  sp.type === "l" ||
+                  sp.type === "t") && (
                   <div className="flex flex-wrap items-center gap-3">
                     <span className="text-sm font-bold text-neutral-400">數量</span>
 
                     <select
-                      value={specialPriority1.count}
+                      value={sp.count}
                       onChange={(e) =>
-                        updateSpecialPriorityAt(0, { count: Number(e.target.value) })
+                        updateSpecialPriorityAt(idx, { count: Number(e.target.value) })
                       }
                       className="px-3 py-2 rounded-xl bg-neutral-900 border border-neutral-800 text-pink-300 font-black"
                     >
@@ -14091,474 +14121,29 @@ return (
 
                     <span className="text-sm font-bold text-neutral-400"></span>
                     {renderSpecialOrbPicker(
-                      specialPriority1.orb,
-                      (orb) => updateSpecialPriorityAt(0, { orb: Number(orb) }),
+                      sp.orb,
+                      (orb) => updateSpecialPriorityAt(idx, { orb: Number(orb) }),
                       true
                     )}
 
                     <span className="solver-shield-description text-neutral-500">
-                      首消至少形成 {specialPriority1.count} 組
-                      {getSpecialShapeLabel(specialPriority1.type)}形狀。
+                      首消至少形成 {sp.count} 組
+                      {getSpecialShapeLabel(sp.type)}形狀。
                     </span>
                   </div>
                 )}
-              </div>
-            )}
-          </div>
-
-          {/* 解盾 #2 */}
-          <div className="solver-shield-card rounded-2xl border border-neutral-800 bg-neutral-950/50 p-2">
-            <div className="flex items-center justify-between rounded-xl border border-white/10 bg-neutral-900/70 px-3 py-2">
-              <div className="flex items-center gap-2">
-                <span className="text-sm font-black text-pink-400 flex items-center gap-2">
-                  {specialPriorityExpanded[1] ? (
-                    "#2"
-                  ) : (
-                    <>{renderPriorityHeaderLabel("#2", specialPriority2)}</>
-                  )}
-                </span>
-              </div>
-
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => updateSpecialPriorityAt(1, { type: "none" })}
-                  className="rounded-xl px-3 py-1.5 text-xs font-black transition-all bg-neutral-800 text-white hover:bg-neutral-700"
-                >
-                  清除
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => toggleSpecialPriorityExpanded(1)}
-                  className={`rounded-xl px-3 py-1.5 text-xs font-black transition-all ${
-                    specialPriorityExpanded[1]
-                      ? "bg-pink-400 text-black hover:bg-pink-300"
-                      : "bg-neutral-800 text-white hover:bg-neutral-700"
-                  }`}
-                >
-                  {specialPriorityExpanded[1] ? "收起" : "展開"}
-                </button>
-              </div>
-            </div>
-
-            {specialPriorityExpanded[1] && (
-              <div className="solver-shield-card-body mt-4">
-                <div className="grid grid-cols-2 md:grid-cols-7 gap-2">
-                  {[
-                    { key: "none", label: "無" },
-                    { key: "clearCount", label: "首消n粒盾" },
-                    { key: "equalFirst", label: "連擊相等盾" },
-                    { key: "rect", label: "靈罩" },
-                    { key: "cross", label: "十字盾" },
-                    { key: "l", label: "L 字盾" },
-                    { key: "t", label: "T 字盾" },
-                  ].map((item) => (
-                    <button
-                      key={item.key}
-                      onClick={() => updateSpecialPriorityAt(1, { type: item.key })}
-                      className={[
-                        "px-3 py-2 rounded-xl border text-sm font-black transition-all",
-                        specialPriority2.type === item.key
-                          ? "bg-pink-600 text-white border-pink-400/30"
-                          : "bg-neutral-900 text-neutral-400 border-neutral-800 hover:bg-neutral-800",
-                      ].join(" ")}
-                    >
-                      {item.label}
-                    </button>
-                  ))}
                 </div>
-
-                {specialPriority2.type === "clearCount" && (
-                  <div className="solver-shield-clear-count flex flex-col">
-                    <div className="solver-shield-inline-control flex items-center">
-                      <span className="text-sm font-bold text-neutral-400">總粒數</span>
-
-                      <input
-                        type="number"
-                        min={3}
-                        max={30}
-                        value={specialPriority2.clearCount}
-                        onChange={(e) =>
-                          updateSpecialPriorityAt(1, {
-                            clearCount: e.target.value,
-                          })
-                        }
-                        onBlur={(e) =>
-                          updateSpecialPriorityAt(1, {
-                            clearCount: Math.max(
-                              3,
-                              Math.min(30, Number(e.target.value) || 3)
-                            ),
-                          })
-                        }
-                        onKeyDown={(e) => {
-                          if (e.key === "Enter") e.currentTarget.blur();
-                        }}
-                        className="w-20 px-2 py-1 rounded-lg bg-neutral-900 border border-neutral-800 text-pink-300 font-black text-right appearance-none [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none [-moz-appearance:textfield]"
-                      />
-
-                      <input
-                        type="range"
-                        min={3}
-                        max={30}
-                        step={1}
-                        value={Math.max(
-                          3,
-                          Math.min(30, Number(specialPriority2.clearCount) || 3)
-                        )}
-                        onChange={(e) =>
-                          updateSpecialPriorityAt(1, {
-                            clearCount: Number(e.target.value),
-                          })
-                        }
-                        className="min-w-0 flex-1 accent-pink-500 cursor-pointer"
-                      />
-                      <span className="solver-shield-description text-neutral-500">
-                        首消 {Math.max(3, Math.min(30, Number(specialPriority2.clearCount) || 3))} 顆符石。
-                      </span>
-                    </div>
-                  </div>
-                )}
-
-                {specialPriority2.type === "equalFirst" && (
-                  <div className="solver-shield-equal flex items-center">
-                    <div className="solver-shield-orb-options flex flex-wrap">
-                      {EQUAL_FIRST_OPTIONS.map((opt) => {
-                        const active = normalizeSelectedEqualOrbs(
-                          specialPriority2.equalOrbs
-                        ).includes(opt.value);
-
-                        return (
-                          <button
-                            key={opt.value}
-                            type="button"
-                            onClick={() => toggleEqualOrbAt(1, opt.value)}
-                            className={[
-                              "px-2 py-2 rounded-xl border text-sm font-black transition-all",
-                              active
-                                ? "bg-pink-600 text-white border-pink-400/30"
-                                : "bg-neutral-900 text-neutral-400 border-neutral-800 hover:bg-neutral-800",
-                            ].join(" ")}
-                          >
-                            {renderOrbIcon(opt.value, "h-5 w-5")}
-                          </button>
-                        );
-                      })}
-                    </div>
-
-                    <span className="solver-shield-description text-neutral-500">
-                      所選種類的首消組數需相同且至少1組。
-                    </span>
-                  </div>
-                )}
-
-                {specialPriority2.type === "rect" && (
-                  <div className="flex flex-wrap items-center gap-3">
-                    <span className="text-sm font-bold text-neutral-400">m</span>
-                    <select
-                      value={specialPriority2.rectM}
-                      onChange={(e) =>
-                        updateSpecialPriorityAt(1, { rectM: Number(e.target.value) })
-                      }
-                      className="px-3 py-2 rounded-xl bg-neutral-900 border border-neutral-800 text-pink-300 font-black"
-                    >
-                      {RECT_M_OPTIONS.map((v) => (
-                        <option key={v} value={v}>
-                          {v}
-                        </option>
-                      ))}
-                    </select>
-
-                    <span className="text-sm font-bold text-neutral-400">n</span>
-                    <select
-                      value={specialPriority2.rectN}
-                      onChange={(e) =>
-                        updateSpecialPriorityAt(1, { rectN: Number(e.target.value) })
-                      }
-                      className="px-3 py-2 rounded-xl bg-neutral-900 border border-neutral-800 text-pink-300 font-black"
-                    >
-                      {RECT_N_OPTIONS.map((v) => (
-                        <option key={v} value={v}>
-                          {v}
-                        </option>
-                      ))}
-                    </select>
-
-                    <span className="text-sm font-bold text-neutral-400"></span>
-                    {renderSpecialOrbPicker(
-                      specialPriority2.rectOrb,
-                      (orb) => updateSpecialPriorityAt(1, { rectOrb: Number(orb) }),
-                      true
-                    )}
-
-                    <span className="solver-shield-description text-xs text-neutral-500">
-                      首消至少形成 1 組 m*n 的完整矩形。
-                    </span>
-                  </div>
-                )}
-
-                {(specialPriority2.type === "cross" ||
-                  specialPriority2.type === "l" ||
-                  specialPriority2.type === "t") && (
-                  <div className="flex flex-wrap items-center gap-3">
-                    <span className="text-sm font-bold text-neutral-400">數量</span>
-
-                    <select
-                      value={specialPriority2.count}
-                      onChange={(e) =>
-                        updateSpecialPriorityAt(1, { count: Number(e.target.value) })
-                      }
-                      className="px-3 py-2 rounded-xl bg-neutral-900 border border-neutral-800 text-pink-300 font-black"
-                    >
-                      <option value={1}>1</option>
-                      <option value={2}>2</option>
-                      <option value={3}>3</option>
-                    </select>
-
-                    <span className="text-sm font-bold text-neutral-400"></span>
-                    {renderSpecialOrbPicker(
-                      specialPriority2.orb,
-                      (orb) => updateSpecialPriorityAt(1, { orb: Number(orb) }),
-                      true
-                    )}
-
-                    <span className="solver-shield-description text-neutral-500">
-                      首消至少形成 {specialPriority2.count} 組
-                      {getSpecialShapeLabel(specialPriority2.type)}形狀。
-                    </span>
-                  </div>
-                )}
-              </div>
-            )}
-          </div>
-
-          {/* 解盾 #3 */}
-          <div className="solver-shield-card rounded-2xl border border-neutral-800 bg-neutral-950/50 p-2">
-            <div className="flex items-center justify-between rounded-xl border border-white/10 bg-neutral-900/70 px-3 py-2">
-              <div className="flex items-center gap-2">
-                <span className="text-sm font-black text-pink-400 flex items-center gap-2">
-                  {specialPriorityExpanded[2] ? (
-                    "#3"
-                  ) : (
-                    <>{renderPriorityHeaderLabel("#3", specialPriority3)}</>
-                  )}
-                </span>
-              </div>
-
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => updateSpecialPriorityAt(2, { type: "none" })}
-                  className="rounded-xl px-3 py-1.5 text-xs font-black transition-all bg-neutral-800 text-white hover:bg-neutral-700"
-                >
-                  清除
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => toggleSpecialPriorityExpanded(2)}
-                  className={`rounded-xl px-3 py-1.5 text-xs font-black transition-all ${
-                    specialPriorityExpanded[2]
-                      ? "bg-pink-400 text-black hover:bg-pink-300"
-                      : "bg-neutral-800 text-white hover:bg-neutral-700"
-                  }`}
-                >
-                  {specialPriorityExpanded[2] ? "收起" : "展開"}
-                </button>
-              </div>
+              )}
             </div>
-
-            {specialPriorityExpanded[2] && (
-              <div className="solver-shield-card-body mt-4">
-                <div className="grid grid-cols-2 md:grid-cols-7 gap-2">
-                  {[
-                    { key: "none", label: "無" },
-                    { key: "clearCount", label: "首消n粒盾" },
-                    { key: "equalFirst", label: "連擊相等盾" },
-                    { key: "rect", label: "靈罩" },
-                    { key: "cross", label: "十字盾" },
-                    { key: "l", label: "L 字盾" },
-                    { key: "t", label: "T 字盾" },
-                  ].map((item) => (
-                    <button
-                      key={item.key}
-                      onClick={() => updateSpecialPriorityAt(2, { type: item.key })}
-                      className={[
-                        "px-3 py-2 rounded-xl border text-sm font-black transition-all",
-                        specialPriority3.type === item.key
-                          ? "bg-pink-600 text-white border-pink-400/30"
-                          : "bg-neutral-900 text-neutral-400 border-neutral-800 hover:bg-neutral-800",
-                      ].join(" ")}
-                    >
-                      {item.label}
-                    </button>
-                  ))}
-                </div>
-
-                {specialPriority3.type === "clearCount" && (
-                  <div className="solver-shield-clear-count flex flex-col">
-                    <div className="solver-shield-inline-control flex items-center">
-                      <span className="text-sm font-bold text-neutral-400">總粒數</span>
-
-                      <input
-                        type="number"
-                        min={3}
-                        max={30}
-                        value={specialPriority3.clearCount}
-                        onChange={(e) =>
-                          updateSpecialPriorityAt(2, {
-                            clearCount: e.target.value,
-                          })
-                        }
-                        onBlur={(e) =>
-                          updateSpecialPriorityAt(2, {
-                            clearCount: Math.max(
-                              3,
-                              Math.min(30, Number(e.target.value) || 3)
-                            ),
-                          })
-                        }
-                        onKeyDown={(e) => {
-                          if (e.key === "Enter") e.currentTarget.blur();
-                        }}
-                        className="w-20 px-2 py-1 rounded-lg bg-neutral-900 border border-neutral-800 text-pink-300 font-black text-right appearance-none [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none [-moz-appearance:textfield]"
-                      />
-
-                      <input
-                        type="range"
-                        min={3}
-                        max={30}
-                        step={1}
-                        value={Math.max(
-                          3,
-                          Math.min(30, Number(specialPriority3.clearCount) || 3)
-                        )}
-                        onChange={(e) =>
-                          updateSpecialPriorityAt(2, {
-                            clearCount: Number(e.target.value),
-                          })
-                        }
-                        className="min-w-0 flex-1 accent-pink-500 cursor-pointer"
-                      />
-                      <span className="solver-shield-description text-neutral-500">
-                        首消 {Math.max(3, Math.min(30, Number(specialPriority3.clearCount) || 3))} 顆符石。
-                      </span>
-                    </div>
-                  </div>
-                )}
-
-                {specialPriority3.type === "equalFirst" && (
-                  <div className="solver-shield-equal flex items-center">
-                    <div className="solver-shield-orb-options flex flex-wrap">
-                      {EQUAL_FIRST_OPTIONS.map((opt) => {
-                        const active = normalizeSelectedEqualOrbs(
-                          specialPriority3.equalOrbs
-                        ).includes(opt.value);
-
-                        return (
-                          <button
-                            key={opt.value}
-                            type="button"
-                            onClick={() => toggleEqualOrbAt(2, opt.value)}
-                            className={[
-                              "px-2 py-2 rounded-xl border text-sm font-black transition-all",
-                              active
-                                ? "bg-pink-600 text-white border-pink-400/30"
-                                : "bg-neutral-900 text-neutral-400 border-neutral-800 hover:bg-neutral-800",
-                            ].join(" ")}
-                          >
-                            {renderOrbIcon(opt.value, "h-5 w-5")}
-                          </button>
-                        );
-                      })}
-                    </div>
-
-                    <span className="solver-shield-description text-neutral-500">
-                      所選種類的首消組數需相同且至少1組。
-                    </span>
-                  </div>
-                )}
-
-                {specialPriority3.type === "rect" && (
-                  <div className="flex flex-wrap items-center gap-3">
-                    <span className="text-sm font-bold text-neutral-400">m</span>
-                    <select
-                      value={specialPriority3.rectM}
-                      onChange={(e) =>
-                        updateSpecialPriorityAt(2, { rectM: Number(e.target.value) })
-                      }
-                      className="px-3 py-2 rounded-xl bg-neutral-900 border border-neutral-800 text-pink-300 font-black"
-                    >
-                      {RECT_M_OPTIONS.map((v) => (
-                        <option key={v} value={v}>
-                          {v}
-                        </option>
-                      ))}
-                    </select>
-
-                    <span className="text-sm font-bold text-neutral-400">n</span>
-                    <select
-                      value={specialPriority3.rectN}
-                      onChange={(e) =>
-                        updateSpecialPriorityAt(2, { rectN: Number(e.target.value) })
-                      }
-                      className="px-3 py-2 rounded-xl bg-neutral-900 border border-neutral-800 text-pink-300 font-black"
-                    >
-                      {RECT_N_OPTIONS.map((v) => (
-                        <option key={v} value={v}>
-                          {v}
-                        </option>
-                      ))}
-                    </select>
-
-                    <span className="text-sm font-bold text-neutral-400"></span>
-                    {renderSpecialOrbPicker(
-                      specialPriority3.rectOrb,
-                      (orb) => updateSpecialPriorityAt(2, { rectOrb: Number(orb) }),
-                      true
-                    )}
-
-                    <span className="solver-shield-description text-xs text-neutral-500">
-                      首消至少形成 1 組 m*n 的完整矩形。
-                    </span>
-                  </div>
-                )}
-
-                {(specialPriority3.type === "cross" ||
-                  specialPriority3.type === "l" ||
-                  specialPriority3.type === "t") && (
-                  <div className="flex flex-wrap items-center gap-3">
-                    <span className="text-sm font-bold text-neutral-400">數量</span>
-
-                    <select
-                      value={specialPriority3.count}
-                      onChange={(e) =>
-                        updateSpecialPriorityAt(2, { count: Number(e.target.value) })
-                      }
-                      className="px-3 py-2 rounded-xl bg-neutral-900 border border-neutral-800 text-pink-300 font-black"
-                    >
-                      <option value={1}>1</option>
-                      <option value={2}>2</option>
-                      <option value={3}>3</option>
-                    </select>
-
-                    <span className="text-sm font-bold text-neutral-400"></span>
-                    {renderSpecialOrbPicker(
-                      specialPriority3.orb,
-                      (orb) => updateSpecialPriorityAt(2, { orb: Number(orb) }),
-                      true
-                    )}
-
-                    <span className="solver-shield-description text-neutral-500">
-                      首消至少形成 {specialPriority3.count} 組
-                      {getSpecialShapeLabel(specialPriority3.type)}形狀。
-                    </span>
-                  </div>
-                )}
-              </div>
-            )}
-          </div>
+          ))}
+          {shieldDrag && createPortal(
+            <div className="shield-drag-preview" ref={shieldPreview} aria-hidden="true"
+              style={{transform:`translate3d(${shieldDrag.x}px,${shieldDrag.y}px,0)`}}>
+              <strong>⠿ #{shieldDrag.from+1}</strong>
+              <span>{renderSpecialPriorityCompact(specialPriorities[shieldDrag.from])}</span>
+              {shieldDrag.to<0 ? <b>取消</b> : shieldDrag.to!==shieldDrag.from && <b>⇄ #{shieldDrag.to+1}</b>}
+            </div>,document.body
+          )}
         </div>
   </div>
 )}
@@ -14668,7 +14253,7 @@ return (
 </div>
 
   <div className="grid grid-cols-6 gap-0">
-  {displayBoard.map((row, r) => {
+  {renderBoard.map((row, r) => {
     if (!isManual && !autoRow0Expanded && r === 0) {
       return null;
     }
@@ -14738,6 +14323,7 @@ const visualImg = Object.values(ORB_TYPES).find(
   isMoving ? "opacity-20 z-40" : "opacity-100"
 }`}
             >
+
 				{orb === -1 || visualOrbId === -1 ? (
   <div className="w-full h-full bg-black/20 border border-white/10" />
 ) : (
@@ -15233,7 +14819,12 @@ const visualImg = Object.values(ORB_TYPES).find(
       ? [
           {
             key: "solve",
-            node: (
+            node: solving && unified ? (
+              <button type="button" onClick={() => unifiedJob.current?.abort()}
+                className="w-full min-w-0 flex items-center justify-center gap-1 py-3 rounded-2xl text-sm font-black border border-rose-400/40 bg-rose-900 hover:bg-rose-800 text-white">
+                <Square size={15} /> 停止搜尋
+              </button>
+            ) : (
               <button
                 onClick={solve}
                 disabled={
@@ -15254,7 +14845,7 @@ const visualImg = Object.values(ORB_TYPES).find(
                 ].join(" ")}
                 title={
                   !ruleValidation.ok
-                    ? "請先修正底層條件的衝突設定"
+                    ? undefined
                     : needsSolve
                     ? "盤面已變更，請重新求解"
                     : "盤面未變更"
@@ -15829,7 +15420,7 @@ const visualImg = Object.values(ORB_TYPES).find(
             <strong className="solver-help-copy block text-xs font-semibold text-neutral-300">
               自動模式會依設定搜尋路徑，並在限制內盡量最佳化。
               結果會顯示首消/天降 Combo 與步數，便於比較。
-              可切換 Combo 優先或步數優先。
+              紅綠只表示符石和解盾需求是否達成。開啟首消目標時，優先選達標或最接近目標的解。步數模式先比步數，同步數選總 Combo 最高。消除模式先比總 Combo，同分選最短路徑。
             </strong>
 
             <div className="solver-help-actions mt-3 flex flex-wrap items-center gap-2">
@@ -16464,6 +16055,33 @@ const roundToStep = (v, step, min = 0) => {
   const k = Math.round((v - base) / s);
   return base + k * s;
 };
+
+function SolutionIndicators({slots, clearStatus = null}) {
+  const badge = (state, label, isClear = false) => (
+    <span key={label} aria-label={label} title={label}
+      className={"solver-status-badge rounded-md border " + (
+        state === null ? "text-white/35 border-white/10 bg-white/5" :
+        !state ? "text-rose-300 border-rose-400/30 bg-rose-400/10" :
+        isClear ? "solver-clear-hit" :
+        "text-emerald-300 border-emerald-400/30 bg-emerald-400/10"
+      )}>
+      {state === null ? "-" : state ? "✓" : "✕"}
+    </span>
+  );
+  return (
+    <div className="solver-shield-indicators mt-1 flex items-center text-[11px] font-black text-white/70">
+      <span className="solver-status-label">解盾</span>
+      {[0,1,2].map(i => {
+        const item = slots?.[i];
+        return badge(!item || item.type === "none" ? null : item.done,
+          "#" + (i+1) + " " + (item?.label ?? "未設定"));
+      })}
+      <span className="text-white/30" aria-hidden="true">|</span>
+      <span className="solver-status-label">消除</span>
+      {badge(clearStatus, "優先消除需求", true)}
+    </div>
+  );
+}
 
 const ParamSlider = ({
   label,

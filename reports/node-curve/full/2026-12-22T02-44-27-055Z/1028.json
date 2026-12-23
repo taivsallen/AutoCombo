@@ -1,0 +1,1 @@
+{"i":11,"id":"fresh-marks","set":"history","seed":12011,"rep":0,"cap":80,"mode":"steps","constrained":false,"n":50000,"ms":1000,"elapsed":993.1784000000916,"passes":0,"expanded":73280,"batches":11,"inferenceMs":84.91639999859035,"legal":true,"success":true,"conditions":true,"target":null,"initialCombos":1,"combos":1,"steps":3,"rank":[1,0,1,1,-3],"path":[[2,2],[2,3],[3,3],[3,4]]}

@@ -1,0 +1,98 @@
+[
+  {
+    "engine": "pure",
+    "key": "ordinary-1/30",
+    "ms": 2311.42,
+    "original": 3643.17
+  },
+  {
+    "engine": "v4",
+    "key": "ordinary-1/30",
+    "ms": 703.65,
+    "original": 541.58
+  },
+  {
+    "engine": "v4",
+    "key": "ordinary-1/80",
+    "ms": 861.02,
+    "original": 609.2
+  },
+  {
+    "engine": "pure",
+    "key": "ordinary-1/80",
+    "ms": 5241.07,
+    "original": 3183.82
+  },
+  {
+    "engine": "pure",
+    "key": "ordered_requirements-1/30",
+    "ms": 2290.02,
+    "original": 2185.17
+  },
+  {
+    "engine": "v4",
+    "key": "ordered_requirements-1/30",
+    "ms": 908.03,
+    "original": 652.75
+  },
+  {
+    "engine": "v4",
+    "key": "ordered_requirements-1/80",
+    "ms": 735.03,
+    "original": 766.77
+  },
+  {
+    "engine": "pure",
+    "key": "ordered_requirements-1/80",
+    "ms": 2409.12,
+    "original": 2278.67
+  },
+  {
+    "engine": "pure",
+    "key": "mixed_clear_rules-1/30",
+    "ms": 3743.19,
+    "original": 3318.96
+  },
+  {
+    "engine": "v4",
+    "key": "mixed_clear_rules-1/30",
+    "ms": 1061.08,
+    "original": 1225.15
+  },
+  {
+    "engine": "v4",
+    "key": "mixed_clear_rules-1/80",
+    "ms": 1106.07,
+    "original": 994.16
+  },
+  {
+    "engine": "pure",
+    "key": "mixed_clear_rules-1/80",
+    "ms": 4464.1,
+    "original": 3470.39
+  },
+  {
+    "engine": "pure",
+    "key": "triple-23-6/80",
+    "ms": 2131.81,
+    "original": 2462.14
+  },
+  {
+    "engine": "v4",
+    "key": "triple-23-6/80",
+    "ms": 670.37,
+    "original": 503.83
+  },
+  {
+    "engine": "v4",
+    "key": "triple-23-6/30",
+    "ms": 569.75,
+    "original": 450.93
+  },
+  {
+    "engine": "pure",
+    "key": "triple-23-6/30",
+    "ms": 1588.86,
+    "original": 2341.89
+  }
+]

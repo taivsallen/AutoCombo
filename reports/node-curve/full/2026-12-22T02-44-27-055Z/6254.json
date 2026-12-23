@@ -1,0 +1,1 @@
+{"i":71,"id":"v10-equal","set":"history","seed":12071,"rep":0,"cap":30,"mode":"steps","constrained":true,"n":50000,"ms":1500,"elapsed":1497.6671000011265,"passes":2,"expanded":57753,"batches":6,"inferenceMs":136.77510000020266,"legal":true,"success":false,"conditions":false,"target":2,"initialCombos":2,"combos":2,"steps":1,"rank":[1,0,1,2,-1],"path":[[4,0],[4,1]]}

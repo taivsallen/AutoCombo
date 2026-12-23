@@ -1,0 +1,1 @@
+{"i":13,"id":"fresh-cross","set":"history","seed":12013,"rep":0,"cap":80,"mode":"steps","constrained":true,"n":10000,"ms":300,"elapsed":294.39890000000014,"passes":1,"expanded":4326,"batches":0,"inferenceMs":18.855000000001382,"legal":true,"success":true,"conditions":true,"target":null,"initialCombos":1,"combos":1,"steps":1,"rank":[1,6,1,1,-1],"path":[[4,0],[3,0]]}

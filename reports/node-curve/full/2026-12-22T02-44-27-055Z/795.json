@@ -1,0 +1,1 @@
+{"i":9,"id":"fresh-no-skyfall","set":"history","seed":12009,"rep":0,"cap":30,"mode":"steps","constrained":false,"n":50000,"ms":100,"elapsed":96.03299999982119,"passes":0,"expanded":6144,"batches":0,"inferenceMs":8.287000000011176,"legal":true,"success":true,"conditions":true,"target":null,"initialCombos":1,"combos":1,"steps":1,"rank":[1,0,1,1,-1],"path":[[2,1],[2,2]]}

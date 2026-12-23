@@ -1,0 +1,26 @@
+{
+  "node": "v24.11.1",
+  "budget": 3000,
+  "model": "158294f97753a7c7217a8a06c23ae189db6cc59179f8e6110ccdc1c40ba0557a",
+  "fixtures": "2f1c8efb23ea55861253c81a309891f5b111e1c1b79479b45f06a9474bb56d84",
+  "web": "805eb2cf52b12e68a2180744b8919af8b5265cb3b77541112d149ae2b4d3b168",
+  "config": {
+    "beamWidth": 440,
+    "maxNodes": 50000,
+    "timeBudgetMs": 0,
+    "evalWorkers": 1,
+    "browserYield": false,
+    "humanPlanner": false,
+    "reversePlanner": false,
+    "reverseMaxSteps": 60,
+    "deferMoveMaterialization": true,
+    "cheapLocalGuidance": true,
+    "cheapLegacyReserve": 0.25,
+    "cheapEvalScale": 2,
+    "cheapEvalConstraintScale": 2.5,
+    "stepPenalty": 0,
+    "potentialWeight": 10,
+    "clearedWeight": 300,
+    "hardStepLimitEnabled": true
+  }
+}

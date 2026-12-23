@@ -1,0 +1,26 @@
+{
+  "board": [
+    [0,0,0,0,0,0],
+    [0,0,0,1,1,1],
+    [2,1,5,2,2,2],
+    [1,1,1,5,5,3],
+    [3,1,0,5,0,0],
+    [4,4,4,3,3,3]
+  ],
+  "maxSteps": 2, "skyfall": true, "diagonal": true, "useRow0": true,
+  "goals": {
+    "requirements": [
+      ["=", ["count", "group", {"wave": 0, "orb": 1, "size": 5}], 1],
+      ["=", ["count", "group", {"wave": 0, "orb": 0, "size": 3}], 2]
+    ],
+    "shields": [
+      ["=", ["sum", "group", "size", {"wave": 0}], 23],
+      ["and",
+        [">", ["count", "group", {"wave": 0, "orb": 0}], 0],
+        ["=", ["count", "group", {"wave": 0, "orb": 0}], ["count", "group", {"wave": 0, "orb": 1}]]
+      ],
+      [">=", ["count", "group", {"wave": 0, "orb": 1, "size": 5, "pattern": [8642]}], 1]
+    ],
+    "target": ["=", ["count", "group", {"wave": 0}], 7]
+  }
+}

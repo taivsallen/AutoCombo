@@ -1,0 +1,1211 @@
+[
+  {
+    "id": "ordinary-2",
+    "incumbent": 17,
+    "ms": 616,
+    "method": "depth",
+    "extra": [],
+    "layers": [],
+    "witness": {
+      "legal": true,
+      "errors": [],
+      "requirements": [],
+      "shields": [],
+      "target": true,
+      "success": true,
+      "signature": "3|0",
+      "initialCombos": 3,
+      "skyfallCombos": 0,
+      "combos": 3,
+      "steps": 15,
+      "rank": [
+        1,
+        0,
+        1,
+        3,
+        -15
+      ],
+      "path": [
+        {
+          "r": 2,
+          "c": 2
+        },
+        {
+          "r": 2,
+          "c": 1
+        },
+        {
+          "r": 2,
+          "c": 0
+        },
+        {
+          "r": 3,
+          "c": 0
+        },
+        {
+          "r": 3,
+          "c": 1
+        },
+        {
+          "r": 2,
+          "c": 1
+        },
+        {
+          "r": 2,
+          "c": 2
+        },
+        {
+          "r": 3,
+          "c": 2
+        },
+        {
+          "r": 3,
+          "c": 3
+        },
+        {
+          "r": 4,
+          "c": 3
+        },
+        {
+          "r": 4,
+          "c": 4
+        },
+        {
+          "r": 3,
+          "c": 4
+        },
+        {
+          "r": 3,
+          "c": 5
+        },
+        {
+          "r": 2,
+          "c": 5
+        },
+        {
+          "r": 2,
+          "c": 4
+        },
+        {
+          "r": 2,
+          "c": 3
+        }
+      ]
+    },
+    "shortestProven": true,
+    "exhaustedThrough": 14,
+    "nodes": 179003
+  },
+  {
+    "id": "start_end_markers-2",
+    "incumbent": 13,
+    "ms": 61,
+    "method": "depth",
+    "extra": [],
+    "layers": [],
+    "witness": {
+      "legal": true,
+      "errors": [],
+      "requirements": [],
+      "shields": [],
+      "target": true,
+      "success": true,
+      "signature": "3|0",
+      "initialCombos": 3,
+      "skyfallCombos": 0,
+      "combos": 3,
+      "steps": 13,
+      "rank": [
+        1,
+        0,
+        1,
+        3,
+        -13
+      ],
+      "path": [
+        {
+          "r": 2,
+          "c": 2
+        },
+        {
+          "r": 3,
+          "c": 2
+        },
+        {
+          "r": 4,
+          "c": 2
+        },
+        {
+          "r": 4,
+          "c": 1
+        },
+        {
+          "r": 5,
+          "c": 1
+        },
+        {
+          "r": 5,
+          "c": 2
+        },
+        {
+          "r": 4,
+          "c": 2
+        },
+        {
+          "r": 4,
+          "c": 1
+        },
+        {
+          "r": 3,
+          "c": 1
+        },
+        {
+          "r": 3,
+          "c": 0
+        },
+        {
+          "r": 2,
+          "c": 0
+        },
+        {
+          "r": 2,
+          "c": 1
+        },
+        {
+          "r": 2,
+          "c": 2
+        },
+        {
+          "r": 2,
+          "c": 3
+        }
+      ]
+    },
+    "shortestProven": true,
+    "exhaustedThrough": 12,
+    "nodes": 15866
+  },
+  {
+    "id": "ordered_requirements-1",
+    "incumbent": 8,
+    "ms": 190,
+    "method": "depth",
+    "extra": [],
+    "layers": [],
+    "witness": {
+      "legal": true,
+      "errors": [],
+      "requirements": [
+        true,
+        true
+      ],
+      "shields": [],
+      "target": true,
+      "success": true,
+      "signature": "2|3",
+      "initialCombos": 2,
+      "skyfallCombos": 3,
+      "combos": 5,
+      "steps": 8,
+      "rank": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        5,
+        -8
+      ],
+      "path": [
+        {
+          "r": 2,
+          "c": 2
+        },
+        {
+          "r": 3,
+          "c": 1
+        },
+        {
+          "r": 3,
+          "c": 2
+        },
+        {
+          "r": 2,
+          "c": 3
+        },
+        {
+          "r": 3,
+          "c": 4
+        },
+        {
+          "r": 4,
+          "c": 4
+        },
+        {
+          "r": 3,
+          "c": 5
+        },
+        {
+          "r": 2,
+          "c": 4
+        },
+        {
+          "r": 3,
+          "c": 3
+        }
+      ]
+    },
+    "shortestProven": true,
+    "exhaustedThrough": 7,
+    "nodes": 22584
+  },
+  {
+    "id": "triple-23-6",
+    "incumbent": null,
+    "ms": 6848,
+    "method": "reverse",
+    "extra": [
+      {
+        "nodes": 58754,
+        "deepest": 24,
+        "witness": {
+          "legal": true,
+          "errors": [],
+          "requirements": [
+            true,
+            true
+          ],
+          "shields": [
+            true,
+            true,
+            true
+          ],
+          "target": true,
+          "success": true,
+          "signature": "6|1",
+          "initialCombos": 6,
+          "skyfallCombos": 1,
+          "combos": 7,
+          "steps": 24,
+          "rank": [
+            1,
+            1,
+            1,
+            7,
+            1,
+            7,
+            -24
+          ],
+          "path": [
+            {
+              "r": 5,
+              "c": 2
+            },
+            {
+              "r": 5,
+              "c": 3
+            },
+            {
+              "r": 4,
+              "c": 3
+            },
+            {
+              "r": 4,
+              "c": 2
+            },
+            {
+              "r": 3,
+              "c": 1
+            },
+            {
+              "r": 2,
+              "c": 0
+            },
+            {
+              "r": 2,
+              "c": 1
+            },
+            {
+              "r": 2,
+              "c": 2
+            },
+            {
+              "r": 3,
+              "c": 1
+            },
+            {
+              "r": 2,
+              "c": 1
+            },
+            {
+              "r": 2,
+              "c": 0
+            },
+            {
+              "r": 3,
+              "c": 1
+            },
+            {
+              "r": 4,
+              "c": 1
+            },
+            {
+              "r": 5,
+              "c": 1
+            },
+            {
+              "r": 4,
+              "c": 0
+            },
+            {
+              "r": 4,
+              "c": 1
+            },
+            {
+              "r": 4,
+              "c": 2
+            },
+            {
+              "r": 5,
+              "c": 3
+            },
+            {
+              "r": 5,
+              "c": 4
+            },
+            {
+              "r": 4,
+              "c": 4
+            },
+            {
+              "r": 3,
+              "c": 5
+            },
+            {
+              "r": 4,
+              "c": 5
+            },
+            {
+              "r": 5,
+              "c": 4
+            },
+            {
+              "r": 4,
+              "c": 4
+            },
+            {
+              "r": 3,
+              "c": 5
+            }
+          ]
+        }
+      },
+      {
+        "nodes": 75000,
+        "deepest": 30,
+        "witness": null
+      },
+      {
+        "nodes": 61272,
+        "deepest": 25,
+        "witness": {
+          "legal": true,
+          "errors": [],
+          "requirements": [
+            true,
+            true
+          ],
+          "shields": [
+            true,
+            true,
+            true
+          ],
+          "target": true,
+          "success": true,
+          "signature": "6|0",
+          "initialCombos": 6,
+          "skyfallCombos": 0,
+          "combos": 6,
+          "steps": 25,
+          "rank": [
+            1,
+            1,
+            1,
+            7,
+            1,
+            6,
+            -25
+          ],
+          "path": [
+            {
+              "r": 4,
+              "c": 3
+            },
+            {
+              "r": 4,
+              "c": 4
+            },
+            {
+              "r": 3,
+              "c": 5
+            },
+            {
+              "r": 3,
+              "c": 4
+            },
+            {
+              "r": 3,
+              "c": 3
+            },
+            {
+              "r": 4,
+              "c": 2
+            },
+            {
+              "r": 5,
+              "c": 2
+            },
+            {
+              "r": 5,
+              "c": 3
+            },
+            {
+              "r": 4,
+              "c": 4
+            },
+            {
+              "r": 3,
+              "c": 3
+            },
+            {
+              "r": 4,
+              "c": 2
+            },
+            {
+              "r": 5,
+              "c": 1
+            },
+            {
+              "r": 4,
+              "c": 0
+            },
+            {
+              "r": 3,
+              "c": 1
+            },
+            {
+              "r": 2,
+              "c": 0
+            },
+            {
+              "r": 2,
+              "c": 1
+            },
+            {
+              "r": 3,
+              "c": 2
+            },
+            {
+              "r": 2,
+              "c": 2
+            },
+            {
+              "r": 3,
+              "c": 1
+            },
+            {
+              "r": 4,
+              "c": 2
+            },
+            {
+              "r": 3,
+              "c": 2
+            },
+            {
+              "r": 2,
+              "c": 1
+            },
+            {
+              "r": 2,
+              "c": 0
+            },
+            {
+              "r": 3,
+              "c": 1
+            },
+            {
+              "r": 4,
+              "c": 0
+            },
+            {
+              "r": 5,
+              "c": 0
+            }
+          ]
+        }
+      },
+      {
+        "nodes": 75000,
+        "deepest": 30,
+        "witness": null
+      },
+      {
+        "nodes": 59266,
+        "deepest": 24,
+        "witness": {
+          "legal": true,
+          "errors": [],
+          "requirements": [
+            true,
+            true
+          ],
+          "shields": [
+            true,
+            true,
+            true
+          ],
+          "target": true,
+          "success": true,
+          "signature": "6|1",
+          "initialCombos": 6,
+          "skyfallCombos": 1,
+          "combos": 7,
+          "steps": 24,
+          "rank": [
+            1,
+            1,
+            1,
+            7,
+            1,
+            7,
+            -24
+          ],
+          "path": [
+            {
+              "r": 3,
+              "c": 5
+            },
+            {
+              "r": 2,
+              "c": 4
+            },
+            {
+              "r": 3,
+              "c": 3
+            },
+            {
+              "r": 2,
+              "c": 3
+            },
+            {
+              "r": 3,
+              "c": 4
+            },
+            {
+              "r": 4,
+              "c": 3
+            },
+            {
+              "r": 5,
+              "c": 2
+            },
+            {
+              "r": 5,
+              "c": 3
+            },
+            {
+              "r": 4,
+              "c": 4
+            },
+            {
+              "r": 4,
+              "c": 5
+            },
+            {
+              "r": 3,
+              "c": 5
+            },
+            {
+              "r": 2,
+              "c": 5
+            },
+            {
+              "r": 3,
+              "c": 4
+            },
+            {
+              "r": 4,
+              "c": 3
+            },
+            {
+              "r": 4,
+              "c": 4
+            },
+            {
+              "r": 3,
+              "c": 4
+            },
+            {
+              "r": 3,
+              "c": 5
+            },
+            {
+              "r": 4,
+              "c": 4
+            },
+            {
+              "r": 5,
+              "c": 3
+            },
+            {
+              "r": 5,
+              "c": 2
+            },
+            {
+              "r": 4,
+              "c": 1
+            },
+            {
+              "r": 4,
+              "c": 0
+            },
+            {
+              "r": 5,
+              "c": 1
+            },
+            {
+              "r": 4,
+              "c": 1
+            },
+            {
+              "r": 5,
+              "c": 2
+            }
+          ]
+        }
+      },
+      {
+        "nodes": 46627,
+        "deepest": 19,
+        "witness": {
+          "legal": true,
+          "errors": [],
+          "requirements": [
+            true,
+            true
+          ],
+          "shields": [
+            true,
+            true,
+            true
+          ],
+          "target": true,
+          "success": true,
+          "signature": "6|0",
+          "initialCombos": 6,
+          "skyfallCombos": 0,
+          "combos": 6,
+          "steps": 19,
+          "rank": [
+            1,
+            1,
+            1,
+            7,
+            1,
+            6,
+            -19
+          ],
+          "path": [
+            {
+              "r": 3,
+              "c": 5
+            },
+            {
+              "r": 2,
+              "c": 4
+            },
+            {
+              "r": 3,
+              "c": 3
+            },
+            {
+              "r": 2,
+              "c": 3
+            },
+            {
+              "r": 3,
+              "c": 4
+            },
+            {
+              "r": 4,
+              "c": 3
+            },
+            {
+              "r": 5,
+              "c": 2
+            },
+            {
+              "r": 4,
+              "c": 1
+            },
+            {
+              "r": 4,
+              "c": 0
+            },
+            {
+              "r": 5,
+              "c": 1
+            },
+            {
+              "r": 4,
+              "c": 1
+            },
+            {
+              "r": 5,
+              "c": 2
+            },
+            {
+              "r": 5,
+              "c": 3
+            },
+            {
+              "r": 5,
+              "c": 4
+            },
+            {
+              "r": 4,
+              "c": 5
+            },
+            {
+              "r": 3,
+              "c": 5
+            },
+            {
+              "r": 2,
+              "c": 5
+            },
+            {
+              "r": 3,
+              "c": 4
+            },
+            {
+              "r": 4,
+              "c": 3
+            },
+            {
+              "r": 5,
+              "c": 4
+            }
+          ]
+        }
+      },
+      {
+        "nodes": 75000,
+        "deepest": 30,
+        "witness": null
+      },
+      {
+        "nodes": 75000,
+        "deepest": 30,
+        "witness": null
+      }
+    ],
+    "layers": [
+      {
+        "depth": 1,
+        "partitions": 2,
+        "masks": 41296,
+        "calls": 99106,
+        "nodes": 0,
+        "complete": true,
+        "shortestProven": false
+      },
+      {
+        "depth": 2,
+        "partitions": 2,
+        "masks": 41296,
+        "calls": 99106,
+        "nodes": 0,
+        "complete": true,
+        "shortestProven": false
+      },
+      {
+        "depth": 3,
+        "partitions": 2,
+        "masks": 41296,
+        "calls": 99106,
+        "nodes": 0,
+        "complete": true,
+        "shortestProven": false
+      },
+      {
+        "depth": 4,
+        "partitions": 2,
+        "masks": 41296,
+        "calls": 99106,
+        "nodes": 4,
+        "complete": true,
+        "shortestProven": false
+      },
+      {
+        "depth": 5,
+        "partitions": 2,
+        "masks": 41296,
+        "calls": 99106,
+        "nodes": 33,
+        "complete": true,
+        "shortestProven": false
+      },
+      {
+        "depth": 6,
+        "partitions": 2,
+        "masks": 41296,
+        "calls": 99106,
+        "nodes": 166,
+        "complete": true,
+        "shortestProven": false
+      },
+      {
+        "depth": 7,
+        "partitions": 2,
+        "masks": 41296,
+        "calls": 99106,
+        "nodes": 806,
+        "complete": true,
+        "shortestProven": false
+      },
+      {
+        "depth": 8,
+        "partitions": 2,
+        "masks": 41296,
+        "calls": 99106,
+        "nodes": 3515,
+        "complete": true,
+        "shortestProven": false
+      },
+      {
+        "depth": 9,
+        "partitions": 2,
+        "masks": 41296,
+        "calls": 99106,
+        "nodes": 15549,
+        "complete": true,
+        "shortestProven": false
+      },
+      {
+        "depth": 10,
+        "partitions": 2,
+        "masks": 41296,
+        "calls": 99106,
+        "nodes": 68210,
+        "complete": true,
+        "shortestProven": false
+      },
+      {
+        "depth": 11,
+        "partitions": 2,
+        "masks": 41296,
+        "calls": 99106,
+        "nodes": 300457,
+        "complete": true,
+        "shortestProven": false
+      },
+      {
+        "depth": 12,
+        "partitions": 2,
+        "masks": 41296,
+        "calls": 99106,
+        "nodes": 1336974,
+        "complete": true,
+        "shortestProven": false
+      },
+      {
+        "depth": 13,
+        "partitions": 2,
+        "masks": 41296,
+        "calls": 99106,
+        "nodes": 6006386,
+        "complete": true,
+        "shortestProven": false
+      },
+      {
+        "depth": 14,
+        "partitions": 2,
+        "masks": 41296,
+        "calls": 99106,
+        "nodes": 8954255,
+        "complete": true,
+        "shortestProven": true
+      }
+    ],
+    "witness": {
+      "legal": true,
+      "errors": [],
+      "requirements": [
+        true,
+        true
+      ],
+      "shields": [
+        true,
+        true,
+        true
+      ],
+      "target": true,
+      "success": true,
+      "signature": "6|1",
+      "initialCombos": 6,
+      "skyfallCombos": 1,
+      "combos": 7,
+      "steps": 14,
+      "rank": [
+        1,
+        1,
+        1,
+        7,
+        1,
+        7,
+        -14
+      ],
+      "path": [
+        {
+          "r": 4,
+          "c": 0
+        },
+        {
+          "r": 3,
+          "c": 1
+        },
+        {
+          "r": 2,
+          "c": 0
+        },
+        {
+          "r": 2,
+          "c": 1
+        },
+        {
+          "r": 2,
+          "c": 2
+        },
+        {
+          "r": 3,
+          "c": 1
+        },
+        {
+          "r": 2,
+          "c": 0
+        },
+        {
+          "r": 2,
+          "c": 1
+        },
+        {
+          "r": 3,
+          "c": 0
+        },
+        {
+          "r": 4,
+          "c": 0
+        },
+        {
+          "r": 5,
+          "c": 1
+        },
+        {
+          "r": 5,
+          "c": 2
+        },
+        {
+          "r": 4,
+          "c": 3
+        },
+        {
+          "r": 4,
+          "c": 4
+        },
+        {
+          "r": 4,
+          "c": 5
+        }
+      ]
+    },
+    "shortestProven": true,
+    "exhaustedThrough": 13,
+    "nodes": 17212274
+  },
+  {
+    "id": "fixed-634",
+    "incumbent": 5,
+    "ms": 362,
+    "method": "depth",
+    "extra": [],
+    "layers": [],
+    "witness": {
+      "legal": true,
+      "errors": [],
+      "requirements": [],
+      "shields": [],
+      "target": true,
+      "success": true,
+      "signature": "4|1",
+      "initialCombos": 4,
+      "skyfallCombos": 1,
+      "combos": 5,
+      "steps": 5,
+      "rank": [
+        1,
+        0,
+        1,
+        5,
+        -5
+      ],
+      "path": [
+        {
+          "r": 3,
+          "c": 1
+        },
+        {
+          "r": 4,
+          "c": 2
+        },
+        {
+          "r": 4,
+          "c": 3
+        },
+        {
+          "r": 5,
+          "c": 4
+        },
+        {
+          "r": 4,
+          "c": 5
+        },
+        {
+          "r": 3,
+          "c": 5
+        }
+      ]
+    },
+    "shortestProven": true,
+    "exhaustedThrough": 4,
+    "nodes": 43677
+  },
+  {
+    "id": "fixed-1585",
+    "incumbent": 6,
+    "ms": 1191,
+    "method": "depth",
+    "extra": [],
+    "layers": [],
+    "witness": {
+      "legal": true,
+      "errors": [],
+      "requirements": [],
+      "shields": [],
+      "target": true,
+      "success": true,
+      "signature": "4|1",
+      "initialCombos": 4,
+      "skyfallCombos": 1,
+      "combos": 5,
+      "steps": 6,
+      "rank": [
+        1,
+        0,
+        1,
+        5,
+        -6
+      ],
+      "path": [
+        {
+          "r": 3,
+          "c": 3
+        },
+        {
+          "r": 2,
+          "c": 4
+        },
+        {
+          "r": 3,
+          "c": 4
+        },
+        {
+          "r": 4,
+          "c": 3
+        },
+        {
+          "r": 3,
+          "c": 3
+        },
+        {
+          "r": 3,
+          "c": 4
+        },
+        {
+          "r": 2,
+          "c": 5
+        }
+      ]
+    },
+    "shortestProven": true,
+    "exhaustedThrough": 5,
+    "nodes": 208816
+  },
+  {
+    "id": "fixed-3487",
+    "incumbent": 5,
+    "ms": 322,
+    "method": "depth",
+    "extra": [],
+    "layers": [],
+    "witness": {
+      "legal": true,
+      "errors": [],
+      "requirements": [],
+      "shields": [],
+      "target": true,
+      "success": true,
+      "signature": "4|0",
+      "initialCombos": 4,
+      "skyfallCombos": 0,
+      "combos": 4,
+      "steps": 5,
+      "rank": [
+        1,
+        0,
+        1,
+        4,
+        -5
+      ],
+      "path": [
+        {
+          "r": 1,
+          "c": 4
+        },
+        {
+          "r": 1,
+          "c": 3
+        },
+        {
+          "r": 2,
+          "c": 2
+        },
+        {
+          "r": 1,
+          "c": 2
+        },
+        {
+          "r": 1,
+          "c": 1
+        },
+        {
+          "r": 1,
+          "c": 0
+        }
+      ]
+    },
+    "shortestProven": true,
+    "exhaustedThrough": 4,
+    "nodes": 44598
+  }
+]

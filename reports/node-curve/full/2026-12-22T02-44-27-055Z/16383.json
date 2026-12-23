@@ -1,0 +1,1 @@
+{"i":56,"id":"v9-cross","set":"history","seed":13056,"rep":1,"cap":30,"mode":"steps","constrained":true,"n":145000,"ms":3000,"elapsed":2993.1403999999166,"passes":6,"expanded":71104,"batches":18,"inferenceMs":250.34939997643232,"legal":true,"success":true,"conditions":true,"target":null,"initialCombos":1,"combos":1,"steps":3,"rank":[1,3,1,1,-3],"path":[[4,5],[3,5],[2,5],[2,4]]}

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V4 同盤比較</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f4f6f9;color:#15253a;font:15px/1.6 "Segoe UI","Microsoft JhengHei",sans-serif;margin:0}
+main{max-width:1140px;margin:auto;padding:36px 4%}
+header,nav{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+small{letter-spacing:2px;font-weight:700;color:#1b7167}
+h1,h2,p{margin:0 0 12px}h1{font-size:32px}h2{font-size:20px;margin-top:20px}
+p,summary{color:#4b6077}
+select,button{font:inherit;color:inherit;cursor:pointer;background:white;padding:6px 14px;border:1px solid #ccd6e1;border-radius:7px}
+button[aria-pressed=true]{background:#184b56;color:white}
+section{background:white;overflow:auto;border:1px solid #dae1e8;border-radius:12px}
+table{border-collapse:collapse;width:100%;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td,th{padding:11px 14px;border-bottom:1px solid #e4eaf0}
+th{font-size:13px;color:#536981;background:#eaf0f5}td:first-child,th:first-child{text-align:left}
+b,.good{color:#087265}.bad{color:#ac4325}.hi{background:#e1f5ef}
+.bar{display:inline-block;background:#83a3c8;height:7px;margin-right:10px;border-radius:3px}
+.hi .bar{background:#138677}
+nav{justify-content:flex-start;margin:0 0 12px}
+td button{background:transparent;padding:0;border:none;color:#205979;text-decoration:underline;text-underline-offset:4px}
+td span{font-size:12px;color:#667589}
+td.trace{text-align:left;white-space:normal;background:#f6f9fb;max-width:85vw;font-size:13px;overflow-wrap:anywhere}
+summary{cursor:pointer;margin:16px 0 4px}
+</style>
+<main>
+<header><div><small>COMBOAUTO　／　獨立測試</small><h1>V4 同盤比較</h1></div>
+<div><button id="short">30 步</button> <button id="long">80 步</button></div></header>
+<p>35 張盤面，38 組設定，每次上限 50,000 節點。耗時含推論，不含模型載入及結果重播。</p>
+<section><table><thead><tr><th>引擎</th><th>全部達成</th><th>平均耗時（毫秒）</th><th>平均首消</th><th>平均總 Combo</th><th>平均步數</th></tr></thead>
+<tbody id="overview"></tbody></table></section>
+<h2>逐盤比較</h2>
+<nav><label>V4 對照 <select id="against"><option>純演算</option><option>舊版</option><option>V3</option></select></label>
+<select id="filter" aria-label="顯示案例"><option>所有案例</option><option>V4 勝</option><option>平手</option><option>V4 負</option><option>條件衝突</option><option>全達成狀態不同</option></select></nav>
+<p id="summary"></p>
+<p>首消＋疊消 · 步數，下行為耗時。✓ 代表全部達成。按案例名稱查看首位路徑。</p>
+<section><table><thead><tr><th>案例</th><th>純演算</th><th>舊版</th><th>V3</th><th>V4</th><th>V4 勝負</th></tr></thead>
+<tbody id="rows"></tbody></table></section>
+<details><summary>如何解讀結果</summary>
+<p>排名先看符石需求，再看盾、目標首消、總 Combo、步數。舊版從合法候選中按共通排名取首位。平均步數包含部分解，請另見 comparison.md 的同條件步數比較。</p>
+<p>5 組設定的首消粒數低於其他條件所需的下限，保留部分解。每組只計時一次，舊版節點定義不同。背景訓練可能影響速度。</p>
+</details></main>
+<script>
+const data=/*DATA*/;
+const $=id=>document.getElementById(id),names=['純演算','舊版','V3','V4'];
+if(data.timed){
+  document.title=document.querySelector('h1').textContent='V4 同盤 3 秒比較';
+  document.querySelector('main > p').textContent='35 張盤面，38 組設定。每次搜尋限 3 秒，含推論。表中時間含收尾，不含模型載入及事後重播。';
+  document.querySelector('details p:last-child').textContent='5 組條件互相衝突。兩個測試程序平分盤面，各引擎輪換順序。完整對照及原 V4 節點版見 comparison.md。';
+}
+let cap=30;
+function render(){
+  $('short').setAttribute('aria-pressed',cap===30);
+  $('long').setAttribute('aria-pressed',cap===80);
+  const summary=Object.values(data.stats[cap]).slice(0,4),max=Math.max(...summary.map(x=>x.ms));
+  $('overview').innerHTML=summary.map((s,i)=>'<tr class="'+(i===3?'hi':'')+'"><td>'+names[i]+'</td><td>'+s.full+'/'+s.n+'</td><td><i class="bar" style="width:'+Math.round(s.ms/max*120)+'px"></i>'+Math.round(s.ms)+'</td><td>'+s.first.toFixed(2)+'</td><td>'+s.combos.toFixed(2)+'</td><td>'+s.steps.toFixed(2)+'</td></tr>').join('');
+  const idx=$('against').selectedIndex,f=$('filter').selectedIndex,s=summary[idx];
+  const cases=data.cards.filter(r=>r.cap===cap&&(!f||f===2-r.values[idx].win||f===4&&r.reason||f===5&&r.values[idx].hit!==r.values[3].hit));
+  const comparison=data.timed?'同條件平均步數 '+s.paired.mean.map(v=>v.toFixed(2)).join(' → '):'加速比 '+s.speedup.toFixed(2)+' 倍';
+  $('summary').textContent='全組 V4 勝／平／負　'+s.wld.join(' / ')+'　｜　'+comparison+'　｜　顯示 '+cases.length+' 組';
+  $('rows').innerHTML=cases.map((r,i)=>{
+    const w=r.values[idx].win;
+    const cells=r.values.map(v=>'<td>'+(v.hit?'<b>✓ </b>':'')+v.c+' · '+v.steps+' 步<br><span>'+Math.round(v.ms)+' ms</span></td>').join('');
+    const trace=r.values.map((v,j)=>'<b>'+names[j]+(data.timed?'':'　'+v.nodes+' 節點')+'</b>　'+v.path.map(p=>'('+p.join(',')+')').join(' → ')).join('<br>');
+    return '<tr><td><button data-id="'+i+'" aria-expanded="false">'+r.id+'</button></td>'+cells+'<td class="'+(w>0?'good':w<0?'bad':'')+'">'+['負','平','勝'][1+w]+'</td></tr><tr id="d'+i+'" hidden><td colspan="6" class="trace">'+r.reason+'座標為（列, 欄），從 0 起算。<br>'+trace+'</td></tr>';
+  }).join('');
+}
+$('rows').onclick=e=>{const id=e.target.dataset.id;if(id===undefined)return;const tr=$('d'+id);tr.hidden=!tr.hidden;e.target.setAttribute('aria-expanded',!tr.hidden)};
+$('long').onclick=()=>{cap=80;render()};$('short').onclick=()=>{cap=30;render()};
+$('against').onchange=$('filter').onchange=render;
+render();
+</script></html>

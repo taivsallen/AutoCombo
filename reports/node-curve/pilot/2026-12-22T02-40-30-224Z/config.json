@@ -1,0 +1,39 @@
+{
+  "kind": "pilot",
+  "indices": [
+    1,
+    13,
+    105,
+    125
+  ],
+  "nodes": [
+    2000,
+    10000,
+    50000,
+    200000
+  ],
+  "times": [
+    75,
+    150,
+    300,
+    600
+  ],
+  "fixedMs": 300,
+  "fixedNodes": 50000,
+  "reps": 1,
+  "level": 1,
+  "beamWidth": 350,
+  "round": 132,
+  "cpu": "Intel(R) Core(TM) i5-9300H CPU @ 2.40GHz",
+  "host": "LAPTOP-04ERVBBR",
+  "node": "v24.11.1",
+  "model": "7d7318f443e20b36c096af9a296580a816cb77630a866d9bdab7f971f177d8f4",
+  "source": [
+    "d0aafff4b5f08bcba5787feed8414686d52b3f5cbb980f2303c80938325e98f5",
+    "49856a66a94832d10cea4972ec917d3cc65ce5b83f8770f893209fd1d21afbff",
+    "38c42b1c35e084acbca49ed9a7de5bda2e6ce4912ca2cffffe4079bb0c41fb6c",
+    "622de8e1a99c5055c0870caa4dc766212ddb8c8a8138761b0edbf020d0cf9c8d",
+    "57a0a9f3dec3297d38db0dbbbc7ff2d0a03056e75c64f5fe1032aa1097c2297a"
+  ],
+  "boards": "db9763a77b4957aa99cfe829ee39383841b6678256eb5a9782a155580e5a757e"
+}

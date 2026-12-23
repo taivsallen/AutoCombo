@@ -1,0 +1,1 @@
+{"i":76,"id":"v10-triple","set":"history","seed":13076,"rep":1,"cap":30,"mode":"combo","constrained":true,"n":50000,"ms":20000,"elapsed":19992.870999991894,"passes":77,"expanded":101890,"batches":29,"inferenceMs":440.5922999382019,"legal":true,"success":true,"conditions":true,"target":null,"initialCombos":4,"combos":4,"steps":1,"rank":[1,1,1,7,1,4,-1],"path":[[2,2],[1,2]]}

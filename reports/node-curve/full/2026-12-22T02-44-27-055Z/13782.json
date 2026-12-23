@@ -1,0 +1,1 @@
+{"i":26,"id":"v7-marks","set":"history","seed":13026,"rep":1,"cap":80,"mode":"steps","constrained":false,"n":50000,"ms":8000,"elapsed":7992.24849999696,"passes":15,"expanded":55242,"batches":9,"inferenceMs":116.86660000681877,"legal":true,"success":true,"conditions":true,"target":null,"initialCombos":0,"combos":0,"steps":2,"rank":[1,0,1,0,-2],"path":[[2,2],[3,3],[3,4]]}

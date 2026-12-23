@@ -1,0 +1,16 @@
+{
+  "completed": 22,
+  "next_round": 23,
+  "total": 125,
+  "gpu": "NVIDIA GeForce GTX 1650",
+  "champion": 7,
+  "promoted": false,
+  "gate": {
+    "wins": 4,
+    "ties": 32,
+    "losses": 4,
+    "baseline": 20,
+    "candidate": 19,
+    "teacherSuccess": 0
+  }
+}

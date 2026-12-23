@@ -1,0 +1,23 @@
+{
+  "board": [
+    [0,0,0,0,0,0],
+    [0,0,0,1,1,1],
+    [2,1,5,2,2,2],
+    [1,1,1,5,5,3],
+    [3,1,0,5,0,0],
+    [4,4,4,3,3,3]
+  ],
+  "maxSteps": 30, "skyfall": true, "diagonal": true, "useRow0": true,
+  "ruleProfile": {
+    "requirements": [
+      {"orb": 1, "size": 5, "count": 1, "match": "exact"},
+      {"orb": 0, "size": 3, "count": 2, "match": "exact"}
+    ]
+  },
+  "specials": [
+    {"type": "clearCount", "clearCount": 23},
+    {"type": "equalFirst", "equalOrbs": [0, 1]},
+    {"type": "cross", "orb": 1}
+  ],
+  "initTargetCombo": 6
+}

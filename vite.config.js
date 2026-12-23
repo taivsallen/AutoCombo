@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { HTML_ALTERNATES, SEO_METADATA } from './src/seoMetadata.js'
 
@@ -119,7 +119,40 @@ function localizedHtmlPlugin() {
   }
 }
 
+function v3Champion() {
+  const assets = new Map([
+    ['models/v3.onnx', resolve('training_runs/unified_v3/best.onnx')],
+    ['models/v51.json', resolve('training_runs/unified_v3/v51.json')],
+  ])
+  return {
+    name: 'v3-champion',
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        const path = req.url?.split('?')[0]
+        if (!path?.startsWith(server.config.base)) return next()
+        const asset = path.slice(server.config.base.length)
+        const file = assets.get(asset)
+        if (!file) return next()
+        res.setHeader('Cache-Control', 'no-store')
+        res.setHeader('Content-Type', asset.endsWith('.json') ? 'application/json' : 'application/octet-stream')
+        try {
+          res.end(readFileSync(file))
+        } catch (err) {
+          res.statusCode = err.code === 'ENOENT' ? 404 : 503
+          res.end()
+        }
+      })
+    },
+    generateBundle() {
+      for (const [asset,file] of assets) {
+        if (existsSync(file)) this.emitFile({type:'asset', fileName:asset, source:readFileSync(file)})
+      }
+    },
+  }
+}
+
 export default defineConfig({
-  plugins: [react(), tailwindcss(), localizedHtmlPlugin()],
+  plugins: [react(), tailwindcss(), localizedHtmlPlugin(), v3Champion()],
+  worker: {format:'es'},
   base: '/AutoCombo/',   // GitHub repo name
 })

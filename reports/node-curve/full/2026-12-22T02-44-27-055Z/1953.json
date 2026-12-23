@@ -1,0 +1,1 @@
+{"i":22,"id":"unseen-connected","set":"history","seed":12022,"rep":0,"cap":30,"mode":"steps","constrained":false,"n":5000,"ms":3000,"elapsed":2992.166499999352,"passes":78,"expanded":23964,"batches":3,"inferenceMs":50.494500000961125,"legal":true,"success":true,"conditions":true,"target":null,"initialCombos":4,"combos":7,"steps":1,"rank":[1,0,1,7,-1],"path":[[3,2],[4,2]]}

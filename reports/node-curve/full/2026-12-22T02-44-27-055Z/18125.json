@@ -1,0 +1,1 @@
+{"i":75,"id":"v10-rect","set":"history","seed":13075,"rep":1,"cap":80,"mode":"combo","constrained":true,"n":90000,"ms":3000,"elapsed":2992.1173999905586,"passes":11,"expanded":91080,"batches":14,"inferenceMs":181.6094999909401,"legal":true,"success":true,"conditions":true,"target":1,"initialCombos":1,"combos":1,"steps":1,"rank":[1,3,1,1,-1],"path":[[1,5],[2,5]]}

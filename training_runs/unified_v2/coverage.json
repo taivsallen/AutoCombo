@@ -1,0 +1,102 @@
+{
+  "free": {
+    "boards": 100,
+    "full": 58,
+    "steps": 925
+  },
+  "row0-entry": {
+    "boards": 100,
+    "full": 44,
+    "steps": 1237
+  },
+  "row0-exit": {
+    "boards": 100,
+    "full": 43,
+    "steps": 1464
+  },
+  "marks": {
+    "boards": 100,
+    "full": 36,
+    "steps": 1111
+  },
+  "mixed": {
+    "boards": 100,
+    "full": 0,
+    "steps": 838
+  },
+  "ordered": {
+    "boards": 100,
+    "full": 38,
+    "steps": 445
+  },
+  "count": {
+    "boards": 100,
+    "full": 8,
+    "steps": 1043
+  },
+  "equal": {
+    "boards": 100,
+    "full": 4,
+    "steps": 1045
+  },
+  "cross": {
+    "boards": 100,
+    "full": 90,
+    "steps": 374
+  },
+  "l": {
+    "boards": 100,
+    "full": 92,
+    "steps": 419
+  },
+  "t": {
+    "boards": 100,
+    "full": 94,
+    "steps": 345
+  },
+  "rect": {
+    "boards": 100,
+    "full": 98,
+    "steps": 205
+  },
+  "triple": {
+    "boards": 100,
+    "full": 53,
+    "steps": 384
+  },
+  "shape-count": {
+    "boards": 100,
+    "full": 4,
+    "steps": 572
+  },
+  "connected": {
+    "boards": 100,
+    "full": 43,
+    "steps": 633
+  },
+  "threshold": {
+    "boards": 100,
+    "full": 52,
+    "steps": 548
+  },
+  "long": {
+    "boards": 100,
+    "full": 44,
+    "steps": 508
+  },
+  "end": {
+    "boards": 100,
+    "full": 36,
+    "steps": 1303
+  },
+  "double": {
+    "boards": 100,
+    "full": 8,
+    "steps": 1418
+  },
+  "random": {
+    "boards": 100,
+    "full": 64,
+    "steps": 900
+  }
+}

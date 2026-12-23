@@ -1,0 +1,73 @@
+{
+  "public\\policy_value_target_expanded_stratified_balanced.onnx": {
+    "1": 0.21875,
+    "3": 0.65,
+    "target": 0.5523611111111111,
+    "value_mae": 0.08728644996881485
+  },
+  "training_runs\\pvt_20261217_gpu\\model.onnx": {
+    "1": 0.21979166666666666,
+    "3": 0.6322916666666667,
+    "target": 0.5229513888888889,
+    "value_mae": 0.09325087815523148,
+    "max_abs_diff": [
+      4.291534423828125e-06,
+      4.172325134277344e-07,
+      2.86102294921875e-06,
+      1.9073486328125e-06
+    ],
+    "best_epoch": 6,
+    "valid_score": 0.8128993055555556,
+    "gpu": {
+      "device": "NVIDIA GeForce GTX 1650",
+      "torch": "2.7.1+cu118",
+      "cuda": "11.8",
+      "peak_bytes": 26292736,
+      "seconds": 42.59869647026062
+    }
+  },
+  "training_runs\\pvt_20261217_gpu_b512\\model.onnx": {
+    "1": 0.31354166666666666,
+    "3": 0.7270833333333333,
+    "target": 0.21746527777777777,
+    "value_mae": 0.09935496002435684,
+    "max_abs_diff": [
+      5.364418029785156e-07,
+      3.5762786865234375e-07,
+      7.748603820800781e-07,
+      9.5367431640625e-07
+    ],
+    "best_epoch": 1,
+    "valid_score": 0.7973871527777777,
+    "gpu": {
+      "device": "NVIDIA GeForce GTX 1650",
+      "torch": "2.7.1+cu118",
+      "cuda": "11.8",
+      "peak_bytes": 28394496,
+      "seconds": 35.26290273666382
+    }
+  },
+  "training_runs\\pvt_20261217_gpu_board\\model.onnx": {
+    "1": 0.23854166666666668,
+    "3": 0.6583333333333333,
+    "target": 0.6259722222222223,
+    "value_mae": 0.08943749219179153,
+    "max_abs_diff": [
+      5.7220458984375e-06,
+      4.76837158203125e-07,
+      3.814697265625e-06,
+      1.6689300537109375e-06
+    ],
+    "best_epoch": 13,
+    "valid_score": 0.8373003472222222,
+    "gpu": {
+      "device": "NVIDIA GeForce GTX 1650",
+      "torch": "2.7.1+cu118",
+      "cuda": "11.8",
+      "peak_bytes": 28394496,
+      "seconds": 35.65625524520874
+    }
+  },
+  "selected_by_validation": "training_runs\\pvt_20261217_gpu_board",
+  "test_states": 960
+}

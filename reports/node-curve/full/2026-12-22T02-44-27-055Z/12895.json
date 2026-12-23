@@ -1,0 +1,1 @@
+{"i":16,"id":"unseen-normal","set":"history","seed":13016,"rep":1,"cap":80,"mode":"steps","constrained":false,"n":50000,"ms":13000,"elapsed":12992.40150000155,"passes":34,"expanded":60262,"batches":9,"inferenceMs":154.6474999934435,"legal":true,"success":true,"conditions":true,"target":null,"initialCombos":3,"combos":3,"steps":1,"rank":[1,0,1,3,-1],"path":[[1,0],[2,0]]}

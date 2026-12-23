@@ -1,0 +1,6021 @@
+{
+  "limits": {
+    "30": {
+      "cases": 38,
+      "native": {
+        "better": 27,
+        "tied": 11,
+        "worse": 0
+      },
+      "reranked": {
+        "better": 27,
+        "tied": 11,
+        "worse": 0
+      },
+      "decisions": {
+        "goals": {
+          "better": 1,
+          "tied": 0,
+          "worse": 0
+        },
+        "combos": {
+          "better": 20,
+          "tied": 0,
+          "worse": 0
+        },
+        "steps": {
+          "better": 6,
+          "tied": 0,
+          "worse": 0
+        }
+      },
+      "successWeb": 31,
+      "successPrototype": 32,
+      "impossible": 5,
+      "unknown": 1,
+      "generated": 33,
+      "reached": 21,
+      "shortestProven": 26,
+      "rankProven": 2,
+      "matchedTop": {
+        "better": 6,
+        "tied": 11,
+        "worse": 0
+      },
+      "matchedGroups": {
+        "pairs": 182,
+        "better": 94,
+        "tied": 84,
+        "worse": 4,
+        "webMean": 11.15,
+        "prototypeMean": 8.23
+      },
+      "shortestReturned": {
+        "pairs": 31,
+        "better": 7,
+        "tied": 23,
+        "worse": 1,
+        "webMean": 4.65,
+        "prototypeMean": 4.23
+      },
+      "illegalWeb": 1,
+      "mismatchWeb": 2,
+      "webOverCap": 1,
+      "webMaxNodes": 50001,
+      "reachedBeamDepth": 31,
+      "webTime": {
+        "p50": 1234.09,
+        "p95": 2961.29
+      },
+      "prototypeTime": {
+        "p50": 1705.25,
+        "p95": 3152.98
+      }
+    },
+    "80": {
+      "cases": 38,
+      "native": {
+        "better": 26,
+        "tied": 8,
+        "worse": 4
+      },
+      "reranked": {
+        "better": 26,
+        "tied": 8,
+        "worse": 4
+      },
+      "decisions": {
+        "goals": {
+          "better": 1,
+          "tied": 0,
+          "worse": 1
+        },
+        "combos": {
+          "better": 20,
+          "tied": 0,
+          "worse": 3
+        },
+        "steps": {
+          "better": 5,
+          "tied": 0,
+          "worse": 0
+        }
+      },
+      "successWeb": 32,
+      "successPrototype": 32,
+      "impossible": 5,
+      "unknown": 1,
+      "generated": 33,
+      "reached": 21,
+      "shortestProven": 26,
+      "rankProven": 2,
+      "matchedTop": {
+        "better": 5,
+        "tied": 8,
+        "worse": 0
+      },
+      "matchedGroups": {
+        "pairs": 167,
+        "better": 79,
+        "tied": 78,
+        "worse": 10,
+        "webMean": 13.83,
+        "prototypeMean": 9.74
+      },
+      "shortestReturned": {
+        "pairs": 32,
+        "better": 8,
+        "tied": 23,
+        "worse": 1,
+        "webMean": 5.97,
+        "prototypeMean": 4.34
+      },
+      "illegalWeb": 1,
+      "mismatchWeb": 2,
+      "webOverCap": 29,
+      "webMaxNodes": 50001,
+      "reachedBeamDepth": 31,
+      "webTime": {
+        "p50": 2260.15,
+        "p95": 3446.92
+      },
+      "prototypeTime": {
+        "p50": 1856.12,
+        "p95": 3031.38
+      }
+    }
+  },
+  "stepChange": {
+    "better": 9,
+    "tied": 18,
+    "worse": 11
+  },
+  "coverage": [
+    {
+      "limit": 30,
+      "proven": 33,
+      "webPool": 24,
+      "prototypePool": 31,
+      "targetOnly": 15
+    },
+    {
+      "limit": 80,
+      "proven": 33,
+      "webPool": 24,
+      "prototypePool": 31,
+      "targetOnly": 15
+    }
+  ],
+  "rows": [
+    {
+      "id": "ordinary-1",
+      "maxSteps": 30,
+      "digest": "a018842d8c0597e7aa2b08811d3648f9024280c5030e303c26559f0338718625",
+      "web": {
+        "key": "2+4",
+        "steps": 17,
+        "success": true
+      },
+      "webNative": {
+        "key": "2+4",
+        "steps": 17,
+        "success": true
+      },
+      "prototype": {
+        "key": "2+5",
+        "steps": 20,
+        "success": true
+      },
+      "ranked": 1,
+      "native": 1,
+      "deciding": "combos",
+      "webShortestReturned": {
+        "key": "2+0",
+        "steps": 8,
+        "success": true
+      },
+      "prototypeShortestReturned": {
+        "key": "2+0",
+        "steps": 5,
+        "success": true
+      },
+      "prototypeShortest": {
+        "key": "2+0",
+        "steps": 5,
+        "success": true
+      },
+      "shortestProven": true,
+      "optimalRankProven": false,
+      "sameGroups": [
+        {
+          "key": "2|4",
+          "web": 17,
+          "prototype": 13
+        },
+        {
+          "key": "2|3",
+          "web": 17,
+          "prototype": 12
+        },
+        {
+          "key": "2|2",
+          "web": 11,
+          "prototype": 10
+        },
+        {
+          "key": "2|1",
+          "web": 11,
+          "prototype": 8
+        },
+        {
+          "key": "2|0",
+          "web": 8,
+          "prototype": 5
+        }
+      ],
+      "matchedTop": null,
+      "shortestDelta": 3,
+      "generated": 567,
+      "selected": 10,
+      "targetStatus": "shortest-to-set",
+      "targetSteps": 6,
+      "outcome": "witness",
+      "webMs": 1263.48,
+      "prototypeMs": 2440.48,
+      "webNodes": 37854,
+      "prototypeNodes": 47497,
+      "beamDepth": 30,
+      "illegalWeb": 0,
+      "mismatchWeb": 0
+    },
+    {
+      "id": "ordinary-1",
+      "maxSteps": 80,
+      "digest": "a018842d8c0597e7aa2b08811d3648f9024280c5030e303c26559f0338718625",
+      "web": {
+        "key": "2+4",
+        "steps": 16,
+        "success": true
+      },
+      "webNative": {
+        "key": "2+4",
+        "steps": 16,
+        "success": true
+      },
+      "prototype": {
+        "key": "2+5",
+        "steps": 21,
+        "success": true
+      },
+      "ranked": 1,
+      "native": 1,
+      "deciding": "combos",
+      "webShortestReturned": {
+        "key": "2+0",
+        "steps": 8,
+        "success": true
+      },
+      "prototypeShortestReturned": {
+        "key": "2+0",
+        "steps": 5,
+        "success": true
+      },
+      "prototypeShortest": {
+        "key": "2+0",
+        "steps": 5,
+        "success": true
+      },
+      "shortestProven": true,
+      "optimalRankProven": false,
+      "sameGroups": [
+        {
+          "key": "2|4",
+          "web": 16,
+          "prototype": 15
+        },
+        {
+          "key": "2|3",
+          "web": 14,
+          "prototype": 13
+        },
+        {
+          "key": "2|2",
+          "web": 11,
+          "prototype": 11
+        },
+        {
+          "key": "2|1",
+          "web": 11,
+          "prototype": 9
+        },
+        {
+          "key": "2|0",
+          "web": 8,
+          "prototype": 5
+        }
+      ],
+      "matchedTop": null,
+      "shortestDelta": 3,
+      "generated": 567,
+      "selected": 10,
+      "targetStatus": "shortest-to-set",
+      "targetSteps": 6,
+      "outcome": "witness",
+      "webMs": 1819.49,
+      "prototypeMs": 2825.52,
+      "webNodes": 50001,
+      "prototypeNodes": 49445,
+      "beamDepth": 80,
+      "illegalWeb": 0,
+      "mismatchWeb": 0
+    },
+    {
+      "id": "ordinary-2",
+      "maxSteps": 80,
+      "digest": "e77966eef96ab540ba96cb1105237f6792d07c0c0406ceb89e38392aaee974d4",
+      "web": {
+        "key": "3+2",
+        "steps": 27,
+        "success": true
+      },
+      "webNative": {
+        "key": "3+2",
+        "steps": 27,
+        "success": true
+      },
+      "prototype": {
+        "key": "3+4",
+        "steps": 51,
+        "success": true
+      },
+      "ranked": 1,
+      "native": 1,
+      "deciding": "combos",
+      "webShortestReturned": {
+        "key": "3+0",
+        "steps": 15,
+        "success": true
+      },
+      "prototypeShortestReturned": {
+        "key": "3+1",
+        "steps": 17,
+        "success": true
+      },
+      "prototypeShortest": {
+        "key": "3+1",
+        "steps": 17,
+        "success": true
+      },
+      "shortestProven": false,
+      "optimalRankProven": false,
+      "sameGroups": [
+        {
+          "key": "3|2",
+          "web": 27,
+          "prototype": 25
+        },
+        {
+          "key": "3|1",
+          "web": 17,
+          "prototype": 17
+        },
+        {
+          "key": "3|0",
+          "web": 15,
+          "prototype": 17
+        }
+      ],
+      "matchedTop": null,
+      "shortestDelta": -2,
+      "generated": 484,
+      "selected": 10,
+      "targetStatus": "budget",
+      "targetSteps": null,
+      "outcome": "witness",
+      "webMs": 2445.49,
+      "prototypeMs": 1589.12,
+      "webNodes": 47212,
+      "prototypeNodes": 49363,
+      "beamDepth": 79,
+      "illegalWeb": 0,
+      "mismatchWeb": 0
+    },
+    {
+      "id": "ordinary-2",
+      "maxSteps": 30,
+      "digest": "e77966eef96ab540ba96cb1105237f6792d07c0c0406ceb89e38392aaee974d4",
+      "web": {
+        "key": "3+2",
+        "steps": 27,
+        "success": true
+      },
+      "webNative": {
+        "key": "3+2",
+        "steps": 27,
+        "success": true
+      },
+      "prototype": {
+        "key": "3+2",
+        "steps": 27,
+        "success": true
+      },
+      "ranked": 0,
+      "native": 0,
+      "deciding": null,
+      "webShortestReturned": {
+        "key": "3+0",
+        "steps": 15,
+        "success": true
+      },
+      "prototypeShortestReturned": {
+        "key": "3+1",
+        "steps": 17,
+        "success": true
+      },
+      "prototypeShortest": {
+        "key": "3+1",
+        "steps": 17,
+        "success": true
+      },
+      "shortestProven": false,
+      "optimalRankProven": false,
+      "sameGroups": [
+        {
+          "key": "3|2",
+          "web": 27,
+          "prototype": 27
+        },
+        {
+          "key": "3|1",
+          "web": 17,
+          "prototype": 17
+        },
+        {
+          "key": "3|0",
+          "web": 15,
+          "prototype": 17
+        },
+        {
+          "key": "2|2",
+          "web": 17,
+          "prototype": 15
+        },
+        {
+          "key": "4|0",
+          "web": 23,
+          "prototype": 23
+        },
+        {
+          "key": "1|2",
+          "web": 9,
+          "prototype": 9
+        },
+        {
+          "key": "2|1",
+          "web": 13,
+          "prototype": 9
+        },
+        {
+          "key": "1|1",
+          "web": 5,
+          "prototype": 5
+        }
+      ],
+      "matchedTop": 0,
+      "shortestDelta": -2,
+      "generated": 484,
+      "selected": 10,
+      "targetStatus": "budget",
+      "targetSteps": null,
+      "outcome": "witness",
+      "webMs": 768.55,
+      "prototypeMs": 1249.94,
+      "webNodes": 16337,
+      "prototypeNodes": 45826,
+      "beamDepth": 29,
+      "illegalWeb": 0,
+      "mismatchWeb": 0
+    },
+    {
+      "id": "no_diagonal-1",
+      "maxSteps": 30,
+      "digest": "3e28a39164d49765a2be455c5d7bdf37214a31bbec8322e83f9b3915b9a96e7d",
+      "web": {
+        "key": "2+2",
+        "steps": 14,
+        "success": true
+      },
+      "webNative": {
+        "key": "2+2",
+        "steps": 14,
+        "success": true
+      },
+      "prototype": {
+        "key": "2+3",
+        "steps": 16,
+        "success": true
+      },
+      "ranked": 1,
+      "native": 1,
+      "deciding": "combos",
+      "webShortestReturned": {
+        "key": "2+0",
+        "steps": 4,
+        "success": true
+      },
+      "prototypeShortestReturned": {
+        "key": "2+0",
+        "steps": 4,
+        "success": true
+      },
+      "prototypeShortest": {
+        "key": "2+0",
+        "steps": 4,
+        "success": true
+      },
+      "shortestProven": true,
+      "optimalRankProven": false,
+      "sameGroups": [
+        {
+          "key": "2|2",
+          "web": 14,
+          "prototype": 14
+        },
+        {
+          "key": "2|1",
+          "web": 14,
+          "prototype": 8
+        },
+        {
+          "key": "2|0",
+          "web": 4,
+          "prototype": 4
+        },
+        {
+          "key": "4|1",
+          "web": 20,
+          "prototype": 14
+        }
+      ],
+      "matchedTop": null,
+      "shortestDelta": 0,
+      "generated": 584,
+      "selected": 10,
+      "targetStatus": "shortest-to-set",
+      "targetSteps": 8,
+      "outcome": "witness",
+      "webMs": 863.11,
+      "prototypeMs": 1962.57,
+      "webNodes": 17090,
+      "prototypeNodes": 39323,
+      "beamDepth": 30,
+      "illegalWeb": 0,
+      "mismatchWeb": 0
+    },
+    {
+      "id": "no_diagonal-1",
+      "maxSteps": 80,
+      "digest": "3e28a39164d49765a2be455c5d7bdf37214a31bbec8322e83f9b3915b9a96e7d",
+      "web": {
+        "key": "2+3",
+        "steps": 34,
+        "success": true
+      },
+      "webNative": {
+        "key": "2+3",
+        "steps": 34,
+        "success": true
+      },
+      "prototype": {
+        "key": "2+6",
+        "steps": 64,
+        "success": true
+      },
+      "ranked": 1,
+      "native": 1,
+      "deciding": "combos",
+      "webShortestReturned": {
+        "key": "2+0",
+        "steps": 4,
+        "success": true
+      },
+      "prototypeShortestReturned": {
+        "key": "2+0",
+        "steps": 4,
+        "success": true
+      },
+      "prototypeShortest": {
+        "key": "2+0",
+        "steps": 4,
+        "success": true
+      },
+      "shortestProven": true,
+      "optimalRankProven": false,
+      "sameGroups": [
+        {
+          "key": "2|3",
+          "web": 34,
+          "prototype": 16
+        },
+        {
+          "key": "2|2",
+          "web": 16,
+          "prototype": 14
+        },
+        {
+          "key": "2|1",
+          "web": 12,
+          "prototype": 8
+        },
+        {
+          "key": "2|0",
+          "web": 4,
+          "prototype": 4
+        }
+      ],
+      "matchedTop": null,
+      "shortestDelta": 0,
+      "generated": 584,
+      "selected": 10,
+      "targetStatus": "shortest-to-set",
+      "targetSteps": 8,
+      "outcome": "witness",
+      "webMs": 3139.66,
+      "prototypeMs": 2714.37,
+      "webNodes": 49563,
+      "prototypeNodes": 49314,
+      "beamDepth": 80,
+      "illegalWeb": 0,
+      "mismatchWeb": 0
+    },
+    {
+      "id": "no_diagonal-2",
+      "maxSteps": 80,
+      "digest": "6361b09c1ff094f5d7b2c3c5b9f66ee3f73aff5825967e8dea48582629561ff5",
+      "web": {
+        "key": "3+3",
+        "steps": 17,
+        "success": true
+      },
+      "webNative": {
+        "key": "3+3",
+        "steps": 17,
+        "success": true
+      },
+      "prototype": {
+        "key": "3+4",
+        "steps": 73,
+        "success": true
+      },
+      "ranked": 1,
+      "native": 1,
+      "deciding": "combos",
+      "webShortestReturned": {
+        "key": "3+1",
+        "steps": 9,
+        "success": true
+      },
+      "prototypeShortestReturned": {
+        "key": "3+1",
+        "steps": 9,
+        "success": true
+      },
+      "prototypeShortest": {
+        "key": "3+1",
+        "steps": 9,
+        "success": true
+      },
+      "shortestProven": true,
+      "optimalRankProven": false,
+      "sameGroups": [
+        {
+          "key": "3|3",
+          "web": 17,
+          "prototype": 17
+        },
+        {
+          "key": "3|2",
+          "web": 23,
+          "prototype": 17
+        },
+        {
+          "key": "3|1",
+          "web": 9,
+          "prototype": 9
+        },
+        {
+          "key": "3|0",
+          "web": 9,
+          "prototype": 9
+        },
+        {
+          "key": "4|2",
+          "web": 61,
+          "prototype": 35
+        }
+      ],
+      "matchedTop": null,
+      "shortestDelta": 0,
+      "generated": 487,
+      "selected": 10,
+      "targetStatus": "shortest-to-set",
+      "targetSteps": 17,
+      "outcome": "witness",
+      "webMs": 2798.45,
+      "prototypeMs": 2006.38,
+      "webNodes": 49238,
+      "prototypeNodes": 48932,
+      "beamDepth": 79,
+      "illegalWeb": 0,
+      "mismatchWeb": 0
+    },
+    {
+      "id": "no_diagonal-2",
+      "maxSteps": 30,
+      "digest": "6361b09c1ff094f5d7b2c3c5b9f66ee3f73aff5825967e8dea48582629561ff5",
+      "web": {
+        "key": "3+3",
+        "steps": 21,
+        "success": true
+      },
+      "webNative": {
+        "key": "3+3",
+        "steps": 21,
+        "success": true
+      },
+      "prototype": {
+        "key": "3+4",
+        "steps": 27,
+        "success": true
+      },
+      "ranked": 1,
+      "native": 1,
+      "deciding": "combos",
+      "webShortestReturned": {
+        "key": "3+1",
+        "steps": 9,
+        "success": true
+      },
+      "prototypeShortestReturned": {
+        "key": "3+1",
+        "steps": 9,
+        "success": true
+      },
+      "prototypeShortest": {
+        "key": "3+1",
+        "steps": 9,
+        "success": true
+      },
+      "shortestProven": true,
+      "optimalRankProven": false,
+      "sameGroups": [
+        {
+          "key": "3|3",
+          "web": 21,
+          "prototype": 17
+        },
+        {
+          "key": "3|2",
+          "web": 19,
+          "prototype": 17
+        },
+        {
+          "key": "3|1",
+          "web": 9,
+          "prototype": 9
+        },
+        {
+          "key": "3|0",
+          "web": 9,
+          "prototype": 9
+        },
+        {
+          "key": "2|3",
+          "web": 19,
+          "prototype": 13
+        },
+        {
+          "key": "4|1",
+          "web": 23,
+          "prototype": 13
+        }
+      ],
+      "matchedTop": null,
+      "shortestDelta": 0,
+      "generated": 487,
+      "selected": 10,
+      "targetStatus": "shortest-to-set",
+      "targetSteps": 17,
+      "outcome": "witness",
+      "webMs": 787.35,
+      "prototypeMs": 1506.94,
+      "webNodes": 16344,
+      "prototypeNodes": 44432,
+      "beamDepth": 29,
+      "illegalWeb": 0,
+      "mismatchWeb": 0
+    },
+    {
+      "id": "no_skyfall-1",
+      "maxSteps": 30,
+      "digest": "ceaab70c80af78ffce68231c8d152357205fa9317765adb6c3bc86a9f0a95644",
+      "web": {
+        "key": "2+0",
+        "steps": 5,
+        "success": true
+      },
+      "webNative": {
+        "key": "2+0",
+        "steps": 5,
+        "success": true
+      },
+      "prototype": {
+        "key": "2+0",
+        "steps": 5,
+        "success": true
+      },
+      "ranked": 0,
+      "native": 0,
+      "deciding": null,
+      "webShortestReturned": {
+        "key": "2+0",
+        "steps": 5,
+        "success": true
+      },
+      "prototypeShortestReturned": {
+        "key": "2+0",
+        "steps": 5,
+        "success": true
+      },
+      "prototypeShortest": {
+        "key": "2+0",
+        "steps": 5,
+        "success": true
+      },
+      "shortestProven": true,
+      "optimalRankProven": false,
+      "sameGroups": [
+        {
+          "key": "2|0",
+          "web": 5,
+          "prototype": 5
+        },
+        {
+          "key": "4|0",
+          "web": 16,
+          "prototype": 8
+        },
+        {
+          "key": "3|0",
+          "web": 10,
+          "prototype": 6
+        },
+        {
+          "key": "1|0",
+          "web": 1,
+          "prototype": 1
+        },
+        {
+          "key": "0|0",
+          "web": 2,
+          "prototype": 2
+        }
+      ],
+      "matchedTop": 0,
+      "shortestDelta": 0,
+      "generated": 557,
+      "selected": 6,
+      "targetStatus": "shortest-to-set",
+      "targetSteps": 5,
+      "outcome": "witness",
+      "webMs": 1121.26,
+      "prototypeMs": 1396.69,
+      "webNodes": 41747,
+      "prototypeNodes": 46112,
+      "beamDepth": 30,
+      "illegalWeb": 0,
+      "mismatchWeb": 0
+    },
+    {
+      "id": "no_skyfall-1",
+      "maxSteps": 80,
+      "digest": "ceaab70c80af78ffce68231c8d152357205fa9317765adb6c3bc86a9f0a95644",
+      "web": {
+        "key": "2+0",
+        "steps": 5,
+        "success": true
+      },
+      "webNative": {
+        "key": "2+0",
+        "steps": 5,
+        "success": true
+      },
+      "prototype": {
+        "key": "2+0",
+        "steps": 5,
+        "success": true
+      },
+      "ranked": 0,
+      "native": 0,
+      "deciding": null,
+      "webShortestReturned": {
+        "key": "2+0",
+        "steps": 5,
+        "success": true
+      },
+      "prototypeShortestReturned": {
+        "key": "2+0",
+        "steps": 5,
+        "success": true
+      },
+      "prototypeShortest": {
+        "key": "2+0",
+        "steps": 5,
+        "success": true
+      },
+      "shortestProven": true,
+      "optimalRankProven": false,
+      "sameGroups": [
+        {
+          "key": "2|0",
+          "web": 5,
+          "prototype": 5
+        },
+        {
+          "key": "4|0",
+          "web": 17,
+          "prototype": 8
+        },
+        {
+          "key": "3|0",
+          "web": 10,
+          "prototype": 6
+        },
+        {
+          "key": "1|0",
+          "web": 1,
+          "prototype": 1
+        },
+        {
+          "key": "0|0",
+          "web": 2,
+          "prototype": 2
+        }
+      ],
+      "matchedTop": 0,
+      "shortestDelta": 0,
+      "generated": 557,
+      "selected": 6,
+      "targetStatus": "shortest-to-set",
+      "targetSteps": 5,
+      "outcome": "witness",
+      "webMs": 1111.75,
+      "prototypeMs": 1596.98,
+      "webNodes": 50001,
+      "prototypeNodes": 48785,
+      "beamDepth": 80,
+      "illegalWeb": 0,
+      "mismatchWeb": 0
+    },
+    {
+      "id": "no_skyfall-2",
+      "maxSteps": 80,
+      "digest": "e3b35eda6ecbf25d1e30c88d63f3b802011c9630be592d2d9c01a1d85e865209",
+      "web": {
+        "key": "3+0",
+        "steps": 9,
+        "success": true
+      },
+      "webNative": {
+        "key": "3+0",
+        "steps": 9,
+        "success": true
+      },
+      "prototype": {
+        "key": "3+0",
+        "steps": 9,
+        "success": true
+      },
+      "ranked": 0,
+      "native": 0,
+      "deciding": null,
+      "webShortestReturned": {
+        "key": "3+0",
+        "steps": 9,
+        "success": true
+      },
+      "prototypeShortestReturned": {
+        "key": "3+0",
+        "steps": 9,
+        "success": true
+      },
+      "prototypeShortest": {
+        "key": "3+0",
+        "steps": 9,
+        "success": true
+      },
+      "shortestProven": true,
+      "optimalRankProven": false,
+      "sameGroups": [
+        {
+          "key": "3|0",
+          "web": 9,
+          "prototype": 9
+        },
+        {
+          "key": "4|0",
+          "web": 13,
+          "prototype": 11
+        },
+        {
+          "key": "2|0",
+          "web": 7,
+          "prototype": 7
+        },
+        {
+          "key": "1|0",
+          "web": 1,
+          "prototype": 1
+        },
+        {
+          "key": "0|0",
+          "web": 3,
+          "prototype": 3
+        }
+      ],
+      "matchedTop": 0,
+      "shortestDelta": 0,
+      "generated": 467,
+      "selected": 6,
+      "targetStatus": "shortest-to-set",
+      "targetSteps": 13,
+      "outcome": "witness",
+      "webMs": 2295.94,
+      "prototypeMs": 1233.85,
+      "webNodes": 50001,
+      "prototypeNodes": 48035,
+      "beamDepth": 79,
+      "illegalWeb": 0,
+      "mismatchWeb": 0
+    },
+    {
+      "id": "no_skyfall-2",
+      "maxSteps": 30,
+      "digest": "e3b35eda6ecbf25d1e30c88d63f3b802011c9630be592d2d9c01a1d85e865209",
+      "web": {
+        "key": "3+0",
+        "steps": 9,
+        "success": true
+      },
+      "webNative": {
+        "key": "3+0",
+        "steps": 9,
+        "success": true
+      },
+      "prototype": {
+        "key": "3+0",
+        "steps": 9,
+        "success": true
+      },
+      "ranked": 0,
+      "native": 0,
+      "deciding": null,
+      "webShortestReturned": {
+        "key": "3+0",
+        "steps": 9,
+        "success": true
+      },
+      "prototypeShortestReturned": {
+        "key": "3+0",
+        "steps": 9,
+        "success": true
+      },
+      "prototypeShortest": {
+        "key": "3+0",
+        "steps": 9,
+        "success": true
+      },
+      "shortestProven": true,
+      "optimalRankProven": false,
+      "sameGroups": [
+        {
+          "key": "3|0",
+          "web": 9,
+          "prototype": 9
+        },
+        {
+          "key": "4|0",
+          "web": 13,
+          "prototype": 11
+        },
+        {
+          "key": "2|0",
+          "web": 7,
+          "prototype": 7
+        },
+        {
+          "key": "1|0",
+          "web": 1,
+          "prototype": 1
+        },
+        {
+          "key": "0|0",
+          "web": 3,
+          "prototype": 3
+        }
+      ],
+      "matchedTop": 0,
+      "shortestDelta": 0,
+      "generated": 467,
+      "selected": 6,
+      "targetStatus": "shortest-to-set",
+      "targetSteps": 13,
+      "outcome": "witness",
+      "webMs": 698.28,
+      "prototypeMs": 1077.37,
+      "webNodes": 16378,
+      "prototypeNodes": 41214,
+      "beamDepth": 29,
+      "illegalWeb": 0,
+      "mismatchWeb": 0
+    },
+    {
+      "id": "row0_start-1",
+      "maxSteps": 30,
+      "digest": "59c103cbe929f7e3911f5482c88ba0f537fdcb237f908c02c61918180e668f95",
+      "web": {
+        "key": "2+3",
+        "steps": 15,
+        "success": true
+      },
+      "webNative": {
+        "key": "2+3",
+        "steps": 15,
+        "success": true
+      },
+      "prototype": {
+        "key": "2+4",
+        "steps": 14,
+        "success": true
+      },
+      "ranked": 1,
+      "native": 1,
+      "deciding": "combos",
+      "webShortestReturned": {
+        "key": "2+0",
+        "steps": 3,
+        "success": true
+      },
+      "prototypeShortestReturned": {
+        "key": "2+0",
+        "steps": 3,
+        "success": true
+      },
+      "prototypeShortest": {
+        "key": "2+0",
+        "steps": 3,
+        "success": true
+      },
+      "shortestProven": true,
+      "optimalRankProven": false,
+      "sameGroups": [
+        {
+          "key": "2|3",
+          "web": 15,
+          "prototype": 10
+        },
+        {
+          "key": "2|2",
+          "web": 11,
+          "prototype": 6
+        },
+        {
+          "key": "2|1",
+          "web": 4,
+          "prototype": 4
+        },
+        {
+          "key": "2|0",
+          "web": 3,
+          "prototype": 3
+        }
+      ],
+      "matchedTop": null,
+      "shortestDelta": 0,
+      "generated": 643,
+      "selected": 10,
+      "targetStatus": "shortest-to-set",
+      "targetSteps": 3,
+      "outcome": "witness",
+      "webMs": 1769.64,
+      "prototypeMs": 2127.99,
+      "webNodes": 46088,
+      "prototypeNodes": 47357,
+      "beamDepth": 30,
+      "illegalWeb": 0,
+      "mismatchWeb": 0
+    },
+    {
+      "id": "row0_start-1",
+      "maxSteps": 80,
+      "digest": "59c103cbe929f7e3911f5482c88ba0f537fdcb237f908c02c61918180e668f95",
+      "web": {
+        "key": "2+3",
+        "steps": 16,
+        "success": true
+      },
+      "webNative": {
+        "key": "2+3",
+        "steps": 16,
+        "success": true
+      },
+      "prototype": {
+        "key": "2+5",
+        "steps": 17,
+        "success": true
+      },
+      "ranked": 1,
+      "native": 1,
+      "deciding": "combos",
+      "webShortestReturned": {
+        "key": "2+0",
+        "steps": 3,
+        "success": true
+      },
+      "prototypeShortestReturned": {
+        "key": "2+0",
+        "steps": 3,
+        "success": true
+      },
+      "prototypeShortest": {
+        "key": "2+0",
+        "steps": 3,
+        "success": true
+      },
+      "shortestProven": true,
+      "optimalRankProven": false,
+      "sameGroups": [
+        {
+          "key": "2|3",
+          "web": 16,
+          "prototype": 11
+        },
+        {
+          "key": "2|2",
+          "web": 11,
+          "prototype": 6
+        },
+        {
+          "key": "2|1",
+          "web": 4,
+          "prototype": 4
+        },
+        {
+          "key": "2|0",
+          "web": 3,
+          "prototype": 3
+        }
+      ],
+      "matchedTop": null,
+      "shortestDelta": 0,
+      "generated": 643,
+      "selected": 10,
+      "targetStatus": "shortest-to-set",
+      "targetSteps": 3,
+      "outcome": "witness",
+      "webMs": 1710.38,
+      "prototypeMs": 2405.25,
+      "webNodes": 50001,
+      "prototypeNodes": 49429,
+      "beamDepth": 80,
+      "illegalWeb": 0,
+      "mismatchWeb": 0
+    },
+    {
+      "id": "row0_start-2",
+      "maxSteps": 80,
+      "digest": "931b6e2ffebc40ff405cc6b9ae7487516b2cf392a93988ec036677ab706e3abe",
+      "web": {
+        "key": "3+2",
+        "steps": 53,
+        "success": true
+      },
+      "webNative": {
+        "key": "3+2",
+        "steps": 53,
+        "success": true
+      },
+      "prototype": {
+        "key": "3+2",
+        "steps": 31,
+        "success": true
+      },
+      "ranked": 1,
+      "native": 1,
+      "deciding": "steps",
+      "webShortestReturned": {
+        "key": "3+0",
+        "steps": 3,
+        "success": true
+      },
+      "prototypeShortestReturned": {
+        "key": "3+0",
+        "steps": 3,
+        "success": true
+      },
+      "prototypeShortest": {
+        "key": "3+0",
+        "steps": 3,
+        "success": true
+      },
+      "shortestProven": true,
+      "optimalRankProven": false,
+      "sameGroups": [
+        {
+          "key": "3|2",
+          "web": 53,
+          "prototype": 31
+        },
+        {
+          "key": "3|1",
+          "web": 31,
+          "prototype": 13
+        },
+        {
+          "key": "3|0",
+          "web": 3,
+          "prototype": 3
+        },
+        {
+          "key": "4|0",
+          "web": 15,
+          "prototype": 15
+        },
+        {
+          "key": "2|2",
+          "web": 37,
+          "prototype": 17
+        },
+        {
+          "key": "2|1",
+          "web": 9,
+          "prototype": 9
+        }
+      ],
+      "matchedTop": 22,
+      "shortestDelta": 0,
+      "generated": 558,
+      "selected": 10,
+      "targetStatus": "shortest-to-set",
+      "targetSteps": 3,
+      "outcome": "witness",
+      "webMs": 2558.98,
+      "prototypeMs": 1840.97,
+      "webNodes": 50001,
+      "prototypeNodes": 48601,
+      "beamDepth": 79,
+      "illegalWeb": 0,
+      "mismatchWeb": 0
+    },
+    {
+      "id": "row0_start-2",
+      "maxSteps": 30,
+      "digest": "931b6e2ffebc40ff405cc6b9ae7487516b2cf392a93988ec036677ab706e3abe",
+      "web": {
+        "key": "3+1",
+        "steps": 25,
+        "success": true
+      },
+      "webNative": {
+        "key": "3+1",
+        "steps": 25,
+        "success": true
+      },
+      "prototype": {
+        "key": "3+1",
+        "steps": 13,
+        "success": true
+      },
+      "ranked": 1,
+      "native": 1,
+      "deciding": "steps",
+      "webShortestReturned": {
+        "key": "3+0",
+        "steps": 3,
+        "success": true
+      },
+      "prototypeShortestReturned": {
+        "key": "3+0",
+        "steps": 3,
+        "success": true
+      },
+      "prototypeShortest": {
+        "key": "3+0",
+        "steps": 3,
+        "success": true
+      },
+      "shortestProven": true,
+      "optimalRankProven": false,
+      "sameGroups": [
+        {
+          "key": "3|1",
+          "web": 25,
+          "prototype": 13
+        },
+        {
+          "key": "3|0",
+          "web": 3,
+          "prototype": 3
+        },
+        {
+          "key": "2|2",
+          "web": 17,
+          "prototype": 15
+        },
+        {
+          "key": "4|0",
+          "web": 15,
+          "prototype": 15
+        },
+        {
+          "key": "2|1",
+          "web": 9,
+          "prototype": 9
+        },
+        {
+          "key": "1|1",
+          "web": 3,
+          "prototype": 3
+        },
+        {
+          "key": "2|0",
+          "web": 5,
+          "prototype": 5
+        }
+      ],
+      "matchedTop": 12,
+      "shortestDelta": 0,
+      "generated": 558,
+      "selected": 10,
+      "targetStatus": "shortest-to-set",
+      "targetSteps": 3,
+      "outcome": "witness",
+      "webMs": 962.8,
+      "prototypeMs": 1321.25,
+      "webNodes": 17857,
+      "prototypeNodes": 34041,
+      "beamDepth": 29,
+      "illegalWeb": 0,
+      "mismatchWeb": 0
+    },
+    {
+      "id": "row0_collision-1",
+      "maxSteps": 30,
+      "digest": "12386818f2f2f2c039c3f6132d78ecbb51e9699ab2e9054785834291b8ef209f",
+      "web": {
+        "key": "2+3",
+        "steps": 23,
+        "success": true
+      },
+      "webNative": {
+        "key": "2+3",
+        "steps": 23,
+        "success": true
+      },
+      "prototype": {
+        "key": "2+5",
+        "steps": 13,
+        "success": true
+      },
+      "ranked": 1,
+      "native": 1,
+      "deciding": "combos",
+      "webShortestReturned": {
+        "key": "2+0",
+        "steps": 6,
+        "success": true
+      },
+      "prototypeShortestReturned": {
+        "key": "2+0",
+        "steps": 5,
+        "success": true
+      },
+      "prototypeShortest": {
+        "key": "2+0",
+        "steps": 5,
+        "success": true
+      },
+      "shortestProven": true,
+      "optimalRankProven": false,
+      "sameGroups": [
+        {
+          "key": "2|3",
+          "web": 23,
+          "prototype": 11
+        },
+        {
+          "key": "2|2",
+          "web": 14,
+          "prototype": 10
+        },
+        {
+          "key": "2|1",
+          "web": 8,
+          "prototype": 8
+        },
+        {
+          "key": "2|0",
+          "web": 6,
+          "prototype": 5
+        }
+      ],
+      "matchedTop": null,
+      "shortestDelta": 1,
+      "generated": 554,
+      "selected": 10,
+      "targetStatus": "shortest-to-set",
+      "targetSteps": 6,
+      "outcome": "witness",
+      "webMs": 1588.66,
+      "prototypeMs": 2525.45,
+      "webNodes": 48378,
+      "prototypeNodes": 46623,
+      "beamDepth": 30,
+      "illegalWeb": 0,
+      "mismatchWeb": 0
+    },
+    {
+      "id": "row0_collision-1",
+      "maxSteps": 80,
+      "digest": "12386818f2f2f2c039c3f6132d78ecbb51e9699ab2e9054785834291b8ef209f",
+      "web": {
+        "key": "2+3",
+        "steps": 24,
+        "success": true
+      },
+      "webNative": {
+        "key": "2+3",
+        "steps": 24,
+        "success": true
+      },
+      "prototype": {
+        "key": "2+5",
+        "steps": 34,
+        "success": true
+      },
+      "ranked": 1,
+      "native": 1,
+      "deciding": "combos",
+      "webShortestReturned": {
+        "key": "2+0",
+        "steps": 6,
+        "success": true
+      },
+      "prototypeShortestReturned": {
+        "key": "2+0",
+        "steps": 5,
+        "success": true
+      },
+      "prototypeShortest": {
+        "key": "2+0",
+        "steps": 5,
+        "success": true
+      },
+      "shortestProven": true,
+      "optimalRankProven": false,
+      "sameGroups": [
+        {
+          "key": "2|3",
+          "web": 24,
+          "prototype": 11
+        },
+        {
+          "key": "2|2",
+          "web": 19,
+          "prototype": 11
+        },
+        {
+          "key": "2|1",
+          "web": 8,
+          "prototype": 8
+        },
+        {
+          "key": "2|0",
+          "web": 6,
+          "prototype": 5
+        }
+      ],
+      "matchedTop": null,
+      "shortestDelta": 1,
+      "generated": 554,
+      "selected": 10,
+      "targetStatus": "shortest-to-set",
+      "targetSteps": 6,
+      "outcome": "witness",
+      "webMs": 1634.92,
+      "prototypeMs": 2584.22,
+      "webNodes": 50001,
+      "prototypeNodes": 49537,
+      "beamDepth": 80,
+      "illegalWeb": 0,
+      "mismatchWeb": 0
+    },
+    {
+      "id": "row0_collision-2",
+      "maxSteps": 80,
+      "digest": "b0abdd9038cf92165d49066b7e91e66886857df10bde5b39416eb17e59e0b89d",
+      "web": {
+        "key": "3+2",
+        "steps": 64,
+        "success": true
+      },
+      "webNative": {
+        "key": "3+2",
+        "steps": 64,
+        "success": true
+      },
+      "prototype": {
+        "key": "3+5",
+        "steps": 74,
+        "success": true
+      },
+      "ranked": 1,
+      "native": 1,
+      "deciding": "combos",
+      "webShortestReturned": {
+        "key": "3+0",
+        "steps": 14,
+        "success": true
+      },
+      "prototypeShortestReturned": {
+        "key": "3+0",
+        "steps": 10,
+        "success": true
+      },
+      "prototypeShortest": {
+        "key": "3+0",
+        "steps": 10,
+        "success": true
+      },
+      "shortestProven": true,
+      "optimalRankProven": false,
+      "sameGroups": [
+        {
+          "key": "3|2",
+          "web": 64,
+          "prototype": 22
+        },
+        {
+          "key": "3|1",
+          "web": 20,
+          "prototype": 14
+        },
+        {
+          "key": "3|0",
+          "web": 14,
+          "prototype": 10
+        }
+      ],
+      "matchedTop": null,
+      "shortestDelta": 4,
+      "generated": 532,
+      "selected": 10,
+      "targetStatus": "budget",
+      "targetSteps": null,
+      "outcome": "witness",
+      "webMs": 3262.74,
+      "prototypeMs": 1565.29,
+      "webNodes": 50001,
+      "prototypeNodes": 49583,
+      "beamDepth": 80,
+      "illegalWeb": 0,
+      "mismatchWeb": 0
+    },
+    {
+      "id": "row0_collision-2",
+      "maxSteps": 30,
+      "digest": "b0abdd9038cf92165d49066b7e91e66886857df10bde5b39416eb17e59e0b89d",
+      "web": {
+        "key": "3+1",
+        "steps": 16,
+        "success": true
+      },
+      "webNative": {
+        "key": "3+1",
+        "steps": 16,
+        "success": true
+      },
+      "prototype": {
+        "key": "3+4",
+        "steps": 28,
+        "success": true
+      },
+      "ranked": 1,
+      "native": 1,
+      "deciding": "combos",
+      "webShortestReturned": {
+        "key": "3+0",
+        "steps": 14,
+        "success": true
+      },
+      "prototypeShortestReturned": {
+        "key": "3+0",
+        "steps": 10,
+        "success": true
+      },
+      "prototypeShortest": {
+        "key": "3+0",
+        "steps": 10,
+        "success": true
+      },
+      "shortestProven": true,
+      "optimalRankProven": false,
+      "sameGroups": [
+        {
+          "key": "3|1",
+          "web": 16,
+          "prototype": 14
+        },
+        {
+          "key": "3|0",
+          "web": 14,
+          "prototype": 10
+        }
+      ],
+      "matchedTop": null,
+      "shortestDelta": 4,
+      "generated": 532,
+      "selected": 10,
+      "targetStatus": "budget",
+      "targetSteps": null,
+      "outcome": "witness",
+      "webMs": 1013.76,
+      "prototypeMs": 1301.66,
+      "webNodes": 18321,
+      "prototypeNodes": 46617,
+      "beamDepth": 30,
+      "illegalWeb": 0,
+      "mismatchWeb": 0
+    },
+    {
+      "id": "start_end_markers-1",
+      "maxSteps": 30,
+      "digest": "7e3d3bd0bf2aebd4d7aa5a22241fba88c318cdd3d8857774904ff30e5c3d0bd0",
+      "web": {
+        "key": "2+2",
+        "steps": 10,
+        "success": true
+      },
+      "webNative": {
+        "key": "2+2",
+        "steps": 10,
+        "success": true
+      },
+      "prototype": {
+        "key": "2+4",
+        "steps": 13,
+        "success": true
+      },
+      "ranked": 1,
+      "native": 1,
+      "deciding": "combos",
+      "webShortestReturned": {
+        "key": "2+0",
+        "steps": 1,
+        "success": true
+      },
+      "prototypeShortestReturned": {
+        "key": "2+0",
+        "steps": 1,
+        "success": true
+      },
+      "prototypeShortest": {
+        "key": "2+0",
+        "steps": 1,
+        "success": true
+      },
+      "shortestProven": true,
+      "optimalRankProven": false,
+      "sameGroups": [
+        {
+          "key": "2|2",
+          "web": 10,
+          "prototype": 7
+        },
+        {
+          "key": "2|1",
+          "web": 4,
+          "prototype": 4
+        },
+        {
+          "key": "2|0",
+          "web": 1,
+          "prototype": 1
+        }
+      ],
+      "matchedTop": null,
+      "shortestDelta": 0,
+      "generated": 826,
+      "selected": 10,
+      "targetStatus": "shortest-to-set",
+      "targetSteps": 1,
+      "outcome": "witness",
+      "webMs": 1862.42,
+      "prototypeMs": 3295.71,
+      "webNodes": 41097,
+      "prototypeNodes": 48093,
+      "beamDepth": 30,
+      "illegalWeb": 0,
+      "mismatchWeb": 0
+    },
+    {
+      "id": "start_end_markers-1",
+      "maxSteps": 80,
+      "digest": "7e3d3bd0bf2aebd4d7aa5a22241fba88c318cdd3d8857774904ff30e5c3d0bd0",
+      "web": {
+        "key": "2+2",
+        "steps": 10,
+        "success": true
+      },
+      "webNative": {
+        "key": "2+2",
+        "steps": 10,
+        "success": true
+      },
+      "prototype": {
+        "key": "2+4",
+        "steps": 13,
+        "success": true
+      },
+      "ranked": 1,
+      "native": 1,
+      "deciding": "combos",
+      "webShortestReturned": {
+        "key": "2+0",
+        "steps": 1,
+        "success": true
+      },
+      "prototypeShortestReturned": {
+        "key": "2+0",
+        "steps": 1,
+        "success": true
+      },
+      "prototypeShortest": {
+        "key": "2+0",
+        "steps": 1,
+        "success": true
+      },
+      "shortestProven": true,
+      "optimalRankProven": false,
+      "sameGroups": [
+        {
+          "key": "2|2",
+          "web": 10,
+          "prototype": 8
+        },
+        {
+          "key": "2|1",
+          "web": 4,
+          "prototype": 4
+        },
+        {
+          "key": "2|0",
+          "web": 1,
+          "prototype": 1
+        }
+      ],
+      "matchedTop": null,
+      "shortestDelta": 0,
+      "generated": 826,
+      "selected": 10,
+      "targetStatus": "shortest-to-set",
+      "targetSteps": 1,
+      "outcome": "witness",
+      "webMs": 2250.81,
+      "prototypeMs": 2994.03,
+      "webNodes": 50001,
+      "prototypeNodes": 49528,
+      "beamDepth": 80,
+      "illegalWeb": 0,
+      "mismatchWeb": 0
+    },
+    {
+      "id": "start_end_markers-2",
+      "maxSteps": 80,
+      "digest": "78d4d21c3eafaa57155b1bb3b238d1e96fba349bac2499c8fe9dca7721e530ea",
+      "web": {
+        "key": "3+1",
+        "steps": 33,
+        "success": true
+      },
+      "webNative": {
+        "key": "3+1",
+        "steps": 33,
+        "success": true
+      },
+      "prototype": {
+        "key": "3+2",
+        "steps": 63,
+        "success": true
+      },
+      "ranked": 1,
+      "native": 1,
+      "deciding": "combos",
+      "webShortestReturned": {
+        "key": "3+0",
+        "steps": 15,
+        "success": true
+      },
+      "prototypeShortestReturned": {
+        "key": "3+0",
+        "steps": 13,
+        "success": true
+      },
+      "prototypeShortest": {
+        "key": "3+0",
+        "steps": 13,
+        "success": true
+      },
+      "shortestProven": false,
+      "optimalRankProven": false,
+      "sameGroups": [
+        {
+          "key": "3|1",
+          "web": 33,
+          "prototype": 19
+        },
+        {
+          "key": "3|0",
+          "web": 15,
+          "prototype": 13
+        },
+        {
+          "key": "2|2",
+          "web": 17,
+          "prototype": 15
+        },
+        {
+          "key": "1|3",
+          "web": 27,
+          "prototype": 23
+        },
+        {
+          "key": "4|0",
+          "web": 31,
+          "prototype": 29
+        },
+        {
+          "key": "1|2",
+          "web": 11,
+          "prototype": 15
+        },
+        {
+          "key": "2|1",
+          "web": 15,
+          "prototype": 15
+        },
+        {
+          "key": "2|0",
+          "web": 5,
+          "prototype": 5
+        },
+        {
+          "key": "1|1",
+          "web": 7,
+          "prototype": 7
+        }
+      ],
+      "matchedTop": null,
+      "shortestDelta": 2,
+      "generated": 582,
+      "selected": 10,
+      "targetStatus": "budget",
+      "targetSteps": null,
+      "outcome": "witness",
+      "webMs": 3222.31,
+      "prototypeMs": 1344.17,
+      "webNodes": 49546,
+      "prototypeNodes": 49200,
+      "beamDepth": 79,
+      "illegalWeb": 0,
+      "mismatchWeb": 0
+    },
+    {
+      "id": "start_end_markers-2",
+      "maxSteps": 30,
+      "digest": "78d4d21c3eafaa57155b1bb3b238d1e96fba349bac2499c8fe9dca7721e530ea",
+      "web": {
+        "key": "3+0",
+        "steps": 15,
+        "success": true
+      },
+      "webNative": {
+        "key": "3+0",
+        "steps": 15,
+        "success": true
+      },
+      "prototype": {
+        "key": "3+1",
+        "steps": 19,
+        "success": true
+      },
+      "ranked": 1,
+      "native": 1,
+      "deciding": "combos",
+      "webShortestReturned": {
+        "key": "3+0",
+        "steps": 15,
+        "success": true
+      },
+      "prototypeShortestReturned": {
+        "key": "3+0",
+        "steps": 13,
+        "success": true
+      },
+      "prototypeShortest": {
+        "key": "3+0",
+        "steps": 13,
+        "success": true
+      },
+      "shortestProven": false,
+      "optimalRankProven": false,
+      "sameGroups": [
+        {
+          "key": "3|0",
+          "web": 15,
+          "prototype": 13
+        },
+        {
+          "key": "1|3",
+          "web": 21,
+          "prototype": 15
+        },
+        {
+          "key": "2|2",
+          "web": 17,
+          "prototype": 15
+        },
+        {
+          "key": "1|2",
+          "web": 11,
+          "prototype": 11
+        },
+        {
+          "key": "2|1",
+          "web": 15,
+          "prototype": 13
+        },
+        {
+          "key": "2|0",
+          "web": 5,
+          "prototype": 5
+        },
+        {
+          "key": "1|1",
+          "web": 7,
+          "prototype": 7
+        },
+        {
+          "key": "1|0",
+          "web": 1,
+          "prototype": 1
+        }
+      ],
+      "matchedTop": null,
+      "shortestDelta": 2,
+      "generated": 582,
+      "selected": 10,
+      "targetStatus": "budget",
+      "targetSteps": null,
+      "outcome": "witness",
+      "webMs": 860.17,
+      "prototypeMs": 1285.57,
+      "webNodes": 15514,
+      "prototypeNodes": 45684,
+      "beamDepth": 29,
+      "illegalWeb": 0,
+      "mismatchWeb": 0
+    },
+    {
+      "id": "ordered_requirements-1",
+      "maxSteps": 30,
+      "digest": "a2e66eba151d7594545c649bef24479f5b1f4254d8e901871456923b426b498a",
+      "web": {
+        "key": "3+2",
+        "steps": 24,
+        "success": false
+      },
+      "webNative": {
+        "key": "3+2",
+        "steps": 24,
+        "success": false
+      },
+      "prototype": {
+        "key": "2+3",
+        "steps": 8,
+        "success": true
+      },
+      "ranked": 1,
+      "native": 1,
+      "deciding": "goals",
+      "webShortestReturned": null,
+      "prototypeShortestReturned": {
+        "key": "2+3",
+        "steps": 8,
+        "success": true
+      },
+      "prototypeShortest": {
+        "key": "2+3",
+        "steps": 8,
+        "success": true
+      },
+      "shortestProven": false,
+      "optimalRankProven": false,
+      "sameGroups": [
+        {
+          "key": "3|2",
+          "web": 24,
+          "prototype": 9
+        },
+        {
+          "key": "3|1",
+          "web": 20,
+          "prototype": 10
+        },
+        {
+          "key": "3|0",
+          "web": 23,
+          "prototype": 8
+        }
+      ],
+      "matchedTop": null,
+      "shortestDelta": null,
+      "generated": 3,
+      "selected": 3,
+      "targetStatus": "budget",
+      "targetSteps": null,
+      "outcome": "witness",
+      "webMs": 2154.28,
+      "prototypeMs": 1514.5,
+      "webNodes": 41814,
+      "prototypeNodes": 47981,
+      "beamDepth": 30,
+      "illegalWeb": 0,
+      "mismatchWeb": 0
+    },
+    {
+      "id": "ordered_requirements-1",
+      "maxSteps": 80,
+      "digest": "a2e66eba151d7594545c649bef24479f5b1f4254d8e901871456923b426b498a",
+      "web": {
+        "key": "2+1",
+        "steps": 47,
+        "success": true
+      },
+      "webNative": {
+        "key": "2+1",
+        "steps": 47,
+        "success": true
+      },
+      "prototype": {
+        "key": "2+3",
+        "steps": 8,
+        "success": true
+      },
+      "ranked": 1,
+      "native": 1,
+      "deciding": "combos",
+      "webShortestReturned": {
+        "key": "2+1",
+        "steps": 47,
+        "success": true
+      },
+      "prototypeShortestReturned": {
+        "key": "2+3",
+        "steps": 8,
+        "success": true
+      },
+      "prototypeShortest": {
+        "key": "2+3",
+        "steps": 8,
+        "success": true
+      },
+      "shortestProven": false,
+      "optimalRankProven": false,
+      "sameGroups": [
+        {
+          "key": "2|1",
+          "web": 47,
+          "prototype": 10
+        },
+        {
+          "key": "3|2",
+          "web": 25,
+          "prototype": 19
+        },
+        {
+          "key": "3|1",
+          "web": 21,
+          "prototype": 10
+        }
+      ],
+      "matchedTop": null,
+      "shortestDelta": 39,
+      "generated": 3,
+      "selected": 3,
+      "targetStatus": "budget",
+      "targetSteps": null,
+      "outcome": "witness",
+      "webMs": 2260.15,
+      "prototypeMs": 1729.41,
+      "webNodes": 50001,
+      "prototypeNodes": 49700,
+      "beamDepth": 80,
+      "illegalWeb": 0,
+      "mismatchWeb": 0
+    },
+    {
+      "id": "ordered_requirements-2",
+      "maxSteps": 80,
+      "digest": "157beb99d1b2b14ebb53fdd74012212f2390b05d9f807e7ef0802aad8955a7bf",
+      "web": {
+        "key": "3+3",
+        "steps": 59,
+        "success": true
+      },
+      "webNative": {
+        "key": "3+3",
+        "steps": 59,
+        "success": true
+      },
+      "prototype": {
+        "key": "3+2",
+        "steps": 17,
+        "success": true
+      },
+      "ranked": -1,
+      "native": -1,
+      "deciding": "combos",
+      "webShortestReturned": {
+        "key": "3+0",
+        "steps": 5,
+        "success": true
+      },
+      "prototypeShortestReturned": {
+        "key": "3+0",
+        "steps": 5,
+        "success": true
+      },
+      "prototypeShortest": {
+        "key": "3+0",
+        "steps": 5,
+        "success": true
+      },
+      "shortestProven": true,
+      "optimalRankProven": false,
+      "sameGroups": [
+        {
+          "key": "3|2",
+          "web": 17,
+          "prototype": 17
+        },
+        {
+          "key": "3|1",
+          "web": 15,
+          "prototype": 13
+        },
+        {
+          "key": "3|0",
+          "web": 5,
+          "prototype": 5
+        },
+        {
+          "key": "4|1",
+          "web": 51,
+          "prototype": 15
+        }
+      ],
+      "matchedTop": null,
+      "shortestDelta": 0,
+      "generated": 106,
+      "selected": 10,
+      "targetStatus": "shortest-to-set",
+      "targetSteps": 5,
+      "outcome": "witness",
+      "webMs": 2737.21,
+      "prototypeMs": 2423.62,
+      "webNodes": 50001,
+      "prototypeNodes": 48871,
+      "beamDepth": 79,
+      "illegalWeb": 0,
+      "mismatchWeb": 0
+    },
+    {
+      "id": "ordered_requirements-2",
+      "maxSteps": 30,
+      "digest": "157beb99d1b2b14ebb53fdd74012212f2390b05d9f807e7ef0802aad8955a7bf",
+      "web": {
+        "key": "3+2",
+        "steps": 17,
+        "success": true
+      },
+      "webNative": {
+        "key": "3+2",
+        "steps": 17,
+        "success": true
+      },
+      "prototype": {
+        "key": "3+2",
+        "steps": 17,
+        "success": true
+      },
+      "ranked": 0,
+      "native": 0,
+      "deciding": null,
+      "webShortestReturned": {
+        "key": "3+0",
+        "steps": 5,
+        "success": true
+      },
+      "prototypeShortestReturned": {
+        "key": "3+0",
+        "steps": 5,
+        "success": true
+      },
+      "prototypeShortest": {
+        "key": "3+0",
+        "steps": 5,
+        "success": true
+      },
+      "shortestProven": true,
+      "optimalRankProven": false,
+      "sameGroups": [
+        {
+          "key": "3|2",
+          "web": 17,
+          "prototype": 17
+        },
+        {
+          "key": "3|1",
+          "web": 15,
+          "prototype": 13
+        },
+        {
+          "key": "3|0",
+          "web": 5,
+          "prototype": 5
+        },
+        {
+          "key": "4|0",
+          "web": 13,
+          "prototype": 13
+        },
+        {
+          "key": "2|0",
+          "web": 7,
+          "prototype": 7
+        }
+      ],
+      "matchedTop": 0,
+      "shortestDelta": 0,
+      "generated": 106,
+      "selected": 10,
+      "targetStatus": "shortest-to-set",
+      "targetSteps": 5,
+      "outcome": "witness",
+      "webMs": 964.41,
+      "prototypeMs": 1705.25,
+      "webNodes": 18242,
+      "prototypeNodes": 37677,
+      "beamDepth": 29,
+      "illegalWeb": 0,
+      "mismatchWeb": 0
+    },
+    {
+      "id": "mixed_clear_rules-1",
+      "maxSteps": 30,
+      "digest": "d17948f840c72635f3818cbaa379e2f5ce06c65c46824ff4bedf81125ed56067",
+      "web": {
+        "key": "7+5",
+        "steps": 22,
+        "success": false
+      },
+      "webNative": {
+        "key": "5+2",
+        "steps": 22,
+        "success": false
+      },
+      "prototype": {
+        "key": "12+2",
+        "steps": 9,
+        "success": false
+      },
+      "ranked": 1,
+      "native": 1,
+      "deciding": "combos",
+      "webShortestReturned": null,
+      "prototypeShortestReturned": null,
+      "prototypeShortest": null,
+      "shortestProven": false,
+      "optimalRankProven": false,
+      "sameGroups": [],
+      "matchedTop": null,
+      "shortestDelta": null,
+      "generated": 0,
+      "selected": 0,
+      "targetStatus": "no-layout",
+      "targetSteps": null,
+      "outcome": "impossible",
+      "webMs": 2961.29,
+      "prototypeMs": 3152.98,
+      "webNodes": 42106,
+      "prototypeNodes": 46559,
+      "beamDepth": 30,
+      "illegalWeb": 0,
+      "mismatchWeb": 0
+    },
+    {
+      "id": "mixed_clear_rules-1",
+      "maxSteps": 80,
+      "digest": "d17948f840c72635f3818cbaa379e2f5ce06c65c46824ff4bedf81125ed56067",
+      "web": {
+        "key": "6+5",
+        "steps": 23,
+        "success": false
+      },
+      "webNative": {
+        "key": "4+5",
+        "steps": 46,
+        "success": false
+      },
+      "prototype": {
+        "key": "12+2",
+        "steps": 10,
+        "success": false
+      },
+      "ranked": 1,
+      "native": 1,
+      "deciding": "combos",
+      "webShortestReturned": null,
+      "prototypeShortestReturned": null,
+      "prototypeShortest": null,
+      "shortestProven": false,
+      "optimalRankProven": false,
+      "sameGroups": [],
+      "matchedTop": null,
+      "shortestDelta": null,
+      "generated": 0,
+      "selected": 0,
+      "targetStatus": "no-layout",
+      "targetSteps": null,
+      "outcome": "impossible",
+      "webMs": 3013.28,
+      "prototypeMs": 3287.39,
+      "webNodes": 50001,
+      "prototypeNodes": 49319,
+      "beamDepth": 80,
+      "illegalWeb": 0,
+      "mismatchWeb": 0
+    },
+    {
+      "id": "mixed_clear_rules-2",
+      "maxSteps": 80,
+      "digest": "2cdd631416f0c0d83d3678535701448130b384cbf254f3e1275622a927ccfc76",
+      "web": {
+        "key": "3+5",
+        "steps": 33,
+        "success": false
+      },
+      "webNative": {
+        "key": "3+5",
+        "steps": 33,
+        "success": false
+      },
+      "prototype": {
+        "key": "3+5",
+        "steps": 23,
+        "success": false
+      },
+      "ranked": 1,
+      "native": 1,
+      "deciding": "steps",
+      "webShortestReturned": null,
+      "prototypeShortestReturned": null,
+      "prototypeShortest": null,
+      "shortestProven": false,
+      "optimalRankProven": false,
+      "sameGroups": [
+        {
+          "key": "3|5",
+          "web": 33,
+          "prototype": 23
+        },
+        {
+          "key": "3|4",
+          "web": 23,
+          "prototype": 19
+        },
+        {
+          "key": "3|3",
+          "web": 23,
+          "prototype": 17
+        },
+        {
+          "key": "3|2",
+          "web": 33,
+          "prototype": 13
+        },
+        {
+          "key": "3|1",
+          "web": 29,
+          "prototype": 13
+        },
+        {
+          "key": "4|5",
+          "web": 19,
+          "prototype": 19
+        },
+        {
+          "key": "4|4",
+          "web": 9,
+          "prototype": 9
+        }
+      ],
+      "matchedTop": 10,
+      "shortestDelta": null,
+      "generated": 0,
+      "selected": 0,
+      "targetStatus": "no-layout",
+      "targetSteps": null,
+      "outcome": "impossible",
+      "webMs": 3874.89,
+      "prototypeMs": 3031.38,
+      "webNodes": 50001,
+      "prototypeNodes": 47850,
+      "beamDepth": 79,
+      "illegalWeb": 0,
+      "mismatchWeb": 0
+    },
+    {
+      "id": "mixed_clear_rules-2",
+      "maxSteps": 30,
+      "digest": "2cdd631416f0c0d83d3678535701448130b384cbf254f3e1275622a927ccfc76",
+      "web": {
+        "key": "3+4",
+        "steps": 23,
+        "success": false
+      },
+      "webNative": {
+        "key": "3+4",
+        "steps": 23,
+        "success": false
+      },
+      "prototype": {
+        "key": "3+5",
+        "steps": 21,
+        "success": false
+      },
+      "ranked": 1,
+      "native": 1,
+      "deciding": "combos",
+      "webShortestReturned": null,
+      "prototypeShortestReturned": null,
+      "prototypeShortest": null,
+      "shortestProven": false,
+      "optimalRankProven": false,
+      "sameGroups": [
+        {
+          "key": "3|4",
+          "web": 23,
+          "prototype": 19
+        },
+        {
+          "key": "3|3",
+          "web": 23,
+          "prototype": 17
+        },
+        {
+          "key": "3|2",
+          "web": 29,
+          "prototype": 13
+        },
+        {
+          "key": "3|1",
+          "web": 27,
+          "prototype": 13
+        },
+        {
+          "key": "3|0",
+          "web": 27,
+          "prototype": 25
+        },
+        {
+          "key": "4|5",
+          "web": 19,
+          "prototype": 19
+        }
+      ],
+      "matchedTop": null,
+      "shortestDelta": null,
+      "generated": 0,
+      "selected": 0,
+      "targetStatus": "no-layout",
+      "targetSteps": null,
+      "outcome": "impossible",
+      "webMs": 1234.09,
+      "prototypeMs": 2356.76,
+      "webNodes": 18095,
+      "prototypeNodes": 36049,
+      "beamDepth": 29,
+      "illegalWeb": 0,
+      "mismatchWeb": 0
+    },
+    {
+      "id": "shape_shields-1",
+      "maxSteps": 30,
+      "digest": "5ddcdb25733d76b01f969acdbe76ab591495e8a8b12741a048b24e2f9a4ab9a1",
+      "web": {
+        "key": "1+0",
+        "steps": 22,
+        "success": false
+      },
+      "webNative": {
+        "key": "1+0",
+        "steps": 22,
+        "success": false
+      },
+      "prototype": {
+        "key": "1+0",
+        "steps": 4,
+        "success": false
+      },
+      "ranked": 1,
+      "native": 1,
+      "deciding": "steps",
+      "webShortestReturned": null,
+      "prototypeShortestReturned": null,
+      "prototypeShortest": null,
+      "shortestProven": false,
+      "optimalRankProven": false,
+      "sameGroups": [
+        {
+          "key": "1|0",
+          "web": 22,
+          "prototype": 4
+        },
+        {
+          "key": "2|0",
+          "web": 27,
+          "prototype": 13
+        },
+        {
+          "key": "2|3",
+          "web": 15,
+          "prototype": 16
+        },
+        {
+          "key": "2|2",
+          "web": 11,
+          "prototype": 9
+        },
+        {
+          "key": "2|1",
+          "web": 9,
+          "prototype": 6
+        },
+        {
+          "key": "3|3",
+          "web": 24,
+          "prototype": 27
+        },
+        {
+          "key": "3|2",
+          "web": 20,
+          "prototype": 14
+        }
+      ],
+      "matchedTop": 18,
+      "shortestDelta": null,
+      "generated": 0,
+      "selected": 0,
+      "targetStatus": "no-layout",
+      "targetSteps": null,
+      "outcome": "impossible",
+      "webMs": 1905.65,
+      "prototypeMs": 2340.71,
+      "webNodes": 39763,
+      "prototypeNodes": 46303,
+      "beamDepth": 30,
+      "illegalWeb": 0,
+      "mismatchWeb": 0
+    },
+    {
+      "id": "shape_shields-1",
+      "maxSteps": 80,
+      "digest": "5ddcdb25733d76b01f969acdbe76ab591495e8a8b12741a048b24e2f9a4ab9a1",
+      "web": {
+        "key": "2+1",
+        "steps": 30,
+        "success": false
+      },
+      "webNative": {
+        "key": "2+1",
+        "steps": 30,
+        "success": false
+      },
+      "prototype": {
+        "key": "1+0",
+        "steps": 4,
+        "success": false
+      },
+      "ranked": 1,
+      "native": 1,
+      "deciding": "goals",
+      "webShortestReturned": null,
+      "prototypeShortestReturned": null,
+      "prototypeShortest": null,
+      "shortestProven": false,
+      "optimalRankProven": false,
+      "sameGroups": [
+        {
+          "key": "4|0",
+          "web": 44,
+          "prototype": 32
+        },
+        {
+          "key": "3|0",
+          "web": 35,
+          "prototype": 28
+        },
+        {
+          "key": "1|2",
+          "web": 11,
+          "prototype": 35
+        },
+        {
+          "key": "1|1",
+          "web": 21,
+          "prototype": 23
+        },
+        {
+          "key": "2|2",
+          "web": 11,
+          "prototype": 32
+        }
+      ],
+      "matchedTop": null,
+      "shortestDelta": null,
+      "generated": 0,
+      "selected": 0,
+      "targetStatus": "no-layout",
+      "targetSteps": null,
+      "outcome": "impossible",
+      "webMs": 2206.5,
+      "prototypeMs": 2502.73,
+      "webNodes": 50001,
+      "prototypeNodes": 48996,
+      "beamDepth": 80,
+      "illegalWeb": 0,
+      "mismatchWeb": 0
+    },
+    {
+      "id": "shape_shields-2",
+      "maxSteps": 80,
+      "digest": "7d73caaf0f27c1fdbd5ec9bb0a21cf4aeab9d653651c749b47bd395d1273ef56",
+      "web": {
+        "key": "1+4",
+        "steps": 43,
+        "success": false
+      },
+      "webNative": {
+        "key": "1+4",
+        "steps": 43,
+        "success": false
+      },
+      "prototype": {
+        "key": "1+5",
+        "steps": 80,
+        "success": false
+      },
+      "ranked": -1,
+      "native": -1,
+      "deciding": "goals",
+      "webShortestReturned": null,
+      "prototypeShortestReturned": null,
+      "prototypeShortest": null,
+      "shortestProven": false,
+      "optimalRankProven": false,
+      "sameGroups": [],
+      "matchedTop": null,
+      "shortestDelta": null,
+      "generated": 0,
+      "selected": 0,
+      "targetStatus": "no-layout",
+      "targetSteps": null,
+      "outcome": "impossible",
+      "webMs": 2559.54,
+      "prototypeMs": 2571.24,
+      "webNodes": 50001,
+      "prototypeNodes": 48928,
+      "beamDepth": 80,
+      "illegalWeb": 0,
+      "mismatchWeb": 0
+    },
+    {
+      "id": "shape_shields-2",
+      "maxSteps": 30,
+      "digest": "7d73caaf0f27c1fdbd5ec9bb0a21cf4aeab9d653651c749b47bd395d1273ef56",
+      "web": {
+        "key": "1+2",
+        "steps": 22,
+        "success": false
+      },
+      "webNative": {
+        "key": "1+2",
+        "steps": 22,
+        "success": false
+      },
+      "prototype": {
+        "key": "1+3",
+        "steps": 28,
+        "success": false
+      },
+      "ranked": 1,
+      "native": 1,
+      "deciding": "combos",
+      "webShortestReturned": null,
+      "prototypeShortestReturned": null,
+      "prototypeShortest": null,
+      "shortestProven": false,
+      "optimalRankProven": false,
+      "sameGroups": [
+        {
+          "key": "1|2",
+          "web": 22,
+          "prototype": 8
+        },
+        {
+          "key": "1|1",
+          "web": 10,
+          "prototype": 7
+        },
+        {
+          "key": "1|0",
+          "web": 4,
+          "prototype": 4
+        },
+        {
+          "key": "3|3",
+          "web": 21,
+          "prototype": 22
+        },
+        {
+          "key": "3|1",
+          "web": 14,
+          "prototype": 13
+        },
+        {
+          "key": "3|0",
+          "web": 17,
+          "prototype": 13
+        }
+      ],
+      "matchedTop": null,
+      "shortestDelta": null,
+      "generated": 0,
+      "selected": 0,
+      "targetStatus": "no-layout",
+      "targetSteps": null,
+      "outcome": "impossible",
+      "webMs": 1910.2,
+      "prototypeMs": 2526.41,
+      "webNodes": 38740,
+      "prototypeNodes": 46068,
+      "beamDepth": 30,
+      "illegalWeb": 0,
+      "mismatchWeb": 0
+    },
+    {
+      "id": "triple-23-7",
+      "maxSteps": 30,
+      "digest": "e62476a191ff7d9cb0964c9c53e0b592d68211fc393cf5d03c85c22276f54678",
+      "web": {
+        "key": "7+1",
+        "steps": 1,
+        "success": true
+      },
+      "webNative": {
+        "key": "7+1",
+        "steps": 1,
+        "success": true
+      },
+      "prototype": {
+        "key": "7+1",
+        "steps": 1,
+        "success": true
+      },
+      "ranked": 0,
+      "native": 0,
+      "deciding": null,
+      "webShortestReturned": {
+        "key": "7+1",
+        "steps": 1,
+        "success": true
+      },
+      "prototypeShortestReturned": {
+        "key": "7+1",
+        "steps": 1,
+        "success": true
+      },
+      "prototypeShortest": {
+        "key": "7+1",
+        "steps": 1,
+        "success": true
+      },
+      "shortestProven": true,
+      "optimalRankProven": true,
+      "sameGroups": [
+        {
+          "key": "7|1",
+          "web": 1,
+          "prototype": 1
+        }
+      ],
+      "matchedTop": 0,
+      "shortestDelta": 0,
+      "generated": 121,
+      "selected": 7,
+      "targetStatus": "shortest-to-set",
+      "targetSteps": 1,
+      "outcome": "witness",
+      "webMs": 30.91,
+      "prototypeMs": 2120.46,
+      "webNodes": 210,
+      "prototypeNodes": 48930,
+      "beamDepth": 30,
+      "illegalWeb": 0,
+      "mismatchWeb": 0
+    },
+    {
+      "id": "triple-23-7",
+      "maxSteps": 80,
+      "digest": "e62476a191ff7d9cb0964c9c53e0b592d68211fc393cf5d03c85c22276f54678",
+      "web": {
+        "key": "7+1",
+        "steps": 1,
+        "success": true
+      },
+      "webNative": {
+        "key": "7+1",
+        "steps": 1,
+        "success": true
+      },
+      "prototype": {
+        "key": "7+1",
+        "steps": 1,
+        "success": true
+      },
+      "ranked": 0,
+      "native": 0,
+      "deciding": null,
+      "webShortestReturned": {
+        "key": "7+1",
+        "steps": 1,
+        "success": true
+      },
+      "prototypeShortestReturned": {
+        "key": "7+1",
+        "steps": 1,
+        "success": true
+      },
+      "prototypeShortest": {
+        "key": "7+1",
+        "steps": 1,
+        "success": true
+      },
+      "shortestProven": true,
+      "optimalRankProven": true,
+      "sameGroups": [
+        {
+          "key": "7|1",
+          "web": 1,
+          "prototype": 1
+        }
+      ],
+      "matchedTop": 0,
+      "shortestDelta": 0,
+      "generated": 121,
+      "selected": 7,
+      "targetStatus": "shortest-to-set",
+      "targetSteps": 1,
+      "outcome": "witness",
+      "webMs": 21.01,
+      "prototypeMs": 2308.16,
+      "webNodes": 210,
+      "prototypeNodes": 50000,
+      "beamDepth": 80,
+      "illegalWeb": 0,
+      "mismatchWeb": 0
+    },
+    {
+      "id": "triple-20-6",
+      "maxSteps": 80,
+      "digest": "e62476a191ff7d9cb0964c9c53e0b592d68211fc393cf5d03c85c22276f54678",
+      "web": {
+        "key": "6+2",
+        "steps": 2,
+        "success": true
+      },
+      "webNative": {
+        "key": "6+2",
+        "steps": 2,
+        "success": true
+      },
+      "prototype": {
+        "key": "6+2",
+        "steps": 2,
+        "success": true
+      },
+      "ranked": 0,
+      "native": 0,
+      "deciding": null,
+      "webShortestReturned": {
+        "key": "6+2",
+        "steps": 2,
+        "success": true
+      },
+      "prototypeShortestReturned": {
+        "key": "6+2",
+        "steps": 2,
+        "success": true
+      },
+      "prototypeShortest": {
+        "key": "6+2",
+        "steps": 2,
+        "success": true
+      },
+      "shortestProven": true,
+      "optimalRankProven": true,
+      "sameGroups": [
+        {
+          "key": "6|2",
+          "web": 2,
+          "prototype": 2
+        },
+        {
+          "key": "6|1",
+          "web": 2,
+          "prototype": 2
+        },
+        {
+          "key": "6|0",
+          "web": 2,
+          "prototype": 2
+        },
+        {
+          "key": "7|1",
+          "web": 1,
+          "prototype": 1
+        },
+        {
+          "key": "7|0",
+          "web": 2,
+          "prototype": 2
+        }
+      ],
+      "matchedTop": 0,
+      "shortestDelta": 0,
+      "generated": 163,
+      "selected": 9,
+      "targetStatus": "shortest-to-set",
+      "targetSteps": 2,
+      "outcome": "witness",
+      "webMs": 48.75,
+      "prototypeMs": 2056.35,
+      "webNodes": 782,
+      "prototypeNodes": 49045,
+      "beamDepth": 80,
+      "illegalWeb": 0,
+      "mismatchWeb": 0
+    },
+    {
+      "id": "triple-20-6",
+      "maxSteps": 30,
+      "digest": "e62476a191ff7d9cb0964c9c53e0b592d68211fc393cf5d03c85c22276f54678",
+      "web": {
+        "key": "6+2",
+        "steps": 2,
+        "success": true
+      },
+      "webNative": {
+        "key": "6+2",
+        "steps": 2,
+        "success": true
+      },
+      "prototype": {
+        "key": "6+2",
+        "steps": 2,
+        "success": true
+      },
+      "ranked": 0,
+      "native": 0,
+      "deciding": null,
+      "webShortestReturned": {
+        "key": "6+2",
+        "steps": 2,
+        "success": true
+      },
+      "prototypeShortestReturned": {
+        "key": "6+2",
+        "steps": 2,
+        "success": true
+      },
+      "prototypeShortest": {
+        "key": "6+2",
+        "steps": 2,
+        "success": true
+      },
+      "shortestProven": true,
+      "optimalRankProven": true,
+      "sameGroups": [
+        {
+          "key": "6|2",
+          "web": 2,
+          "prototype": 2
+        },
+        {
+          "key": "6|1",
+          "web": 2,
+          "prototype": 2
+        },
+        {
+          "key": "6|0",
+          "web": 2,
+          "prototype": 2
+        },
+        {
+          "key": "7|1",
+          "web": 1,
+          "prototype": 1
+        },
+        {
+          "key": "7|0",
+          "web": 2,
+          "prototype": 2
+        }
+      ],
+      "matchedTop": 0,
+      "shortestDelta": 0,
+      "generated": 163,
+      "selected": 9,
+      "targetStatus": "shortest-to-set",
+      "targetSteps": 2,
+      "outcome": "witness",
+      "webMs": 43.93,
+      "prototypeMs": 2014.64,
+      "webNodes": 782,
+      "prototypeNodes": 48979,
+      "beamDepth": 30,
+      "illegalWeb": 0,
+      "mismatchWeb": 0
+    },
+    {
+      "id": "triple-21-7",
+      "maxSteps": 30,
+      "digest": "e62476a191ff7d9cb0964c9c53e0b592d68211fc393cf5d03c85c22276f54678",
+      "web": {
+        "key": "6+1",
+        "steps": 21,
+        "success": false
+      },
+      "webNative": {
+        "key": "6+1",
+        "steps": 21,
+        "success": false
+      },
+      "prototype": {
+        "key": "6+1",
+        "steps": 14,
+        "success": false
+      },
+      "ranked": 1,
+      "native": 1,
+      "deciding": "steps",
+      "webShortestReturned": null,
+      "prototypeShortestReturned": null,
+      "prototypeShortest": null,
+      "shortestProven": false,
+      "optimalRankProven": false,
+      "sameGroups": [
+        {
+          "key": "6|1",
+          "web": 21,
+          "prototype": 14
+        },
+        {
+          "key": "6|0",
+          "web": 17,
+          "prototype": 7
+        },
+        {
+          "key": "7|1",
+          "web": 1,
+          "prototype": 1
+        },
+        {
+          "key": "7|0",
+          "web": 2,
+          "prototype": 2
+        },
+        {
+          "key": "8|0",
+          "web": 3,
+          "prototype": 3
+        },
+        {
+          "key": "5|3",
+          "web": 9,
+          "prototype": 6
+        },
+        {
+          "key": "5|2",
+          "web": 7,
+          "prototype": 5
+        },
+        {
+          "key": "5|1",
+          "web": 7,
+          "prototype": 4
+        }
+      ],
+      "matchedTop": 7,
+      "shortestDelta": null,
+      "generated": 0,
+      "selected": 0,
+      "targetStatus": "no-layout",
+      "targetSteps": null,
+      "outcome": "impossible",
+      "webMs": 3208.49,
+      "prototypeMs": 2017.81,
+      "webNodes": 50001,
+      "prototypeNodes": 49462,
+      "beamDepth": 30,
+      "illegalWeb": 0,
+      "mismatchWeb": 0
+    },
+    {
+      "id": "triple-21-7",
+      "maxSteps": 80,
+      "digest": "e62476a191ff7d9cb0964c9c53e0b592d68211fc393cf5d03c85c22276f54678",
+      "web": {
+        "key": "6+2",
+        "steps": 33,
+        "success": false
+      },
+      "webNative": {
+        "key": "6+2",
+        "steps": 33,
+        "success": false
+      },
+      "prototype": {
+        "key": "6+1",
+        "steps": 35,
+        "success": false
+      },
+      "ranked": -1,
+      "native": -1,
+      "deciding": "combos",
+      "webShortestReturned": null,
+      "prototypeShortestReturned": null,
+      "prototypeShortest": null,
+      "shortestProven": false,
+      "optimalRankProven": false,
+      "sameGroups": [
+        {
+          "key": "7|1",
+          "web": 1,
+          "prototype": 1
+        },
+        {
+          "key": "7|0",
+          "web": 2,
+          "prototype": 2
+        },
+        {
+          "key": "8|0",
+          "web": 3,
+          "prototype": 3
+        },
+        {
+          "key": "5|3",
+          "web": 9,
+          "prototype": 25
+        },
+        {
+          "key": "5|2",
+          "web": 7,
+          "prototype": 7
+        },
+        {
+          "key": "5|1",
+          "web": 7,
+          "prototype": 4
+        },
+        {
+          "key": "5|0",
+          "web": 3,
+          "prototype": 3
+        }
+      ],
+      "matchedTop": null,
+      "shortestDelta": null,
+      "generated": 0,
+      "selected": 0,
+      "targetStatus": "no-layout",
+      "targetSteps": null,
+      "outcome": "impossible",
+      "webMs": 2513.54,
+      "prototypeMs": 2225.69,
+      "webNodes": 34107,
+      "prototypeNodes": 50000,
+      "beamDepth": 80,
+      "illegalWeb": 0,
+      "mismatchWeb": 0
+    },
+    {
+      "id": "triple-23-6",
+      "maxSteps": 80,
+      "digest": "e62476a191ff7d9cb0964c9c53e0b592d68211fc393cf5d03c85c22276f54678",
+      "web": {
+        "key": "7+1",
+        "steps": 1,
+        "success": false
+      },
+      "webNative": {
+        "key": "7+1",
+        "steps": 1,
+        "success": false
+      },
+      "prototype": {
+        "key": "7+1",
+        "steps": 1,
+        "success": false
+      },
+      "ranked": 0,
+      "native": 0,
+      "deciding": null,
+      "webShortestReturned": null,
+      "prototypeShortestReturned": null,
+      "prototypeShortest": null,
+      "shortestProven": false,
+      "optimalRankProven": false,
+      "sameGroups": [
+        {
+          "key": "7|1",
+          "web": 1,
+          "prototype": 1
+        }
+      ],
+      "matchedTop": 0,
+      "shortestDelta": null,
+      "generated": 26,
+      "selected": 8,
+      "targetStatus": "budget",
+      "targetSteps": null,
+      "outcome": "unknown",
+      "webMs": 24.92,
+      "prototypeMs": 1726.63,
+      "webNodes": 210,
+      "prototypeNodes": 50000,
+      "beamDepth": 80,
+      "illegalWeb": 0,
+      "mismatchWeb": 0
+    },
+    {
+      "id": "triple-23-6",
+      "maxSteps": 30,
+      "digest": "e62476a191ff7d9cb0964c9c53e0b592d68211fc393cf5d03c85c22276f54678",
+      "web": {
+        "key": "7+1",
+        "steps": 1,
+        "success": false
+      },
+      "webNative": {
+        "key": "7+1",
+        "steps": 1,
+        "success": false
+      },
+      "prototype": {
+        "key": "7+1",
+        "steps": 1,
+        "success": false
+      },
+      "ranked": 0,
+      "native": 0,
+      "deciding": null,
+      "webShortestReturned": null,
+      "prototypeShortestReturned": null,
+      "prototypeShortest": null,
+      "shortestProven": false,
+      "optimalRankProven": false,
+      "sameGroups": [
+        {
+          "key": "7|1",
+          "web": 1,
+          "prototype": 1
+        }
+      ],
+      "matchedTop": 0,
+      "shortestDelta": null,
+      "generated": 26,
+      "selected": 8,
+      "targetStatus": "budget",
+      "targetSteps": null,
+      "outcome": "unknown",
+      "webMs": 29.66,
+      "prototypeMs": 1633.13,
+      "webNodes": 210,
+      "prototypeNodes": 49647,
+      "beamDepth": 30,
+      "illegalWeb": 0,
+      "mismatchWeb": 0
+    },
+    {
+      "id": "fixed-0",
+      "maxSteps": 30,
+      "digest": "217f8c7870f94e27035d8d46aef691d7d4c2c0cc75c7f9d15a4bafad030a088a",
+      "web": {
+        "key": "2+0",
+        "steps": 1,
+        "success": true
+      },
+      "webNative": {
+        "key": "2+0",
+        "steps": 1,
+        "success": true
+      },
+      "prototype": {
+        "key": "2+0",
+        "steps": 1,
+        "success": true
+      },
+      "ranked": 0,
+      "native": 0,
+      "deciding": null,
+      "webShortestReturned": {
+        "key": "2+0",
+        "steps": 1,
+        "success": true
+      },
+      "prototypeShortestReturned": {
+        "key": "2+0",
+        "steps": 1,
+        "success": true
+      },
+      "prototypeShortest": {
+        "key": "2+0",
+        "steps": 1,
+        "success": true
+      },
+      "shortestProven": true,
+      "optimalRankProven": false,
+      "sameGroups": [
+        {
+          "key": "2|0",
+          "web": 1,
+          "prototype": 1
+        },
+        {
+          "key": "4|0",
+          "web": 3,
+          "prototype": 3
+        },
+        {
+          "key": "3|0",
+          "web": 1,
+          "prototype": 1
+        },
+        {
+          "key": "1|0",
+          "web": 1,
+          "prototype": 1
+        },
+        {
+          "key": "0|0",
+          "web": 1,
+          "prototype": 1
+        }
+      ],
+      "matchedTop": 0,
+      "shortestDelta": 0,
+      "generated": 598,
+      "selected": 6,
+      "targetStatus": "shortest-to-set",
+      "targetSteps": 1,
+      "outcome": "witness",
+      "webMs": 1169.9,
+      "prototypeMs": 1248.27,
+      "webNodes": 20533,
+      "prototypeNodes": 48978,
+      "beamDepth": 30,
+      "illegalWeb": 0,
+      "mismatchWeb": 0
+    },
+    {
+      "id": "fixed-0",
+      "maxSteps": 80,
+      "digest": "217f8c7870f94e27035d8d46aef691d7d4c2c0cc75c7f9d15a4bafad030a088a",
+      "web": {
+        "key": "2+0",
+        "steps": 1,
+        "success": true
+      },
+      "webNative": {
+        "key": "2+0",
+        "steps": 1,
+        "success": true
+      },
+      "prototype": {
+        "key": "2+0",
+        "steps": 1,
+        "success": true
+      },
+      "ranked": 0,
+      "native": 0,
+      "deciding": null,
+      "webShortestReturned": {
+        "key": "2+0",
+        "steps": 1,
+        "success": true
+      },
+      "prototypeShortestReturned": {
+        "key": "2+0",
+        "steps": 1,
+        "success": true
+      },
+      "prototypeShortest": {
+        "key": "2+0",
+        "steps": 1,
+        "success": true
+      },
+      "shortestProven": true,
+      "optimalRankProven": false,
+      "sameGroups": [
+        {
+          "key": "2|0",
+          "web": 1,
+          "prototype": 1
+        },
+        {
+          "key": "4|0",
+          "web": 3,
+          "prototype": 3
+        },
+        {
+          "key": "3|0",
+          "web": 1,
+          "prototype": 1
+        },
+        {
+          "key": "1|0",
+          "web": 1,
+          "prototype": 1
+        },
+        {
+          "key": "0|0",
+          "web": 1,
+          "prototype": 1
+        }
+      ],
+      "matchedTop": 0,
+      "shortestDelta": 0,
+      "generated": 598,
+      "selected": 6,
+      "targetStatus": "shortest-to-set",
+      "targetSteps": 1,
+      "outcome": "witness",
+      "webMs": 2593.86,
+      "prototypeMs": 1237.65,
+      "webNodes": 50001,
+      "prototypeNodes": 49219,
+      "beamDepth": 80,
+      "illegalWeb": 0,
+      "mismatchWeb": 0
+    },
+    {
+      "id": "fixed-317",
+      "maxSteps": 80,
+      "digest": "7aaa8cb3e9a1483c411b758dcc679b828c414d607d78850c4bbab9907211494d",
+      "web": {
+        "key": "3+3",
+        "steps": 34,
+        "success": true
+      },
+      "webNative": {
+        "key": "3+3",
+        "steps": 34,
+        "success": true
+      },
+      "prototype": {
+        "key": "3+4",
+        "steps": 28,
+        "success": true
+      },
+      "ranked": 1,
+      "native": 1,
+      "deciding": "combos",
+      "webShortestReturned": {
+        "key": "3+0",
+        "steps": 2,
+        "success": true
+      },
+      "prototypeShortestReturned": {
+        "key": "3+0",
+        "steps": 2,
+        "success": true
+      },
+      "prototypeShortest": {
+        "key": "3+0",
+        "steps": 2,
+        "success": true
+      },
+      "shortestProven": true,
+      "optimalRankProven": false,
+      "sameGroups": [
+        {
+          "key": "3|3",
+          "web": 34,
+          "prototype": 22
+        },
+        {
+          "key": "3|2",
+          "web": 11,
+          "prototype": 11
+        },
+        {
+          "key": "3|1",
+          "web": 4,
+          "prototype": 4
+        },
+        {
+          "key": "3|0",
+          "web": 2,
+          "prototype": 2
+        },
+        {
+          "key": "4|2",
+          "web": 41,
+          "prototype": 24
+        }
+      ],
+      "matchedTop": null,
+      "shortestDelta": 0,
+      "generated": 747,
+      "selected": 10,
+      "targetStatus": "budget",
+      "targetSteps": null,
+      "outcome": "witness",
+      "webMs": 1617.59,
+      "prototypeMs": 1696.23,
+      "webNodes": 50001,
+      "prototypeNodes": 49942,
+      "beamDepth": 80,
+      "illegalWeb": 0,
+      "mismatchWeb": 0
+    },
+    {
+      "id": "fixed-317",
+      "maxSteps": 30,
+      "digest": "7aaa8cb3e9a1483c411b758dcc679b828c414d607d78850c4bbab9907211494d",
+      "web": {
+        "key": "3+3",
+        "steps": 28,
+        "success": true
+      },
+      "webNative": {
+        "key": "3+3",
+        "steps": 28,
+        "success": true
+      },
+      "prototype": {
+        "key": "3+4",
+        "steps": 28,
+        "success": true
+      },
+      "ranked": 1,
+      "native": 1,
+      "deciding": "combos",
+      "webShortestReturned": {
+        "key": "3+0",
+        "steps": 2,
+        "success": true
+      },
+      "prototypeShortestReturned": {
+        "key": "3+0",
+        "steps": 2,
+        "success": true
+      },
+      "prototypeShortest": {
+        "key": "3+0",
+        "steps": 2,
+        "success": true
+      },
+      "shortestProven": true,
+      "optimalRankProven": false,
+      "sameGroups": [
+        {
+          "key": "3|3",
+          "web": 28,
+          "prototype": 15
+        },
+        {
+          "key": "3|2",
+          "web": 11,
+          "prototype": 10
+        },
+        {
+          "key": "3|1",
+          "web": 4,
+          "prototype": 4
+        },
+        {
+          "key": "3|0",
+          "web": 2,
+          "prototype": 2
+        },
+        {
+          "key": "4|2",
+          "web": 28,
+          "prototype": 15
+        }
+      ],
+      "matchedTop": null,
+      "shortestDelta": 0,
+      "generated": 747,
+      "selected": 10,
+      "targetStatus": "budget",
+      "targetSteps": null,
+      "outcome": "witness",
+      "webMs": 1180.88,
+      "prototypeMs": 1747.37,
+      "webNodes": 43823,
+      "prototypeNodes": 49949,
+      "beamDepth": 30,
+      "illegalWeb": 0,
+      "mismatchWeb": 0
+    },
+    {
+      "id": "fixed-634",
+      "maxSteps": 30,
+      "digest": "58f2a3b675f1d510785e4fda36aeb32ac29d16864cdce7c6ed6f04f1d6f7d092",
+      "web": {
+        "key": "4+2",
+        "steps": 19,
+        "success": true
+      },
+      "webNative": {
+        "key": "4+2",
+        "steps": 19,
+        "success": true
+      },
+      "prototype": {
+        "key": "4+3",
+        "steps": 18,
+        "success": true
+      },
+      "ranked": 1,
+      "native": 1,
+      "deciding": "combos",
+      "webShortestReturned": {
+        "key": "4+0",
+        "steps": 7,
+        "success": true
+      },
+      "prototypeShortestReturned": {
+        "key": "4+1",
+        "steps": 5,
+        "success": true
+      },
+      "prototypeShortest": {
+        "key": "4+1",
+        "steps": 5,
+        "success": true
+      },
+      "shortestProven": false,
+      "optimalRankProven": false,
+      "sameGroups": [
+        {
+          "key": "4|2",
+          "web": 19,
+          "prototype": 12
+        },
+        {
+          "key": "4|1",
+          "web": 11,
+          "prototype": 5
+        },
+        {
+          "key": "4|0",
+          "web": 7,
+          "prototype": 7
+        },
+        {
+          "key": "5|2",
+          "web": 26,
+          "prototype": 19
+        },
+        {
+          "key": "3|3",
+          "web": 13,
+          "prototype": 9
+        },
+        {
+          "key": "5|1",
+          "web": 18,
+          "prototype": 15
+        }
+      ],
+      "matchedTop": null,
+      "shortestDelta": 2,
+      "generated": 482,
+      "selected": 10,
+      "targetStatus": "budget",
+      "targetSteps": null,
+      "outcome": "witness",
+      "webMs": 1519.99,
+      "prototypeMs": 1768.74,
+      "webNodes": 47451,
+      "prototypeNodes": 49994,
+      "beamDepth": 30,
+      "illegalWeb": 0,
+      "mismatchWeb": 0
+    },
+    {
+      "id": "fixed-634",
+      "maxSteps": 80,
+      "digest": "58f2a3b675f1d510785e4fda36aeb32ac29d16864cdce7c6ed6f04f1d6f7d092",
+      "web": {
+        "key": "4+2",
+        "steps": 25,
+        "success": true
+      },
+      "webNative": {
+        "key": "4+2",
+        "steps": 25,
+        "success": true
+      },
+      "prototype": {
+        "key": "4+4",
+        "steps": 31,
+        "success": true
+      },
+      "ranked": 1,
+      "native": 1,
+      "deciding": "combos",
+      "webShortestReturned": {
+        "key": "4+0",
+        "steps": 7,
+        "success": true
+      },
+      "prototypeShortestReturned": {
+        "key": "4+0",
+        "steps": 5,
+        "success": true
+      },
+      "prototypeShortest": {
+        "key": "4+0",
+        "steps": 5,
+        "success": true
+      },
+      "shortestProven": false,
+      "optimalRankProven": false,
+      "sameGroups": [
+        {
+          "key": "4|2",
+          "web": 25,
+          "prototype": 12
+        },
+        {
+          "key": "4|1",
+          "web": 11,
+          "prototype": 8
+        },
+        {
+          "key": "4|0",
+          "web": 7,
+          "prototype": 5
+        },
+        {
+          "key": "5|2",
+          "web": 41,
+          "prototype": 20
+        }
+      ],
+      "matchedTop": null,
+      "shortestDelta": 2,
+      "generated": 482,
+      "selected": 10,
+      "targetStatus": "budget",
+      "targetSteps": null,
+      "outcome": "witness",
+      "webMs": 1630.87,
+      "prototypeMs": 2163.94,
+      "webNodes": 50001,
+      "prototypeNodes": 50000,
+      "beamDepth": 80,
+      "illegalWeb": 0,
+      "mismatchWeb": 0
+    },
+    {
+      "id": "fixed-951",
+      "maxSteps": 80,
+      "digest": "e743d5ff896e95794c06859b2d5f9e744a5f0266a1ce26e0598ad1d5fd81c0f6",
+      "web": {
+        "key": "2+3",
+        "steps": 36,
+        "success": true
+      },
+      "webNative": {
+        "key": "2+3",
+        "steps": 36,
+        "success": true
+      },
+      "prototype": {
+        "key": "2+5",
+        "steps": 30,
+        "success": true
+      },
+      "ranked": 1,
+      "native": 1,
+      "deciding": "combos",
+      "webShortestReturned": {
+        "key": "2+0",
+        "steps": 2,
+        "success": true
+      },
+      "prototypeShortestReturned": {
+        "key": "2+0",
+        "steps": 2,
+        "success": true
+      },
+      "prototypeShortest": {
+        "key": "2+0",
+        "steps": 2,
+        "success": true
+      },
+      "shortestProven": true,
+      "optimalRankProven": false,
+      "sameGroups": [
+        {
+          "key": "2|3",
+          "web": 36,
+          "prototype": 14
+        },
+        {
+          "key": "2|2",
+          "web": 10,
+          "prototype": 6
+        },
+        {
+          "key": "2|1",
+          "web": 5,
+          "prototype": 3
+        },
+        {
+          "key": "2|0",
+          "web": 2,
+          "prototype": 2
+        }
+      ],
+      "matchedTop": null,
+      "shortestDelta": 0,
+      "generated": 777,
+      "selected": 10,
+      "targetStatus": "shortest-to-set",
+      "targetSteps": 2,
+      "outcome": "witness",
+      "webMs": 3446.92,
+      "prototypeMs": 2747.91,
+      "webNodes": 50001,
+      "prototypeNodes": 49996,
+      "beamDepth": 80,
+      "illegalWeb": 0,
+      "mismatchWeb": 0
+    },
+    {
+      "id": "fixed-951",
+      "maxSteps": 30,
+      "digest": "e743d5ff896e95794c06859b2d5f9e744a5f0266a1ce26e0598ad1d5fd81c0f6",
+      "web": {
+        "key": "2+3",
+        "steps": 16,
+        "success": true
+      },
+      "webNative": {
+        "key": "2+3",
+        "steps": 16,
+        "success": true
+      },
+      "prototype": {
+        "key": "2+5",
+        "steps": 30,
+        "success": true
+      },
+      "ranked": 1,
+      "native": 1,
+      "deciding": "combos",
+      "webShortestReturned": {
+        "key": "2+0",
+        "steps": 2,
+        "success": true
+      },
+      "prototypeShortestReturned": {
+        "key": "2+0",
+        "steps": 2,
+        "success": true
+      },
+      "prototypeShortest": {
+        "key": "2+0",
+        "steps": 2,
+        "success": true
+      },
+      "shortestProven": true,
+      "optimalRankProven": false,
+      "sameGroups": [
+        {
+          "key": "2|3",
+          "web": 16,
+          "prototype": 14
+        },
+        {
+          "key": "2|2",
+          "web": 10,
+          "prototype": 6
+        },
+        {
+          "key": "2|1",
+          "web": 5,
+          "prototype": 3
+        },
+        {
+          "key": "2|0",
+          "web": 2,
+          "prototype": 2
+        }
+      ],
+      "matchedTop": null,
+      "shortestDelta": 0,
+      "generated": 777,
+      "selected": 10,
+      "targetStatus": "shortest-to-set",
+      "targetSteps": 2,
+      "outcome": "witness",
+      "webMs": 1254.44,
+      "prototypeMs": 1907.61,
+      "webNodes": 19572,
+      "prototypeNodes": 47809,
+      "beamDepth": 30,
+      "illegalWeb": 0,
+      "mismatchWeb": 0
+    },
+    {
+      "id": "fixed-1268",
+      "maxSteps": 30,
+      "digest": "138c9b5b4ec01cf620a41beabfdecf8651c2420d604e23bd9574d64f99906a7e",
+      "web": {
+        "key": "3+0",
+        "steps": 3,
+        "success": true
+      },
+      "webNative": {
+        "key": "3+0",
+        "steps": 3,
+        "success": true
+      },
+      "prototype": {
+        "key": "3+0",
+        "steps": 3,
+        "success": true
+      },
+      "ranked": 0,
+      "native": 0,
+      "deciding": null,
+      "webShortestReturned": {
+        "key": "3+0",
+        "steps": 3,
+        "success": true
+      },
+      "prototypeShortestReturned": {
+        "key": "3+0",
+        "steps": 3,
+        "success": true
+      },
+      "prototypeShortest": {
+        "key": "3+0",
+        "steps": 3,
+        "success": true
+      },
+      "shortestProven": true,
+      "optimalRankProven": false,
+      "sameGroups": [
+        {
+          "key": "3|0",
+          "web": 3,
+          "prototype": 3
+        },
+        {
+          "key": "5|0",
+          "web": 10,
+          "prototype": 8
+        },
+        {
+          "key": "4|0",
+          "web": 4,
+          "prototype": 4
+        },
+        {
+          "key": "2|0",
+          "web": 2,
+          "prototype": 2
+        },
+        {
+          "key": "1|0",
+          "web": 1,
+          "prototype": 1
+        },
+        {
+          "key": "0|0",
+          "web": 1,
+          "prototype": 1
+        }
+      ],
+      "matchedTop": 0,
+      "shortestDelta": 0,
+      "generated": 471,
+      "selected": 6,
+      "targetStatus": "budget",
+      "targetSteps": null,
+      "outcome": "witness",
+      "webMs": 1348.85,
+      "prototypeMs": 896.43,
+      "webNodes": 47390,
+      "prototypeNodes": 48910,
+      "beamDepth": 30,
+      "illegalWeb": 0,
+      "mismatchWeb": 0
+    },
+    {
+      "id": "fixed-1268",
+      "maxSteps": 80,
+      "digest": "138c9b5b4ec01cf620a41beabfdecf8651c2420d604e23bd9574d64f99906a7e",
+      "web": {
+        "key": "3+0",
+        "steps": 3,
+        "success": true
+      },
+      "webNative": {
+        "key": "3+0",
+        "steps": 3,
+        "success": true
+      },
+      "prototype": {
+        "key": "3+0",
+        "steps": 3,
+        "success": true
+      },
+      "ranked": 0,
+      "native": 0,
+      "deciding": null,
+      "webShortestReturned": {
+        "key": "3+0",
+        "steps": 3,
+        "success": true
+      },
+      "prototypeShortestReturned": {
+        "key": "3+0",
+        "steps": 3,
+        "success": true
+      },
+      "prototypeShortest": {
+        "key": "3+0",
+        "steps": 3,
+        "success": true
+      },
+      "shortestProven": true,
+      "optimalRankProven": false,
+      "sameGroups": [
+        {
+          "key": "3|0",
+          "web": 3,
+          "prototype": 3
+        },
+        {
+          "key": "5|0",
+          "web": 10,
+          "prototype": 8
+        },
+        {
+          "key": "4|0",
+          "web": 4,
+          "prototype": 4
+        },
+        {
+          "key": "2|0",
+          "web": 2,
+          "prototype": 2
+        },
+        {
+          "key": "1|0",
+          "web": 1,
+          "prototype": 1
+        },
+        {
+          "key": "0|0",
+          "web": 1,
+          "prototype": 1
+        }
+      ],
+      "matchedTop": 0,
+      "shortestDelta": 0,
+      "generated": 471,
+      "selected": 6,
+      "targetStatus": "budget",
+      "targetSteps": null,
+      "outcome": "witness",
+      "webMs": 1437.68,
+      "prototypeMs": 924.66,
+      "webNodes": 50001,
+      "prototypeNodes": 50000,
+      "beamDepth": 80,
+      "illegalWeb": 0,
+      "mismatchWeb": 0
+    },
+    {
+      "id": "fixed-1585",
+      "maxSteps": 80,
+      "digest": "6e1fb4a0f69a8693c05cf0f1ee6a4f40c1b0bdffdd9f3ba62513bdd2aa308f39",
+      "web": {
+        "key": "4+3",
+        "steps": 49,
+        "success": true
+      },
+      "webNative": {
+        "key": "4+3",
+        "steps": 49,
+        "success": true
+      },
+      "prototype": {
+        "key": "4+3",
+        "steps": 22,
+        "success": true
+      },
+      "ranked": 1,
+      "native": 1,
+      "deciding": "steps",
+      "webShortestReturned": {
+        "key": "4+0",
+        "steps": 7,
+        "success": true
+      },
+      "prototypeShortestReturned": {
+        "key": "4+0",
+        "steps": 6,
+        "success": true
+      },
+      "prototypeShortest": {
+        "key": "4+0",
+        "steps": 6,
+        "success": true
+      },
+      "shortestProven": false,
+      "optimalRankProven": false,
+      "sameGroups": [
+        {
+          "key": "4|3",
+          "web": 49,
+          "prototype": 22
+        },
+        {
+          "key": "4|2",
+          "web": 20,
+          "prototype": 11
+        },
+        {
+          "key": "4|1",
+          "web": 9,
+          "prototype": 7
+        },
+        {
+          "key": "4|0",
+          "web": 7,
+          "prototype": 6
+        },
+        {
+          "key": "5|1",
+          "web": 22,
+          "prototype": 11
+        },
+        {
+          "key": "3|3",
+          "web": 21,
+          "prototype": 12
+        }
+      ],
+      "matchedTop": 27,
+      "shortestDelta": 1,
+      "generated": 686,
+      "selected": 10,
+      "targetStatus": "budget",
+      "targetSteps": null,
+      "outcome": "witness",
+      "webMs": 2269.11,
+      "prototypeMs": 1680.39,
+      "webNodes": 50001,
+      "prototypeNodes": 50000,
+      "beamDepth": 80,
+      "illegalWeb": 0,
+      "mismatchWeb": 0
+    },
+    {
+      "id": "fixed-1585",
+      "maxSteps": 30,
+      "digest": "6e1fb4a0f69a8693c05cf0f1ee6a4f40c1b0bdffdd9f3ba62513bdd2aa308f39",
+      "web": {
+        "key": "4+2",
+        "steps": 17,
+        "success": true
+      },
+      "webNative": {
+        "key": "4+2",
+        "steps": 17,
+        "success": true
+      },
+      "prototype": {
+        "key": "4+3",
+        "steps": 16,
+        "success": true
+      },
+      "ranked": 1,
+      "native": 1,
+      "deciding": "combos",
+      "webShortestReturned": {
+        "key": "4+0",
+        "steps": 7,
+        "success": true
+      },
+      "prototypeShortestReturned": {
+        "key": "4+1",
+        "steps": 6,
+        "success": true
+      },
+      "prototypeShortest": {
+        "key": "4+1",
+        "steps": 6,
+        "success": true
+      },
+      "shortestProven": false,
+      "optimalRankProven": false,
+      "sameGroups": [
+        {
+          "key": "4|2",
+          "web": 17,
+          "prototype": 11
+        },
+        {
+          "key": "4|1",
+          "web": 9,
+          "prototype": 6
+        },
+        {
+          "key": "4|0",
+          "web": 7,
+          "prototype": 6
+        },
+        {
+          "key": "5|2",
+          "web": 27,
+          "prototype": 12
+        },
+        {
+          "key": "5|1",
+          "web": 14,
+          "prototype": 11
+        },
+        {
+          "key": "3|3",
+          "web": 16,
+          "prototype": 12
+        }
+      ],
+      "matchedTop": null,
+      "shortestDelta": 1,
+      "generated": 686,
+      "selected": 10,
+      "targetStatus": "budget",
+      "targetSteps": null,
+      "outcome": "witness",
+      "webMs": 1280.06,
+      "prototypeMs": 1492.39,
+      "webNodes": 38877,
+      "prototypeNodes": 50000,
+      "beamDepth": 30,
+      "illegalWeb": 0,
+      "mismatchWeb": 0
+    },
+    {
+      "id": "fixed-1902",
+      "maxSteps": 30,
+      "digest": "137abb4501008e9361695b8f2c5ed696690814ea879f0f5d5794a15802ec82ea",
+      "web": {
+        "key": "2+1",
+        "steps": 5,
+        "success": true
+      },
+      "webNative": {
+        "key": "2+1",
+        "steps": 5,
+        "success": true
+      },
+      "prototype": {
+        "key": "2+2",
+        "steps": 8,
+        "success": true
+      },
+      "ranked": 1,
+      "native": 1,
+      "deciding": "combos",
+      "webShortestReturned": {
+        "key": "2+0",
+        "steps": 2,
+        "success": true
+      },
+      "prototypeShortestReturned": {
+        "key": "2+0",
+        "steps": 2,
+        "success": true
+      },
+      "prototypeShortest": {
+        "key": "2+0",
+        "steps": 2,
+        "success": true
+      },
+      "shortestProven": true,
+      "optimalRankProven": false,
+      "sameGroups": [
+        {
+          "key": "2|1",
+          "web": 5,
+          "prototype": 5
+        },
+        {
+          "key": "2|0",
+          "web": 2,
+          "prototype": 2
+        },
+        {
+          "key": "3|1",
+          "web": 16,
+          "prototype": 11
+        }
+      ],
+      "matchedTop": null,
+      "shortestDelta": 0,
+      "generated": 528,
+      "selected": 10,
+      "targetStatus": "shortest-to-set",
+      "targetSteps": 3,
+      "outcome": "witness",
+      "webMs": 1021.64,
+      "prototypeMs": 1466.3,
+      "webNodes": 19331,
+      "prototypeNodes": 49501,
+      "beamDepth": 30,
+      "illegalWeb": 0,
+      "mismatchWeb": 0
+    },
+    {
+      "id": "fixed-1902",
+      "maxSteps": 80,
+      "digest": "137abb4501008e9361695b8f2c5ed696690814ea879f0f5d5794a15802ec82ea",
+      "web": {
+        "key": "2+2",
+        "steps": 31,
+        "success": true
+      },
+      "webNative": {
+        "key": "2+2",
+        "steps": 31,
+        "success": true
+      },
+      "prototype": {
+        "key": "2+4",
+        "steps": 52,
+        "success": true
+      },
+      "ranked": 1,
+      "native": 1,
+      "deciding": "combos",
+      "webShortestReturned": {
+        "key": "2+0",
+        "steps": 2,
+        "success": true
+      },
+      "prototypeShortestReturned": {
+        "key": "2+0",
+        "steps": 2,
+        "success": true
+      },
+      "prototypeShortest": {
+        "key": "2+0",
+        "steps": 2,
+        "success": true
+      },
+      "shortestProven": true,
+      "optimalRankProven": false,
+      "sameGroups": [
+        {
+          "key": "2|2",
+          "web": 31,
+          "prototype": 8
+        },
+        {
+          "key": "2|1",
+          "web": 5,
+          "prototype": 5
+        },
+        {
+          "key": "2|0",
+          "web": 2,
+          "prototype": 2
+        }
+      ],
+      "matchedTop": null,
+      "shortestDelta": 0,
+      "generated": 528,
+      "selected": 10,
+      "targetStatus": "shortest-to-set",
+      "targetSteps": 3,
+      "outcome": "witness",
+      "webMs": 3201.83,
+      "prototypeMs": 1802.42,
+      "webNodes": 50001,
+      "prototypeNodes": 49965,
+      "beamDepth": 80,
+      "illegalWeb": 0,
+      "mismatchWeb": 0
+    },
+    {
+      "id": "fixed-2219",
+      "maxSteps": 80,
+      "digest": "e464ce968cd2bc501284a8950f9dae4c241e57a640093425e40e1c3ec809c3e8",
+      "web": {
+        "key": "3+3",
+        "steps": 15,
+        "success": true
+      },
+      "webNative": {
+        "key": "3+3",
+        "steps": 15,
+        "success": true
+      },
+      "prototype": {
+        "key": "3+4",
+        "steps": 29,
+        "success": true
+      },
+      "ranked": 1,
+      "native": 1,
+      "deciding": "combos",
+      "webShortestReturned": {
+        "key": "3+0",
+        "steps": 3,
+        "success": true
+      },
+      "prototypeShortestReturned": {
+        "key": "3+0",
+        "steps": 3,
+        "success": true
+      },
+      "prototypeShortest": {
+        "key": "3+0",
+        "steps": 3,
+        "success": true
+      },
+      "shortestProven": true,
+      "optimalRankProven": false,
+      "sameGroups": [
+        {
+          "key": "3|3",
+          "web": 15,
+          "prototype": 9
+        },
+        {
+          "key": "3|2",
+          "web": 8,
+          "prototype": 7
+        },
+        {
+          "key": "3|1",
+          "web": 6,
+          "prototype": 6
+        },
+        {
+          "key": "3|0",
+          "web": 3,
+          "prototype": 3
+        }
+      ],
+      "matchedTop": null,
+      "shortestDelta": 0,
+      "generated": 758,
+      "selected": 10,
+      "targetStatus": "budget",
+      "targetSteps": null,
+      "outcome": "witness",
+      "webMs": 1375.57,
+      "prototypeMs": 1331.28,
+      "webNodes": 50001,
+      "prototypeNodes": 49965,
+      "beamDepth": 80,
+      "illegalWeb": 0,
+      "mismatchWeb": 0
+    },
+    {
+      "id": "fixed-2219",
+      "maxSteps": 30,
+      "digest": "e464ce968cd2bc501284a8950f9dae4c241e57a640093425e40e1c3ec809c3e8",
+      "web": {
+        "key": "3+4",
+        "steps": 23,
+        "success": true
+      },
+      "webNative": {
+        "key": "3+4",
+        "steps": 23,
+        "success": true
+      },
+      "prototype": {
+        "key": "3+4",
+        "steps": 16,
+        "success": true
+      },
+      "ranked": 1,
+      "native": 1,
+      "deciding": "steps",
+      "webShortestReturned": {
+        "key": "3+0",
+        "steps": 3,
+        "success": true
+      },
+      "prototypeShortestReturned": {
+        "key": "3+0",
+        "steps": 3,
+        "success": true
+      },
+      "prototypeShortest": {
+        "key": "3+0",
+        "steps": 3,
+        "success": true
+      },
+      "shortestProven": true,
+      "optimalRankProven": false,
+      "sameGroups": [
+        {
+          "key": "3|4",
+          "web": 23,
+          "prototype": 16
+        },
+        {
+          "key": "3|3",
+          "web": 15,
+          "prototype": 7
+        },
+        {
+          "key": "3|2",
+          "web": 8,
+          "prototype": 6
+        },
+        {
+          "key": "3|1",
+          "web": 6,
+          "prototype": 6
+        },
+        {
+          "key": "3|0",
+          "web": 3,
+          "prototype": 3
+        }
+      ],
+      "matchedTop": 7,
+      "shortestDelta": 0,
+      "generated": 758,
+      "selected": 10,
+      "targetStatus": "budget",
+      "targetSteps": null,
+      "outcome": "witness",
+      "webMs": 896.79,
+      "prototypeMs": 1393.24,
+      "webNodes": 32250,
+      "prototypeNodes": 50000,
+      "beamDepth": 30,
+      "illegalWeb": 0,
+      "mismatchWeb": 0
+    },
+    {
+      "id": "fixed-2536",
+      "maxSteps": 30,
+      "digest": "0205e57d878373ed876f78529bfe5b24b44592cb4dafb8f1c3ee39ab7e65e14b",
+      "web": {
+        "key": "4+0",
+        "steps": 6,
+        "success": true
+      },
+      "webNative": {
+        "key": "4+0",
+        "steps": 6,
+        "success": true
+      },
+      "prototype": {
+        "key": "4+0",
+        "steps": 4,
+        "success": true
+      },
+      "ranked": 1,
+      "native": 1,
+      "deciding": "steps",
+      "webShortestReturned": {
+        "key": "4+0",
+        "steps": 6,
+        "success": true
+      },
+      "prototypeShortestReturned": {
+        "key": "4+0",
+        "steps": 4,
+        "success": true
+      },
+      "prototypeShortest": {
+        "key": "4+0",
+        "steps": 4,
+        "success": true
+      },
+      "shortestProven": true,
+      "optimalRankProven": false,
+      "sameGroups": [
+        {
+          "key": "4|0",
+          "web": 6,
+          "prototype": 4
+        },
+        {
+          "key": "6|0",
+          "web": 24,
+          "prototype": 19
+        },
+        {
+          "key": "5|0",
+          "web": 10,
+          "prototype": 10
+        },
+        {
+          "key": "3|0",
+          "web": 2,
+          "prototype": 2
+        },
+        {
+          "key": "2|0",
+          "web": 1,
+          "prototype": 1
+        },
+        {
+          "key": "1|0",
+          "web": 1,
+          "prototype": 1
+        },
+        {
+          "key": "0|0",
+          "web": 1,
+          "prototype": 1
+        }
+      ],
+      "matchedTop": 2,
+      "shortestDelta": 2,
+      "generated": 472,
+      "selected": 6,
+      "targetStatus": "budget",
+      "targetSteps": null,
+      "outcome": "witness",
+      "webMs": 1277.29,
+      "prototypeMs": 893.72,
+      "webNodes": 47425,
+      "prototypeNodes": 49408,
+      "beamDepth": 30,
+      "illegalWeb": 0,
+      "mismatchWeb": 0
+    },
+    {
+      "id": "fixed-2536",
+      "maxSteps": 80,
+      "digest": "0205e57d878373ed876f78529bfe5b24b44592cb4dafb8f1c3ee39ab7e65e14b",
+      "web": {
+        "key": "4+0",
+        "steps": 6,
+        "success": true
+      },
+      "webNative": {
+        "key": "4+0",
+        "steps": 6,
+        "success": true
+      },
+      "prototype": {
+        "key": "4+0",
+        "steps": 4,
+        "success": true
+      },
+      "ranked": 1,
+      "native": 1,
+      "deciding": "steps",
+      "webShortestReturned": {
+        "key": "4+0",
+        "steps": 6,
+        "success": true
+      },
+      "prototypeShortestReturned": {
+        "key": "4+0",
+        "steps": 4,
+        "success": true
+      },
+      "prototypeShortest": {
+        "key": "4+0",
+        "steps": 4,
+        "success": true
+      },
+      "shortestProven": true,
+      "optimalRankProven": false,
+      "sameGroups": [
+        {
+          "key": "4|0",
+          "web": 6,
+          "prototype": 4
+        },
+        {
+          "key": "6|0",
+          "web": 20,
+          "prototype": 15
+        },
+        {
+          "key": "5|0",
+          "web": 10,
+          "prototype": 10
+        },
+        {
+          "key": "3|0",
+          "web": 2,
+          "prototype": 2
+        },
+        {
+          "key": "2|0",
+          "web": 1,
+          "prototype": 1
+        },
+        {
+          "key": "1|0",
+          "web": 1,
+          "prototype": 1
+        },
+        {
+          "key": "0|0",
+          "web": 1,
+          "prototype": 1
+        }
+      ],
+      "matchedTop": 2,
+      "shortestDelta": 2,
+      "generated": 472,
+      "selected": 6,
+      "targetStatus": "budget",
+      "targetSteps": null,
+      "outcome": "witness",
+      "webMs": 1706.47,
+      "prototypeMs": 1028.31,
+      "webNodes": 50001,
+      "prototypeNodes": 48989,
+      "beamDepth": 80,
+      "illegalWeb": 0,
+      "mismatchWeb": 0
+    },
+    {
+      "id": "fixed-2853",
+      "maxSteps": 80,
+      "digest": "394aad63fbcda2f65a3e1d18f0b1b195ed31f17e9998b5a2f5fc1495d7b432a6",
+      "web": {
+        "key": "2+4",
+        "steps": 63,
+        "success": true
+      },
+      "webNative": {
+        "key": "2+4",
+        "steps": 63,
+        "success": true
+      },
+      "prototype": {
+        "key": "2+6",
+        "steps": 48,
+        "success": true
+      },
+      "ranked": 1,
+      "native": 1,
+      "deciding": "combos",
+      "webShortestReturned": {
+        "key": "2+0",
+        "steps": 1,
+        "success": true
+      },
+      "prototypeShortestReturned": {
+        "key": "2+0",
+        "steps": 1,
+        "success": true
+      },
+      "prototypeShortest": {
+        "key": "2+0",
+        "steps": 1,
+        "success": true
+      },
+      "shortestProven": true,
+      "optimalRankProven": false,
+      "sameGroups": [
+        {
+          "key": "2|4",
+          "web": 63,
+          "prototype": 17
+        },
+        {
+          "key": "2|3",
+          "web": 16,
+          "prototype": 10
+        },
+        {
+          "key": "2|2",
+          "web": 12,
+          "prototype": 5
+        },
+        {
+          "key": "2|1",
+          "web": 3,
+          "prototype": 3
+        },
+        {
+          "key": "2|0",
+          "web": 1,
+          "prototype": 1
+        }
+      ],
+      "matchedTop": null,
+      "shortestDelta": 0,
+      "generated": 781,
+      "selected": 10,
+      "targetStatus": "shortest-to-set",
+      "targetSteps": 1,
+      "outcome": "witness",
+      "webMs": 2971.66,
+      "prototypeMs": 1984.09,
+      "webNodes": 50001,
+      "prototypeNodes": 49985,
+      "beamDepth": 80,
+      "illegalWeb": 0,
+      "mismatchWeb": 0
+    },
+    {
+      "id": "fixed-2853",
+      "maxSteps": 30,
+      "digest": "394aad63fbcda2f65a3e1d18f0b1b195ed31f17e9998b5a2f5fc1495d7b432a6",
+      "web": {
+        "key": "2+3",
+        "steps": 17,
+        "success": true
+      },
+      "webNative": {
+        "key": "2+3",
+        "steps": 17,
+        "success": true
+      },
+      "prototype": {
+        "key": "2+6",
+        "steps": 29,
+        "success": true
+      },
+      "ranked": 1,
+      "native": 1,
+      "deciding": "combos",
+      "webShortestReturned": {
+        "key": "2+0",
+        "steps": 1,
+        "success": true
+      },
+      "prototypeShortestReturned": {
+        "key": "2+0",
+        "steps": 1,
+        "success": true
+      },
+      "prototypeShortest": {
+        "key": "2+0",
+        "steps": 1,
+        "success": true
+      },
+      "shortestProven": true,
+      "optimalRankProven": false,
+      "sameGroups": [
+        {
+          "key": "2|3",
+          "web": 17,
+          "prototype": 10
+        },
+        {
+          "key": "2|2",
+          "web": 12,
+          "prototype": 5
+        },
+        {
+          "key": "2|1",
+          "web": 3,
+          "prototype": 3
+        },
+        {
+          "key": "2|0",
+          "web": 1,
+          "prototype": 1
+        }
+      ],
+      "matchedTop": null,
+      "shortestDelta": 0,
+      "generated": 781,
+      "selected": 10,
+      "targetStatus": "shortest-to-set",
+      "targetSteps": 1,
+      "outcome": "witness",
+      "webMs": 879.24,
+      "prototypeMs": 1579.35,
+      "webNodes": 18510,
+      "prototypeNodes": 48190,
+      "beamDepth": 30,
+      "illegalWeb": 0,
+      "mismatchWeb": 0
+    },
+    {
+      "id": "fixed-3170",
+      "maxSteps": 30,
+      "digest": "64ef67bbc96c398b6c33a7e049ad046fb834bfbd51c4200eac87f83bdec2e0a2",
+      "web": {
+        "key": "3+4",
+        "steps": 12,
+        "success": true
+      },
+      "webNative": {
+        "key": "3+4",
+        "steps": 12,
+        "success": true
+      },
+      "prototype": {
+        "key": "3+4",
+        "steps": 6,
+        "success": true
+      },
+      "ranked": 1,
+      "native": 1,
+      "deciding": "steps",
+      "webShortestReturned": {
+        "key": "3+1",
+        "steps": 1,
+        "success": true
+      },
+      "prototypeShortestReturned": {
+        "key": "3+1",
+        "steps": 1,
+        "success": true
+      },
+      "prototypeShortest": {
+        "key": "3+1",
+        "steps": 1,
+        "success": true
+      },
+      "shortestProven": true,
+      "optimalRankProven": false,
+      "sameGroups": [
+        {
+          "key": "3|4",
+          "web": 12,
+          "prototype": 6
+        },
+        {
+          "key": "3|3",
+          "web": 4,
+          "prototype": 4
+        },
+        {
+          "key": "3|2",
+          "web": 3,
+          "prototype": 3
+        },
+        {
+          "key": "3|1",
+          "web": 1,
+          "prototype": 1
+        },
+        {
+          "key": "3|0",
+          "web": 1,
+          "prototype": 1
+        },
+        {
+          "key": "4|3",
+          "web": 6,
+          "prototype": 6
+        }
+      ],
+      "matchedTop": 6,
+      "shortestDelta": 0,
+      "generated": 512,
+      "selected": 10,
+      "targetStatus": "shortest-to-set",
+      "targetSteps": 1,
+      "outcome": "witness",
+      "webMs": 1825.5,
+      "prototypeMs": 1817.72,
+      "webNodes": 45701,
+      "prototypeNodes": 49571,
+      "beamDepth": 30,
+      "illegalWeb": 0,
+      "mismatchWeb": 0
+    },
+    {
+      "id": "fixed-3170",
+      "maxSteps": 80,
+      "digest": "64ef67bbc96c398b6c33a7e049ad046fb834bfbd51c4200eac87f83bdec2e0a2",
+      "web": {
+        "key": "3+4",
+        "steps": 12,
+        "success": true
+      },
+      "webNative": {
+        "key": "3+4",
+        "steps": 12,
+        "success": true
+      },
+      "prototype": {
+        "key": "3+4",
+        "steps": 6,
+        "success": true
+      },
+      "ranked": 1,
+      "native": 1,
+      "deciding": "steps",
+      "webShortestReturned": {
+        "key": "3+1",
+        "steps": 1,
+        "success": true
+      },
+      "prototypeShortestReturned": {
+        "key": "3+1",
+        "steps": 1,
+        "success": true
+      },
+      "prototypeShortest": {
+        "key": "3+1",
+        "steps": 1,
+        "success": true
+      },
+      "shortestProven": true,
+      "optimalRankProven": false,
+      "sameGroups": [
+        {
+          "key": "3|4",
+          "web": 12,
+          "prototype": 6
+        },
+        {
+          "key": "3|3",
+          "web": 4,
+          "prototype": 4
+        },
+        {
+          "key": "3|2",
+          "web": 3,
+          "prototype": 3
+        },
+        {
+          "key": "3|1",
+          "web": 1,
+          "prototype": 1
+        },
+        {
+          "key": "3|0",
+          "web": 1,
+          "prototype": 1
+        },
+        {
+          "key": "4|3",
+          "web": 6,
+          "prototype": 6
+        }
+      ],
+      "matchedTop": 6,
+      "shortestDelta": 0,
+      "generated": 512,
+      "selected": 10,
+      "targetStatus": "shortest-to-set",
+      "targetSteps": 1,
+      "outcome": "witness",
+      "webMs": 1788.55,
+      "prototypeMs": 1993.15,
+      "webNodes": 50001,
+      "prototypeNodes": 50000,
+      "beamDepth": 80,
+      "illegalWeb": 0,
+      "mismatchWeb": 0
+    },
+    {
+      "id": "fixed-3487",
+      "maxSteps": 80,
+      "digest": "25c79ebdc1f8f5ebac189fdfc56f44ed8d73e94b424f0e8857cb4f3b46c2405d",
+      "web": {
+        "key": "4+2",
+        "steps": 25,
+        "success": true
+      },
+      "webNative": {
+        "key": "4+2",
+        "steps": 25,
+        "success": true
+      },
+      "prototype": {
+        "key": "4+3",
+        "steps": 35,
+        "success": true
+      },
+      "ranked": 1,
+      "native": 1,
+      "deciding": "combos",
+      "webShortestReturned": {
+        "key": "4+0",
+        "steps": 5,
+        "success": true
+      },
+      "prototypeShortestReturned": {
+        "key": "4+0",
+        "steps": 5,
+        "success": true
+      },
+      "prototypeShortest": {
+        "key": "4+0",
+        "steps": 5,
+        "success": true
+      },
+      "shortestProven": false,
+      "optimalRankProven": false,
+      "sameGroups": [
+        {
+          "key": "4|2",
+          "web": 25,
+          "prototype": 17
+        },
+        {
+          "key": "4|1",
+          "web": 8,
+          "prototype": 11
+        },
+        {
+          "key": "4|0",
+          "web": 5,
+          "prototype": 5
+        },
+        {
+          "key": "6|0",
+          "web": 14,
+          "prototype": 13
+        },
+        {
+          "key": "5|1",
+          "web": 15,
+          "prototype": 16
+        },
+        {
+          "key": "3|3",
+          "web": 35,
+          "prototype": 31
+        }
+      ],
+      "matchedTop": null,
+      "shortestDelta": 0,
+      "generated": 654,
+      "selected": 10,
+      "targetStatus": "budget",
+      "targetSteps": null,
+      "outcome": "witness",
+      "webMs": 1906.7,
+      "prototypeMs": 1856.12,
+      "webNodes": 50001,
+      "prototypeNodes": 49977,
+      "beamDepth": 80,
+      "illegalWeb": 0,
+      "mismatchWeb": 0
+    },
+    {
+      "id": "fixed-3487",
+      "maxSteps": 30,
+      "digest": "25c79ebdc1f8f5ebac189fdfc56f44ed8d73e94b424f0e8857cb4f3b46c2405d",
+      "web": {
+        "key": "4+2",
+        "steps": 24,
+        "success": true
+      },
+      "webNative": {
+        "key": "4+2",
+        "steps": 24,
+        "success": true
+      },
+      "prototype": {
+        "key": "4+3",
+        "steps": 15,
+        "success": true
+      },
+      "ranked": 1,
+      "native": 1,
+      "deciding": "combos",
+      "webShortestReturned": {
+        "key": "4+0",
+        "steps": 5,
+        "success": true
+      },
+      "prototypeShortestReturned": {
+        "key": "4+0",
+        "steps": 5,
+        "success": true
+      },
+      "prototypeShortest": {
+        "key": "4+0",
+        "steps": 5,
+        "success": true
+      },
+      "shortestProven": false,
+      "optimalRankProven": false,
+      "sameGroups": [
+        {
+          "key": "4|2",
+          "web": 24,
+          "prototype": 6
+        },
+        {
+          "key": "4|1",
+          "web": 8,
+          "prototype": 7
+        },
+        {
+          "key": "4|0",
+          "web": 5,
+          "prototype": 5
+        }
+      ],
+      "matchedTop": null,
+      "shortestDelta": 0,
+      "generated": 654,
+      "selected": 10,
+      "targetStatus": "budget",
+      "targetSteps": null,
+      "outcome": "witness",
+      "webMs": 1434.98,
+      "prototypeMs": 1451.02,
+      "webNodes": 43175,
+      "prototypeNodes": 49562,
+      "beamDepth": 30,
+      "illegalWeb": 0,
+      "mismatchWeb": 0
+    },
+    {
+      "id": "row0-N2",
+      "maxSteps": 30,
+      "digest": "e0d286a372f000221f9adb011e484991b7a34bdc0e47f927f84f03fc223429a7",
+      "web": {
+        "key": "5+2",
+        "steps": 7,
+        "success": true
+      },
+      "webNative": {
+        "key": "5+2",
+        "steps": 7,
+        "success": true
+      },
+      "prototype": {
+        "key": "5+4",
+        "steps": 9,
+        "success": true
+      },
+      "ranked": 1,
+      "native": 1,
+      "deciding": "combos",
+      "webShortestReturned": {
+        "key": "5+0",
+        "steps": 1,
+        "success": true
+      },
+      "prototypeShortestReturned": {
+        "key": "5+0",
+        "steps": 1,
+        "success": true
+      },
+      "prototypeShortest": {
+        "key": "5+0",
+        "steps": 1,
+        "success": true
+      },
+      "shortestProven": true,
+      "optimalRankProven": false,
+      "sameGroups": [
+        {
+          "key": "5|2",
+          "web": 7,
+          "prototype": 5
+        },
+        {
+          "key": "5|1",
+          "web": 4,
+          "prototype": 3
+        },
+        {
+          "key": "5|0",
+          "web": 1,
+          "prototype": 1
+        }
+      ],
+      "matchedTop": null,
+      "shortestDelta": 0,
+      "generated": 707,
+      "selected": 10,
+      "targetStatus": "shortest-to-set",
+      "targetSteps": 1,
+      "outcome": "witness",
+      "webMs": 2387.78,
+      "prototypeMs": 1776.95,
+      "webNodes": 49569,
+      "prototypeNodes": 49618,
+      "beamDepth": 30,
+      "illegalWeb": 1,
+      "mismatchWeb": 2
+    },
+    {
+      "id": "row0-N2",
+      "maxSteps": 80,
+      "digest": "e0d286a372f000221f9adb011e484991b7a34bdc0e47f927f84f03fc223429a7",
+      "web": {
+        "key": "5+2",
+        "steps": 7,
+        "success": true
+      },
+      "webNative": {
+        "key": "5+2",
+        "steps": 7,
+        "success": true
+      },
+      "prototype": {
+        "key": "5+4",
+        "steps": 18,
+        "success": true
+      },
+      "ranked": 1,
+      "native": 1,
+      "deciding": "combos",
+      "webShortestReturned": {
+        "key": "5+0",
+        "steps": 1,
+        "success": true
+      },
+      "prototypeShortestReturned": {
+        "key": "5+0",
+        "steps": 1,
+        "success": true
+      },
+      "prototypeShortest": {
+        "key": "5+0",
+        "steps": 1,
+        "success": true
+      },
+      "shortestProven": true,
+      "optimalRankProven": false,
+      "sameGroups": [
+        {
+          "key": "5|2",
+          "web": 7,
+          "prototype": 9
+        },
+        {
+          "key": "5|1",
+          "web": 4,
+          "prototype": 3
+        },
+        {
+          "key": "5|0",
+          "web": 1,
+          "prototype": 1
+        }
+      ],
+      "matchedTop": null,
+      "shortestDelta": 0,
+      "generated": 707,
+      "selected": 10,
+      "targetStatus": "shortest-to-set",
+      "targetSteps": 1,
+      "outcome": "witness",
+      "webMs": 2247.85,
+      "prototypeMs": 1696.47,
+      "webNodes": 50001,
+      "prototypeNodes": 49991,
+      "beamDepth": 80,
+      "illegalWeb": 1,
+      "mismatchWeb": 2
+    },
+    {
+      "id": "shape-l",
+      "maxSteps": 80,
+      "digest": "f56b04d3e06cb3ef3669e8d09f2e9c41bdf7d3a8d2f02608f5abccbec6bfbe83",
+      "web": {
+        "key": "1+3",
+        "steps": 15,
+        "success": true
+      },
+      "webNative": {
+        "key": "1+3",
+        "steps": 15,
+        "success": true
+      },
+      "prototype": {
+        "key": "1+4",
+        "steps": 14,
+        "success": true
+      },
+      "ranked": 1,
+      "native": 1,
+      "deciding": "combos",
+      "webShortestReturned": {
+        "key": "1+0",
+        "steps": 1,
+        "success": true
+      },
+      "prototypeShortestReturned": {
+        "key": "1+0",
+        "steps": 1,
+        "success": true
+      },
+      "prototypeShortest": {
+        "key": "1+0",
+        "steps": 1,
+        "success": true
+      },
+      "shortestProven": true,
+      "optimalRankProven": false,
+      "sameGroups": [
+        {
+          "key": "1|3",
+          "web": 15,
+          "prototype": 13
+        },
+        {
+          "key": "1|2",
+          "web": 10,
+          "prototype": 8
+        },
+        {
+          "key": "1|1",
+          "web": 5,
+          "prototype": 5
+        },
+        {
+          "key": "1|0",
+          "web": 1,
+          "prototype": 1
+        },
+        {
+          "key": "2|4",
+          "web": 21,
+          "prototype": 19
+        }
+      ],
+      "matchedTop": null,
+      "shortestDelta": 0,
+      "generated": 384,
+      "selected": 10,
+      "targetStatus": "shortest-to-set",
+      "targetSteps": 1,
+      "outcome": "witness",
+      "webMs": 678.5,
+      "prototypeMs": 1928.64,
+      "webNodes": 14368,
+      "prototypeNodes": 50000,
+      "beamDepth": 80,
+      "illegalWeb": 0,
+      "mismatchWeb": 0
+    },
+    {
+      "id": "shape-l",
+      "maxSteps": 30,
+      "digest": "f56b04d3e06cb3ef3669e8d09f2e9c41bdf7d3a8d2f02608f5abccbec6bfbe83",
+      "web": {
+        "key": "1+3",
+        "steps": 15,
+        "success": true
+      },
+      "webNative": {
+        "key": "1+3",
+        "steps": 15,
+        "success": true
+      },
+      "prototype": {
+        "key": "1+4",
+        "steps": 14,
+        "success": true
+      },
+      "ranked": 1,
+      "native": 1,
+      "deciding": "combos",
+      "webShortestReturned": {
+        "key": "1+0",
+        "steps": 1,
+        "success": true
+      },
+      "prototypeShortestReturned": {
+        "key": "1+0",
+        "steps": 1,
+        "success": true
+      },
+      "prototypeShortest": {
+        "key": "1+0",
+        "steps": 1,
+        "success": true
+      },
+      "shortestProven": true,
+      "optimalRankProven": false,
+      "sameGroups": [
+        {
+          "key": "1|3",
+          "web": 15,
+          "prototype": 12
+        },
+        {
+          "key": "1|2",
+          "web": 10,
+          "prototype": 7
+        },
+        {
+          "key": "1|1",
+          "web": 5,
+          "prototype": 5
+        },
+        {
+          "key": "1|0",
+          "web": 1,
+          "prototype": 1
+        },
+        {
+          "key": "3|3",
+          "web": 19,
+          "prototype": 17
+        }
+      ],
+      "matchedTop": null,
+      "shortestDelta": 0,
+      "generated": 384,
+      "selected": 10,
+      "targetStatus": "shortest-to-set",
+      "targetSteps": 1,
+      "outcome": "witness",
+      "webMs": 878.38,
+      "prototypeMs": 1976.6,
+      "webNodes": 19039,
+      "prototypeNodes": 50000,
+      "beamDepth": 30,
+      "illegalWeb": 0,
+      "mismatchWeb": 0
+    },
+    {
+      "id": "shape-t",
+      "maxSteps": 30,
+      "digest": "e4babc7602fed9d24a6429d936e2c26dc81e5674a0fdc59edc68da69f8908156",
+      "web": {
+        "key": "1+0",
+        "steps": 1,
+        "success": true
+      },
+      "webNative": {
+        "key": "1+0",
+        "steps": 1,
+        "success": true
+      },
+      "prototype": {
+        "key": "1+0",
+        "steps": 1,
+        "success": true
+      },
+      "ranked": 0,
+      "native": 0,
+      "deciding": null,
+      "webShortestReturned": {
+        "key": "1+0",
+        "steps": 1,
+        "success": true
+      },
+      "prototypeShortestReturned": {
+        "key": "1+0",
+        "steps": 1,
+        "success": true
+      },
+      "prototypeShortest": {
+        "key": "1+0",
+        "steps": 1,
+        "success": true
+      },
+      "shortestProven": true,
+      "optimalRankProven": false,
+      "sameGroups": [
+        {
+          "key": "1|0",
+          "web": 1,
+          "prototype": 1
+        },
+        {
+          "key": "4|3",
+          "web": 25,
+          "prototype": 20
+        },
+        {
+          "key": "3|3",
+          "web": 19,
+          "prototype": 9
+        },
+        {
+          "key": "2|3",
+          "web": 10,
+          "prototype": 9
+        }
+      ],
+      "matchedTop": 0,
+      "shortestDelta": 0,
+      "generated": 231,
+      "selected": 6,
+      "targetStatus": "shortest-to-set",
+      "targetSteps": 1,
+      "outcome": "witness",
+      "webMs": 1936.49,
+      "prototypeMs": 1729.29,
+      "webNodes": 32484,
+      "prototypeNodes": 50000,
+      "beamDepth": 30,
+      "illegalWeb": 0,
+      "mismatchWeb": 0
+    },
+    {
+      "id": "shape-t",
+      "maxSteps": 80,
+      "digest": "e4babc7602fed9d24a6429d936e2c26dc81e5674a0fdc59edc68da69f8908156",
+      "web": {
+        "key": "1+1",
+        "steps": 27,
+        "success": true
+      },
+      "webNative": {
+        "key": "1+1",
+        "steps": 27,
+        "success": true
+      },
+      "prototype": {
+        "key": "1+0",
+        "steps": 1,
+        "success": true
+      },
+      "ranked": -1,
+      "native": -1,
+      "deciding": "combos",
+      "webShortestReturned": {
+        "key": "1+0",
+        "steps": 1,
+        "success": true
+      },
+      "prototypeShortestReturned": {
+        "key": "1+0",
+        "steps": 1,
+        "success": true
+      },
+      "prototypeShortest": {
+        "key": "1+0",
+        "steps": 1,
+        "success": true
+      },
+      "shortestProven": true,
+      "optimalRankProven": false,
+      "sameGroups": [
+        {
+          "key": "1|0",
+          "web": 1,
+          "prototype": 1
+        },
+        {
+          "key": "2|4",
+          "web": 33,
+          "prototype": 15
+        },
+        {
+          "key": "3|3",
+          "web": 21,
+          "prototype": 15
+        }
+      ],
+      "matchedTop": null,
+      "shortestDelta": 0,
+      "generated": 231,
+      "selected": 6,
+      "targetStatus": "shortest-to-set",
+      "targetSteps": 1,
+      "outcome": "witness",
+      "webMs": 3364.49,
+      "prototypeMs": 1769.98,
+      "webNodes": 50001,
+      "prototypeNodes": 50000,
+      "beamDepth": 80,
+      "illegalWeb": 0,
+      "mismatchWeb": 0
+    },
+    {
+      "id": "shape-rect",
+      "maxSteps": 80,
+      "digest": "7a9eeaffb1727bf1efa489d5a2cb275ffc9490fb840fe3ac50113d7111713067",
+      "web": {
+        "key": "1+0",
+        "steps": 1,
+        "success": true
+      },
+      "webNative": {
+        "key": "1+0",
+        "steps": 1,
+        "success": true
+      },
+      "prototype": {
+        "key": "1+0",
+        "steps": 1,
+        "success": true
+      },
+      "ranked": 0,
+      "native": 0,
+      "deciding": null,
+      "webShortestReturned": {
+        "key": "1+0",
+        "steps": 1,
+        "success": true
+      },
+      "prototypeShortestReturned": {
+        "key": "1+0",
+        "steps": 1,
+        "success": true
+      },
+      "prototypeShortest": {
+        "key": "1+0",
+        "steps": 1,
+        "success": true
+      },
+      "shortestProven": true,
+      "optimalRankProven": false,
+      "sameGroups": [
+        {
+          "key": "1|0",
+          "web": 1,
+          "prototype": 1
+        },
+        {
+          "key": "3|1",
+          "web": 39,
+          "prototype": 12
+        },
+        {
+          "key": "2|1",
+          "web": 15,
+          "prototype": 6
+        },
+        {
+          "key": "3|0",
+          "web": 7,
+          "prototype": 8
+        },
+        {
+          "key": "2|0",
+          "web": 4,
+          "prototype": 4
+        },
+        {
+          "key": "1|1",
+          "web": 5,
+          "prototype": 5
+        }
+      ],
+      "matchedTop": 0,
+      "shortestDelta": 0,
+      "generated": 448,
+      "selected": 7,
+      "targetStatus": "shortest-to-set",
+      "targetSteps": 1,
+      "outcome": "witness",
+      "webMs": 2280.96,
+      "prototypeMs": 1458.92,
+      "webNodes": 50001,
+      "prototypeNodes": 49963,
+      "beamDepth": 80,
+      "illegalWeb": 0,
+      "mismatchWeb": 0
+    },
+    {
+      "id": "shape-rect",
+      "maxSteps": 30,
+      "digest": "7a9eeaffb1727bf1efa489d5a2cb275ffc9490fb840fe3ac50113d7111713067",
+      "web": {
+        "key": "1+0",
+        "steps": 1,
+        "success": true
+      },
+      "webNative": {
+        "key": "1+0",
+        "steps": 1,
+        "success": true
+      },
+      "prototype": {
+        "key": "1+0",
+        "steps": 1,
+        "success": true
+      },
+      "ranked": 0,
+      "native": 0,
+      "deciding": null,
+      "webShortestReturned": {
+        "key": "1+0",
+        "steps": 1,
+        "success": true
+      },
+      "prototypeShortestReturned": {
+        "key": "1+0",
+        "steps": 1,
+        "success": true
+      },
+      "prototypeShortest": {
+        "key": "1+0",
+        "steps": 1,
+        "success": true
+      },
+      "shortestProven": true,
+      "optimalRankProven": false,
+      "sameGroups": [
+        {
+          "key": "1|0",
+          "web": 1,
+          "prototype": 1
+        },
+        {
+          "key": "2|2",
+          "web": 29,
+          "prototype": 9
+        },
+        {
+          "key": "3|1",
+          "web": 21,
+          "prototype": 11
+        },
+        {
+          "key": "4|0",
+          "web": 25,
+          "prototype": 21
+        },
+        {
+          "key": "2|1",
+          "web": 15,
+          "prototype": 7
+        },
+        {
+          "key": "3|0",
+          "web": 7,
+          "prototype": 7
+        },
+        {
+          "key": "2|0",
+          "web": 4,
+          "prototype": 4
+        }
+      ],
+      "matchedTop": 0,
+      "shortestDelta": 0,
+      "generated": 448,
+      "selected": 7,
+      "targetStatus": "shortest-to-set",
+      "targetSteps": 1,
+      "outcome": "witness",
+      "webMs": 2185.55,
+      "prototypeMs": 1436.24,
+      "webNodes": 48622,
+      "prototypeNodes": 49920,
+      "beamDepth": 30,
+      "illegalWeb": 0,
+      "mismatchWeb": 0
+    }
+  ]
+}

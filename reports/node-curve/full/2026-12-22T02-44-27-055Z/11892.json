@@ -1,0 +1,1 @@
+{"i":5,"id":"start_end_markers-1","set":"history","seed":13005,"rep":1,"cap":30,"mode":"steps","constrained":false,"n":50000,"ms":8000,"elapsed":7993.927299998701,"passes":20,"expanded":21150,"batches":3,"inferenceMs":38.546400003135204,"legal":true,"success":true,"conditions":true,"target":null,"initialCombos":2,"combos":2,"steps":1,"rank":[1,0,1,2,-1],"path":[[2,2],[3,3]]}

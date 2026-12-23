@@ -1,0 +1,1 @@
+{"i":18,"id":"unseen-marks","set":"history","seed":12018,"rep":0,"cap":80,"mode":"steps","constrained":false,"n":50000,"ms":8000,"elapsed":7993.194499999285,"passes":25,"expanded":58821,"batches":9,"inferenceMs":110.25829999987036,"legal":true,"success":true,"conditions":true,"target":null,"initialCombos":1,"combos":1,"steps":2,"rank":[1,0,1,1,-2],"path":[[2,2],[2,3],[3,4]]}

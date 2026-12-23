@@ -1,0 +1,1 @@
+{"i":97,"id":"general-87","set":"general","seed":12097,"rep":0,"cap":30,"mode":"steps","constrained":false,"n":50000,"ms":750,"elapsed":724.394200000912,"passes":0,"expanded":25600,"batches":5,"inferenceMs":70.46479999646544,"legal":true,"success":true,"conditions":true,"target":null,"initialCombos":2,"combos":2,"steps":3,"rank":[1,0,1,2,-3],"path":[[2,2],[2,3],[2,4],[3,4]]}
